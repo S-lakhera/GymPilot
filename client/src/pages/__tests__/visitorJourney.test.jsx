@@ -165,12 +165,12 @@ describe("Visitor Journey E2E Integration Suite", () => {
     // 3. Verify Registration Page experience
     const { unmount: unmountRegister } = renderVisitorFlow(ROUTES.REGISTER);
 
-    expect(screen.getByRole("heading", { name: /Create an Account/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Join GymPilot/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/First Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Last Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
 
-    const switchSignInLink = screen.getByRole("link", { name: /Sign in/i });
+    const switchSignInLink = screen.getByRole("link", { name: /Sign in here/i });
     expect(switchSignInLink).toHaveAttribute("href", ROUTES.LOGIN);
 
     unmountRegister();
@@ -179,7 +179,7 @@ describe("Visitor Journey E2E Integration Suite", () => {
     renderVisitorFlow(ROUTES.LOGIN);
 
     expect(
-      screen.getByRole("heading", { name: /Sign in to GymPilot/i })
+      screen.getByRole("heading", { name: /Welcome Back/i })
     ).toBeInTheDocument();
     expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Password/i, { selector: "input" })).toBeInTheDocument();

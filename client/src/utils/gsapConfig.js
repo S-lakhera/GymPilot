@@ -1,7 +1,12 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+const canUseScrollTrigger =
+  typeof window !== "undefined" && typeof window.matchMedia === "function";
+
+if (canUseScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export { gsap, ScrollTrigger };
 
@@ -14,7 +19,7 @@ export { gsap, ScrollTrigger };
  * @returns {() => void}
  */
 export function createMotionContext(callback, scopeRef) {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
     return () => {};
   }
 
