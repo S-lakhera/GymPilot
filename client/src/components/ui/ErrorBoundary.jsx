@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 /**
  * Two-tier React Error Boundary component.
@@ -63,29 +63,29 @@ export class ErrorBoundary extends Component {
         <div
           role="alert"
           aria-live="assertive"
-          className="w-full max-w-2xl mx-auto my-8 p-6 rounded-2xl bg-workspace-card border border-status-danger/30 shadow-lg text-center space-y-4 animate-fade-in"
+          className="w-full max-w-2xl mx-auto my-8 p-6 rounded-xl bg-[#141416] border border-rose-500/30 text-center space-y-4 animate-fade-in"
         >
-          <div className="w-12 h-12 rounded-xl bg-status-danger/10 border border-status-danger/20 text-status-danger flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-300 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-text-primary">
+            <h3 className="text-lg font-bold font-display uppercase text-[#F4F4F5]">
               This section encountered an unexpected error
             </h3>
-            <p className="text-xs text-text-secondary max-w-md mx-auto leading-relaxed">
+            <p className="text-xs text-[#8A8D93] max-w-md mx-auto leading-relaxed">
               {error?.message || 'An unexpected runtime issue occurred. Navigation and sidebar controls remain active.'}
             </p>
           </div>
           <div className="flex items-center justify-center gap-3 pt-2">
             <button
               onClick={this.handleReset}
-              className="px-4 py-2 rounded-lg bg-emerald-accent text-brand-dark hover:bg-emerald-accent/90 text-xs font-semibold shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-accent"
+              className="px-4 py-2 rounded-lg bg-[#C8102E] text-white hover:bg-[#E01536] text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
             >
               Try Again
             </button>
             <button
               onClick={this.handleReload}
-              className="px-4 py-2 rounded-lg bg-workspace-surface hover:bg-workspace-border text-text-muted hover:text-text-primary text-xs font-medium border border-workspace-border transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-accent"
+              className="px-4 py-2 rounded-lg bg-[#1E1E22] hover:bg-[#27272A] text-[#8A8D93] hover:text-[#F4F4F5] text-xs font-medium border border-[#27272A] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
             >
               Reload Page
             </button>
@@ -99,24 +99,24 @@ export class ErrorBoundary extends Component {
       <div
         role="alert"
         aria-live="assertive"
-        className="min-h-screen bg-brand-dark text-text-inverted flex items-center justify-center p-4 font-sans"
+        className="min-h-screen bg-[#0B0B0C] text-[#F4F4F5] flex items-center justify-center p-4 font-sans"
       >
-        <div className="max-w-md w-full p-8 rounded-2xl bg-brand-surface border border-brand-border shadow-2xl text-center space-y-6 animate-fade-in">
-          <div className="w-16 h-16 rounded-2xl bg-status-danger/10 border border-status-danger/20 text-status-danger flex items-center justify-center mx-auto">
+        <div className="max-w-md w-full p-8 rounded-xl bg-[#141416] border border-[#27272A] text-center space-y-6 animate-fade-in">
+          <div className="w-16 h-16 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-300 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-8 h-8" />
           </div>
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-accent">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8102E]">
               GymPilot System Recovery
             </span>
-            <h2 className="text-xl font-bold font-display text-text-inverted">
+            <h2 className="text-2xl font-bold font-display uppercase text-[#F4F4F5]">
               Something went wrong
             </h2>
-            <p className="text-xs text-text-muted leading-relaxed">
+            <p className="text-xs text-[#8A8D93] leading-relaxed">
               An unexpected error interrupted the application. You can reload the app or try again.
             </p>
             {error?.message && (
-              <p className="text-xs text-status-danger font-mono bg-status-danger/10 border border-status-danger/20 rounded-lg p-2.5 break-words">
+              <p className="text-xs text-rose-300 font-mono bg-rose-950/60 border border-rose-500/30 rounded-lg p-2.5 break-words">
                 {error.message}
               </p>
             )}
@@ -124,13 +124,13 @@ export class ErrorBoundary extends Component {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
               onClick={this.handleReset}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-accent text-brand-dark hover:bg-emerald-accent/90 text-xs font-semibold shadow-md transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-accent"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#C8102E] text-white hover:bg-[#E01536] text-xs font-semibold transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
             >
               <RefreshCw className="w-3.5 h-3.5" /> Try Again
             </button>
             <button
               onClick={this.handleReload}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-text-muted hover:text-text-inverted text-xs font-medium border border-brand-border transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-accent"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#1E1E22] hover:bg-[#27272A] text-[#8A8D93] hover:text-[#F4F4F5] text-xs font-medium border border-[#27272A] transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
             >
               <RefreshCw className="w-3.5 h-3.5" /> Reload Application
             </button>

@@ -4,7 +4,7 @@ import { cn } from "../../utils/cn.js";
 /**
  * Metric & KPI Stat Card.
  * Renders high-visibility metrics with contextual subtitles, trend or status pills,
- * and icon slots using GymPilot's Clean Workspace + Dark Athletic card styling.
+ * and icon slots using GymPilot's Noir Iron & Cherry Crimson surface ladder.
  *
  * @param {{
  *   title: string,
@@ -26,28 +26,28 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "bg-workspace-card border border-workspace-border rounded-2xl p-5 shadow-sm transition-all duration-200 hover:shadow-md",
+        "bg-[#141416] border border-[#27272A] rounded-xl p-5 transition-colors duration-200 hover:border-[#3F3F46]",
         className
       )}
     >
-      <div className="flex items-center justify-between text-text-secondary text-xs font-semibold uppercase tracking-wider mb-2">
+      <div className="flex items-center justify-between text-[#8A8D93] text-xs font-semibold uppercase tracking-wider mb-2">
         <span className="truncate">{title}</span>
         {Icon && (
-          <div className="w-8 h-8 rounded-lg bg-emerald-accent/10 text-emerald-accent flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-[#1E1E22] text-[#C8102E] flex items-center justify-center shrink-0">
             <Icon className="w-4 h-4" />
           </div>
         )}
       </div>
 
       <div className="flex items-baseline justify-between gap-2 mt-1">
-        <div className="text-2xl sm:text-3xl font-bold font-display text-text-primary tracking-tight">
+        <div className="text-2xl sm:text-3xl font-bold font-display text-[#F4F4F5] tracking-normal tabular-nums">
           {value}
         </div>
         {badge && <div className="shrink-0">{badge}</div>}
       </div>
 
       {subtitle && (
-        <p className="text-xs text-text-secondary mt-1.5 line-clamp-1">
+        <p className="text-xs text-[#8A8D93] mt-1.5 line-clamp-1">
           {subtitle}
         </p>
       )}
@@ -56,4 +56,3 @@ export function StatCard({
 }
 
 export default StatCard;
-
