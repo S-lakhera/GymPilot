@@ -47,7 +47,7 @@ export function TabsList({ className, children }) {
       role="tablist"
       aria-orientation={context?.orientation || "horizontal"}
       className={cn(
-        "inline-flex items-center gap-1.5 p-1 rounded-xl bg-brand-dark border border-brand-border",
+        "inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#0B0B0C] border border-[#27272A]",
         className,
       )}
     >
@@ -123,10 +123,10 @@ export function TabsTrigger({ value, className, children, disabled = false }) {
       onClick={() => context.setActiveTab(value)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent/50",
+        "inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]",
         isActive
-          ? "bg-slate-800 text-emerald-accent shadow-sm font-semibold"
-          : "text-text-secondary hover:text-text-primary hover:bg-slate-800/40",
+          ? "bg-[#C8102E] text-white font-semibold"
+          : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]",
         className,
       )}
     >
@@ -161,7 +161,7 @@ export function TabsContent({
       tabIndex={0}
       hidden={!isActive}
       className={cn(
-        "mt-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent/50 focus-visible:rounded-xl animate-fade-in",
+        "mt-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:rounded-xl animate-fade-in",
         !isActive && "hidden",
         className,
       )}

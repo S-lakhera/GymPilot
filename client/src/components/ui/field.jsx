@@ -27,14 +27,14 @@ export function FieldLabel({
     <label
       htmlFor={htmlFor}
       className={cn(
-        "block text-xs font-semibold text-text-secondary uppercase tracking-wider",
+        "block text-xs font-semibold text-[#8A8D93] uppercase tracking-wider",
         className,
       )}
       {...props}
     >
       {children}
       {required && (
-        <span className="text-status-danger ml-1" aria-hidden="true">
+        <span className="text-[#C8102E] ml-1" aria-hidden="true">
           *
         </span>
       )}
@@ -49,7 +49,7 @@ export function FieldDescription({ className, id, children, ...props }) {
   return (
     <p
       id={id}
-      className={cn("text-xs text-text-muted mt-1", className)}
+      className={cn("text-xs text-[#8A8D93] mt-1", className)}
       {...props}
     >
       {children}
@@ -71,7 +71,7 @@ export function FieldError({ className, error, id, ...props }) {
       id={id}
       role="alert"
       className={cn(
-        "text-xs font-medium text-status-danger mt-1 flex items-center gap-1.5 animate-slide-in",
+        "text-xs font-medium text-rose-400 mt-1 flex items-center gap-1.5 animate-slide-in",
         className,
       )}
       {...props}
