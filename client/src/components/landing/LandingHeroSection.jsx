@@ -15,7 +15,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0B0B0C] pt-24 pb-16">
-      {/* Full-Bleed Background Video (cropped bottom-right watermark via scale + origin-top-left) */}
+      {/* Full-Bleed Background Video (cropped bottom-right watermark via scale + origin-bottom-left) */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         <video
           src="/media/hero-deadlift.mp4"
@@ -23,7 +23,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
           muted
           loop
           playsInline
-          className="w-full h-full object-cover scale-[1.06] origin-top-left"
+          className="w-full h-full object-cover object-[65%_18%] scale-[1.05] origin-bottom-left"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/75 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/40" />
@@ -31,7 +31,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
 
       {/* Left-Aligned Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-6">
+        <div className="max-w-2xl space-y-3 select-none">
           <p className="hero-stagger text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
             PERFORMANCE CLUB &amp; OPERATING SYSTEM
           </p>
