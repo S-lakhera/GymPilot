@@ -12,17 +12,6 @@ import { ROUTES } from "../../utils/constants.js";
 
 /**
  * Payment Receipt Dialog displayed after successful payment completion.
- *
- * @param {{
- *   isOpen: boolean,
- *   receiptData: {
- *     payment: Object,
- *     plan: Object,
- *     memberName?: string,
- *     memberEmail?: string
- *   },
- *   onClose: () => void
- * }} props
  */
 export function PaymentReceiptModal({ isOpen, receiptData, onClose }) {
   const navigate = useNavigate();
@@ -58,67 +47,65 @@ export function PaymentReceiptModal({ isOpen, receiptData, onClose }) {
       aria-modal="true"
       aria-labelledby="receipt-dialog-heading"
       ref={dialogRef}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in"
     >
-      <div className="bg-workspace-card border border-workspace-border rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
-        {/* Success Banner */}
+      <div className="bg-[#141416] border border-[#27272A] rounded-xl p-6 max-w-lg w-full shadow-2xl space-y-5">
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
+          <div className="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h3
             id="receipt-dialog-heading"
-            className="text-xl font-bold font-display text-text-primary"
+            className="text-2xl font-bold font-display uppercase text-[#F4F4F5]"
           >
             Payment Confirmed!
           </h3>
-          <p className="text-xs text-text-secondary">
+          <p className="text-xs text-[#8A8D93]">
             Your gym membership has been processed and confirmed.
           </p>
         </div>
 
-        {/* Printable Receipt Card */}
-        <div className="bg-slate-50 border border-workspace-border rounded-xl p-4.5 space-y-3.5 text-xs">
-          <div className="flex items-center justify-between border-b border-workspace-border/80 pb-3">
-            <div className="flex items-center gap-2 text-brand-dark font-bold">
-              <Receipt className="w-4 h-4 text-emerald-accent" />
+        <div className="bg-[#0B0B0C] border border-[#27272A] rounded-xl p-4 space-y-3.5 text-xs">
+          <div className="flex items-center justify-between border-b border-[#27272A] pb-3">
+            <div className="flex items-center gap-2 text-[#F4F4F5] font-bold">
+              <Receipt className="w-4 h-4 text-[#C8102E]" />
               <span>GymPilot Official Receipt</span>
             </div>
-            <span className="text-[11px] font-mono text-text-secondary">
+            <span className="text-[11px] font-mono text-[#8A8D93]">
               {payment.transaction_reference || payment.transactionReference}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 tabular-nums">
             <div>
-              <span className="text-[11px] text-text-muted block">
+              <span className="text-[11px] text-[#8A8D93] block">
                 Purchased Plan
               </span>
-              <strong className="text-text-primary text-xs font-semibold">
+              <strong className="text-[#F4F4F5] text-xs font-semibold">
                 {plan?.name || "Gym Membership"}
               </strong>
             </div>
             <div>
-              <span className="text-[11px] text-text-muted block">
+              <span className="text-[11px] text-[#8A8D93] block">
                 Duration
               </span>
-              <strong className="text-text-primary text-xs font-semibold">
+              <strong className="text-[#F4F4F5] text-xs font-semibold">
                 {plan?.duration_days || plan?.durationDays || 30} Days
               </strong>
             </div>
             <div>
-              <span className="text-[11px] text-text-muted block">
+              <span className="text-[11px] text-[#8A8D93] block">
                 Payment Method
               </span>
-              <span className="text-text-primary font-medium uppercase tracking-wider">
+              <span className="text-[#F4F4F5] font-medium uppercase tracking-wider">
                 {payment.payment_method || payment.paymentMethod || "UPI"}
               </span>
             </div>
             <div>
-              <span className="text-[11px] text-text-muted block">
+              <span className="text-[11px] text-[#8A8D93] block">
                 Transaction Date
               </span>
-              <span className="text-text-primary font-medium">
+              <span className="text-[#F4F4F5] font-medium">
                 {formatDateTime(
                   payment.payment_date || payment.paymentDate || new Date(),
                 )}
@@ -126,28 +113,25 @@ export function PaymentReceiptModal({ isOpen, receiptData, onClose }) {
             </div>
           </div>
 
-          <div className="border-t border-workspace-border/80 pt-3 flex items-center justify-between">
-            <span className="font-bold text-text-primary text-sm">
+          <div className="border-t border-[#27272A] pt-3 flex items-center justify-between tabular-nums">
+            <span className="font-bold text-[#F4F4F5] text-sm">
               Total Paid
             </span>
-            <span className="font-bold font-display text-base text-emerald-accent">
+            <span className="font-bold font-display text-xl text-emerald-400">
               {formatCurrency(payment.amount)}
             </span>
           </div>
         </div>
 
-        {/* Trust pill */}
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-text-muted">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-accent" /> Verified
-          Transaction • Stored securely in GymPilot Ledger
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#8A8D93]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#C8102E]" /> Verified Transaction • Stored securely in GymPilot Ledger
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-workspace-border">
+        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#27272A]">
           <button
             type="button"
             onClick={handlePrint}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-text-secondary hover:bg-slate-100 transition-colors inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] border border-[#27272A] transition-colors inline-flex items-center gap-1.5"
           >
             <Printer className="w-3.5 h-3.5" /> Print Receipt
           </button>

@@ -3,27 +3,15 @@ import { CreditCard, Lock, ShieldCheck } from "lucide-react";
 
 /**
  * Simulated Debit/Credit Card Payment View.
- *
- * @param {{
- *   cardData: {
- *     cardNumber: string,
- *     cardHolder: string,
- *     expiry: string,
- *     cvv: string
- *   },
- *   onCardChange: (field: string, value: string) => void
- * }} props
  */
 export function CardPaymentView({ cardData, onCardChange }) {
   const handleCardNumberChange = (e) => {
-    // Only digits, maximum 16 digits, auto-spaced every 4
     const digitsOnly = e.target.value.replace(/\D/g, "").slice(0, 16);
     const formatted = digitsOnly.replace(/(\d{4})(?=\d)/g, "$1 ");
     onCardChange("cardNumber", formatted);
   };
 
   const handleExpiryChange = (e) => {
-    // MM/YY format
     const clean = e.target.value.replace(/\D/g, "").slice(0, 4);
     if (clean.length >= 3) {
       onCardChange("expiry", `${clean.slice(0, 2)}/${clean.slice(2)}`);
@@ -40,30 +28,36 @@ export function CardPaymentView({ cardData, onCardChange }) {
   return (
     <div className="space-y-3 pt-1">
       {/* Card Visual Banner */}
-      <div className="p-4 rounded-xl bg-gradient-to-tr from-brand-dark to-slate-800 text-text-inverted shadow-md relative overflow-hidden border border-brand-border">
-        <div className="flex items-center justify-between text-xs text-slate-300">
+      <div
+        className="p-4 rounded-xl bg-[#0B0B0C] text-[#F4F4F5] relative overflow-hidden border border-[#27272A]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at top right, rgba(200,16,46,0.18), transparent 60%)",
+        }}
+      >
+        <div className="flex items-center justify-between text-xs text-[#8A8D93]">
           <span className="font-semibold uppercase tracking-wider">
             Debit / Credit Card
           </span>
-          <CreditCard className="w-5 h-5 text-emerald-accent" />
+          <CreditCard className="w-5 h-5 text-[#C8102E]" />
         </div>
-        <div className="mt-4 font-mono text-base tracking-widest text-emerald-300">
+        <div className="mt-4 font-mono text-base tracking-widest text-[#F4F4F5]">
           {cardData.cardNumber || "•••• •••• •••• ••••"}
         </div>
-        <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="mt-3 flex items-center justify-between text-[11px] text-[#8A8D93]">
           <div>
-            <div className="text-[9px] uppercase tracking-wider text-slate-500">
+            <div className="text-[9px] uppercase tracking-wider">
               Cardholder
             </div>
-            <div className="font-semibold text-slate-200 uppercase truncate max-w-[150px]">
+            <div className="font-semibold text-[#F4F4F5] uppercase truncate max-w-[150px]">
               {cardData.cardHolder || "YOUR NAME"}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[9px] uppercase tracking-wider text-slate-500">
+            <div className="text-[9px] uppercase tracking-wider">
               Expires
             </div>
-            <div className="font-mono text-slate-200">
+            <div className="font-mono text-[#F4F4F5]">
               {cardData.expiry || "MM/YY"}
             </div>
           </div>
@@ -73,7 +67,7 @@ export function CardPaymentView({ cardData, onCardChange }) {
       {/* Card Inputs */}
       <div className="space-y-2.5">
         <div>
-          <label htmlFor="card-number-input" className="text-[11px] font-semibold text-text-primary block mb-1">
+          <label htmlFor="card-number-input" className="text-[11px] font-semibold text-[#8A8D93] uppercase tracking-wider block mb-1">
             Card Number
           </label>
           <div className="relative">
@@ -83,14 +77,14 @@ export function CardPaymentView({ cardData, onCardChange }) {
               value={cardData.cardNumber}
               onChange={handleCardNumberChange}
               placeholder="4532 8920 1234 5678"
-              className="w-full text-xs px-3 py-2 rounded-xl bg-workspace border border-workspace-border text-text-primary font-mono focus:ring-2 focus:ring-emerald-accent/50 focus:border-emerald-accent outline-none"
+              className="w-full text-xs px-3 py-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] font-mono focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E] outline-none"
             />
-            <CreditCard className="w-4 h-4 text-text-muted absolute right-3 top-2.5" />
+            <CreditCard className="w-4 h-4 text-[#8A8D93] absolute right-3 top-2.5" />
           </div>
         </div>
 
         <div>
-          <label htmlFor="card-holder-input" className="text-[11px] font-semibold text-text-primary block mb-1">
+          <label htmlFor="card-holder-input" className="text-[11px] font-semibold text-[#8A8D93] uppercase tracking-wider block mb-1">
             Cardholder Name
           </label>
           <input
@@ -101,13 +95,13 @@ export function CardPaymentView({ cardData, onCardChange }) {
               onCardChange("cardHolder", e.target.value.toUpperCase())
             }
             placeholder="NAME ON CARD"
-            className="w-full text-xs px-3 py-2 rounded-xl bg-workspace border border-workspace-border text-text-primary uppercase focus:ring-2 focus:ring-emerald-accent/50 focus:border-emerald-accent outline-none"
+            className="w-full text-xs px-3 py-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] uppercase focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E] outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="card-expiry-input" className="text-[11px] font-semibold text-text-primary block mb-1">
+            <label htmlFor="card-expiry-input" className="text-[11px] font-semibold text-[#8A8D93] uppercase tracking-wider block mb-1">
               Valid Thru
             </label>
             <input
@@ -116,11 +110,11 @@ export function CardPaymentView({ cardData, onCardChange }) {
               value={cardData.expiry}
               onChange={handleExpiryChange}
               placeholder="MM/YY"
-              className="w-full text-xs px-3 py-2 rounded-xl bg-workspace border border-workspace-border text-text-primary font-mono focus:ring-2 focus:ring-emerald-accent/50 focus:border-emerald-accent outline-none"
+              className="w-full text-xs px-3 py-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] font-mono focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E] outline-none"
             />
           </div>
           <div>
-            <label htmlFor="card-cvv-input" className="text-[11px] font-semibold text-text-primary block mb-1">
+            <label htmlFor="card-cvv-input" className="text-[11px] font-semibold text-[#8A8D93] uppercase tracking-wider block mb-1">
               CVV / CVC
             </label>
             <div className="relative">
@@ -131,17 +125,16 @@ export function CardPaymentView({ cardData, onCardChange }) {
                 onChange={handleCvvChange}
                 placeholder="•••"
                 maxLength={3}
-                className="w-full text-xs px-3 py-2 rounded-xl bg-workspace border border-workspace-border text-text-primary font-mono focus:ring-2 focus:ring-emerald-accent/50 focus:border-emerald-accent outline-none"
+                className="w-full text-xs px-3 py-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] font-mono focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E] outline-none"
               />
-              <Lock className="w-3.5 h-3.5 text-text-muted absolute right-3 top-2.5" />
+              <Lock className="w-3.5 h-3.5 text-[#8A8D93] absolute right-3 top-2.5" />
             </div>
           </div>
         </div>
       </div>
 
-      <p className="text-[11px] text-text-muted flex items-center gap-1.5 pt-1">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-accent" /> Simulated
-        256-bit bank encryption. Test card details accepted.
+      <p className="text-[11px] text-[#8A8D93] flex items-center gap-1.5 pt-1">
+        <ShieldCheck className="w-3.5 h-3.5 text-[#C8102E]" /> Simulated 256-bit bank encryption. Test card details accepted.
       </p>
     </div>
   );

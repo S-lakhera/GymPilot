@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Dumbbell, ShieldCheck, Flame, Loader2 } from "lucide-react";
+import { Dumbbell, ShieldCheck, Flame, Loader2, Sparkles } from "lucide-react";
 import { ROUTES } from "../../utils/constants.js";
 import { usePlans } from "../../hooks/usePlans.js";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -27,25 +27,23 @@ export function PublicPlanCatalog() {
       navigate(ROUTES.DASHBOARD);
       return;
     }
-    // Redirect guest to registration with return intent
     navigate(ROUTES.REGISTER, {
       state: { from: ROUTES.PLANS, selectedPlanId: plan.id },
     });
   };
 
   return (
-    <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-in fade-in duration-150">
+    <div className="pt-28 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Hero Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-accent text-xs font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#141416] border border-[#27272A] text-[#C8102E] text-xs font-bold uppercase tracking-[0.2em]">
           <Flame className="w-3.5 h-3.5" /> Transform Your Fitness
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-text-primary tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-tight">
           Flexible Gym Memberships Designed For Your Goals
         </h1>
-        <p className="text-sm text-text-secondary leading-relaxed">
-          Select from our multi-category training passes. Enjoy unlimited floor
-          access, top-tier coaches, and zero hidden cancellation fees.
+        <p className="text-sm text-[#8A8D93] leading-relaxed">
+          Select from our multi-category training passes. Enjoy unlimited floor access, top-tier coaches, and zero hidden cancellation fees.
         </p>
       </div>
 
@@ -60,18 +58,18 @@ export function PublicPlanCatalog() {
 
       {/* Plans Catalog Grid */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center p-16 text-center text-text-secondary">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-accent mb-3" />
+        <div className="flex flex-col items-center justify-center p-16 text-center text-[#8A8D93]">
+          <Loader2 className="w-8 h-8 animate-spin text-[#C8102E] mb-3" />
           <p className="text-sm font-semibold">Loading membership plans...</p>
         </div>
       ) : error ? (
-        <div className="p-6 rounded-2xl bg-red-50 border border-red-200 text-center text-xs text-status-danger max-w-md mx-auto">
+        <div className="p-6 rounded-xl bg-rose-950/60 border border-rose-500/30 text-center text-xs text-rose-300 max-w-md mx-auto">
           {error.message || "Failed to load membership plans."}
         </div>
       ) : filteredPlans.length === 0 ? (
-        <div className="p-12 text-center text-text-secondary border border-dashed border-workspace-border rounded-2xl max-w-md mx-auto">
-          <Dumbbell className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-text-primary">
+        <div className="p-12 text-center text-[#8A8D93] border border-dashed border-[#27272A] bg-[#141416] rounded-xl max-w-md mx-auto">
+          <Dumbbell className="w-8 h-8 text-[#27272A] mx-auto mb-2" />
+          <p className="text-sm font-bold text-[#F4F4F5]">
             No Plans Available
           </p>
           <p className="text-xs mt-1">
@@ -92,18 +90,15 @@ export function PublicPlanCatalog() {
       )}
 
       {/* Trust Badges */}
-      <div className="pt-8 border-t border-workspace-border/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-text-secondary">
+      <div className="pt-8 border-t border-[#27272A] grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-[#8A8D93]">
         <div className="flex items-center justify-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-accent" /> No Hidden
-          Joining Fees
+          <ShieldCheck className="w-4 h-4 text-[#C8102E]" /> No Hidden Joining Fees
         </div>
         <div className="flex items-center justify-center gap-2">
-          <Sparkles className="w-4 h-4 text-emerald-accent" /> Multi-Category
-          Independence
+          <Sparkles className="w-4 h-4 text-[#C8102E]" /> Multi-Category Independence
         </div>
         <div className="flex items-center justify-center gap-2">
-          <Dumbbell className="w-4 h-4 text-emerald-accent" /> Certified
-          Personal Induction
+          <Dumbbell className="w-4 h-4 text-[#C8102E]" /> Certified Personal Induction
         </div>
       </div>
     </div>
