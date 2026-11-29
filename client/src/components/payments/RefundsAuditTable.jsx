@@ -9,8 +9,8 @@ import { formatCurrency, formatDateTime } from "../../utils/formatters.js";
 export function RefundsAuditTable({ refunds }) {
   if (!refunds || refunds.length === 0) {
     return (
-      <div className="text-center py-16 px-4 rounded-xl border border-zinc-800 bg-zinc-900/40">
-        <p className="text-sm text-zinc-400">
+      <div className="text-center py-16 px-4 rounded-2xl border border-[#27272A] bg-[#141416]">
+        <p className="text-sm text-[#8A8D93]">
           No refunds have been processed in this period.
         </p>
       </div>
@@ -18,9 +18,9 @@ export function RefundsAuditTable({ refunds }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/60 shadow-lg">
+    <div className="overflow-x-auto rounded-2xl border border-[#27272A] bg-[#141416] shadow-lg">
       <table className="w-full text-left text-xs">
-        <thead className="bg-zinc-800/60 text-zinc-400 uppercase tracking-wider font-medium text-[11px] border-b border-zinc-800">
+        <thead className="bg-[#1E1E22] text-[#8A8D93] uppercase tracking-wider font-medium text-[11px] border-b border-[#27272A]">
           <tr>
             <th className="py-3.5 px-4">Refund Ref / ID</th>
             <th className="py-3.5 px-4">Payment Ref</th>
@@ -31,21 +31,21 @@ export function RefundsAuditTable({ refunds }) {
             <th className="py-3.5 px-4 text-right">Status</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-800/60 text-zinc-300">
+        <tbody className="divide-y divide-[#27272A] text-[#F4F4F5]">
           {refunds.map((r) => (
-            <tr key={r.id} className="hover:bg-zinc-800/30 transition-colors">
-              <td className="py-3.5 px-4 font-mono font-semibold text-zinc-200">
+            <tr key={r.id} className="hover:bg-[#1E1E22]/60 transition-colors">
+              <td className="py-3.5 px-4 font-mono font-semibold text-[#F4F4F5]">
                 {r.gateway_refund_reference || `RFND-${r.id}`}
-                <div className="text-[10px] text-zinc-500 font-normal">
+                <div className="text-[10px] text-[#8A8D93] font-normal">
                   ID #{r.id}
                 </div>
               </td>
 
-              <td className="py-3.5 px-4 font-mono text-zinc-400">
+              <td className="py-3.5 px-4 font-mono text-[#8A8D93]">
                 {r.payment_reference || `TXN-${r.payment_id}`}
               </td>
 
-              <td className="py-3.5 px-4 font-medium text-zinc-100">
+              <td className="py-3.5 px-4 font-medium text-[#F4F4F5]">
                 {r.member_name || "Member"}
               </td>
 
@@ -53,11 +53,11 @@ export function RefundsAuditTable({ refunds }) {
                 {formatCurrency(r.amount)}
               </td>
 
-              <td className="py-3.5 px-4 text-zinc-300 max-w-xs truncate">
+              <td className="py-3.5 px-4 text-[#A1A1AA] max-w-xs truncate">
                 {r.reason}
               </td>
 
-              <td className="py-3.5 px-4 text-zinc-400 whitespace-nowrap text-[11px]">
+              <td className="py-3.5 px-4 text-[#8A8D93] whitespace-nowrap text-[11px]">
                 {formatDateTime(r.created_at)}
               </td>
 

@@ -165,7 +165,7 @@ export function IssueRefundModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="refund-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget && !refunding) onClose();
       }}
@@ -173,17 +173,17 @@ export function IssueRefundModal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl p-6 relative focus:outline-none"
+        className="w-full max-w-md bg-[#141416] border border-[#27272A] rounded-2xl shadow-2xl p-6 relative focus:outline-none"
       >
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
           <div>
             <h2
               id="refund-modal-title"
-              className="text-lg font-bold text-zinc-100 font-heading"
+              className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-tight"
             >
               Issue Payment Refund
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-[#8A8D93]">
               Transaction Ref #{payment.transaction_reference || payment.id}
             </p>
           </div>
@@ -191,28 +191,28 @@ export function IssueRefundModal({
             type="button"
             onClick={onClose}
             disabled={refunding}
-            className="text-zinc-400 hover:text-zinc-200 text-lg leading-none p-1 rounded hover:bg-zinc-800"
+            className="text-[#8A8D93] hover:text-[#F4F4F5] text-lg leading-none p-1 rounded hover:bg-[#1E1E22]"
           >
             ×
           </button>
         </div>
 
         {/* Financial Ceiling Balance Breakdown */}
-        <div className="mt-4 p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-2 text-xs">
+        <div className="mt-4 p-4 rounded-xl bg-[#1E1E22] border border-[#27272A] space-y-2 text-xs">
           <div className="flex justify-between">
-            <span className="text-zinc-400">Original Gross Paid:</span>
-            <span className="font-semibold text-zinc-200">
+            <span className="text-[#8A8D93]">Original Gross Paid:</span>
+            <span className="font-semibold text-[#F4F4F5]">
               {formatCurrency(amount)}
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-zinc-400">Previously Refunded:</span>
+            <span className="text-[#8A8D93]">Previously Refunded:</span>
             <span className="font-semibold text-amber-400">
               {formatCurrency(refundedAmount)}
             </span>
           </div>
-          <div className="flex justify-between border-t border-zinc-800 pt-2 font-bold">
-            <span className="text-zinc-300">Remaining Refundable Balance:</span>
+          <div className="flex justify-between border-t border-[#27272A] pt-2 font-bold">
+            <span className="text-[#F4F4F5]">Remaining Refundable Balance:</span>
             <span className="text-emerald-400">
               {formatCurrency(remainingCeiling)}
             </span>
@@ -226,13 +226,13 @@ export function IssueRefundModal({
           {/* Refund Amount */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-zinc-300 font-medium">
+              <label className="text-[#F4F4F5] font-medium">
                 Refund Amount (₹ INR) *
               </label>
               <button
                 type="button"
                 onClick={() => setValue("amount", remainingCeiling)}
-                className="text-[11px] text-emerald-400 hover:text-emerald-300 font-semibold"
+                className="text-[11px] text-[#E01536] hover:text-[#F4F4F5] font-semibold transition-colors"
               >
                 Full Remaining
               </button>
@@ -242,7 +242,7 @@ export function IssueRefundModal({
               step="any"
               max={remainingCeiling}
               {...register("amount")}
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
             />
             {errors.amount && (
               <p className="mt-1 text-rose-400 text-[11px]">
@@ -253,14 +253,14 @@ export function IssueRefundModal({
 
           {/* Reason */}
           <div>
-            <label className="block text-zinc-300 font-medium mb-1">
+            <label className="block text-[#F4F4F5] font-medium mb-1">
               Reason for Refund *
             </label>
             <textarea
               rows={3}
               {...register("reason")}
               placeholder="e.g. Member relocated; Customer service concession..."
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] placeholder-[#8A8D93] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
             />
             {errors.reason && (
               <p className="mt-1 text-rose-400 text-[11px]">
@@ -276,12 +276,12 @@ export function IssueRefundModal({
           )}
 
           {/* Modal Actions */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#27272A]">
             <button
               type="button"
               onClick={onClose}
               disabled={refunding}
-              className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1E1E22] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors disabled:opacity-50"
             >
               Cancel
             </button>
@@ -290,7 +290,7 @@ export function IssueRefundModal({
               type="submit"
               disabled={refunding || remainingCeiling <= 0 || !isOnline}
               title={!isOnline ? "Network offline - refunds require an internet connection" : undefined}
-              className="px-5 py-2 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-5 py-2 rounded-lg text-xs font-semibold bg-[#C8102E] hover:bg-[#E01536] text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-lg shadow-[#C8102E]/25"
             >
               {refunding ? (
                 <>
