@@ -19,16 +19,16 @@ export function MemberTable({
 }) {
   if (!members || members.length === 0) {
     return (
-      <div className="text-center py-16 px-4 rounded-xl border border-zinc-800 bg-zinc-900/40">
-        <p className="text-sm text-zinc-400">No member accounts match the current filter or search criteria.</p>
+      <div className="text-center py-16 px-4 rounded-xl border border-[#27272A] bg-[#141416]">
+        <p className="text-sm text-[#8A8D93]">No member accounts match the current filter or search criteria.</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/60 shadow-lg">
+    <div className="overflow-x-auto rounded-2xl border border-[#27272A] bg-[#141416] shadow-lg">
       <table className="w-full text-left text-xs">
-        <thead className="bg-zinc-800/60 text-zinc-400 uppercase tracking-wider font-medium text-[11px] border-b border-zinc-800">
+        <thead className="bg-[#1E1E22] text-[#8A8D93] uppercase tracking-wider font-medium text-[11px] border-b border-[#27272A]">
           <tr>
             <th className="py-3.5 px-4">Member</th>
             <th className="py-3.5 px-4">Phone</th>
@@ -38,31 +38,31 @@ export function MemberTable({
             <th className="py-3.5 px-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-800/60 text-zinc-300">
+        <tbody className="divide-y divide-[#27272A] text-[#F4F4F5]">
           {members.map((member) => {
             const isActive = Boolean(member.is_active);
             const initials = `${member.first_name?.[0] || ""}${member.last_name?.[0] || ""}`.toUpperCase() || "M";
             const isToggling = togglingId === member.id;
 
             return (
-              <tr key={member.id} className="hover:bg-zinc-800/30 transition-colors">
+              <tr key={member.id} className="hover:bg-[#1E1E22]/60 transition-colors">
                 <td className="py-3.5 px-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] flex items-center justify-center font-bold text-xs shrink-0">
                       {initials}
                     </div>
                     <div>
-                      <div className="font-semibold text-zinc-100">
+                      <div className="font-semibold text-[#F4F4F5]">
                         {member.first_name} {member.last_name}
                       </div>
-                      <div className="text-[11px] text-zinc-400 font-mono">
+                      <div className="text-[11px] text-[#8A8D93] font-mono">
                         {member.email}
                       </div>
                     </div>
                   </div>
                 </td>
 
-                <td className="py-3.5 px-4 text-zinc-300 font-mono">
+                <td className="py-3.5 px-4 text-[#A1A1AA] font-mono">
                   {member.phone || "—"}
                 </td>
 
@@ -83,24 +83,24 @@ export function MemberTable({
                   </span>
                 </td>
 
-                <td className="py-3.5 px-4 text-zinc-400">
+                <td className="py-3.5 px-4 text-[#8A8D93]">
                   {member.emergency_contact_name ? (
                     <div>
-                      <span className="text-zinc-200 font-medium">
+                      <span className="text-[#F4F4F5] font-medium">
                         {member.emergency_contact_name}
                       </span>
                       {member.emergency_contact_phone && (
-                        <div className="text-[10px] text-zinc-500 font-mono">
+                        <div className="text-[10px] text-[#8A8D93] font-mono">
                           {member.emergency_contact_phone}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <span className="text-zinc-600 italic">Not provided</span>
+                    <span className="text-[#8A8D93]/60 italic">Not provided</span>
                   )}
                 </td>
 
-                <td className="py-3.5 px-4 whitespace-nowrap text-zinc-400">
+                <td className="py-3.5 px-4 whitespace-nowrap text-[#8A8D93]">
                   {formatDate(member.created_at)}
                 </td>
 
@@ -108,7 +108,7 @@ export function MemberTable({
                   <button
                     type="button"
                     onClick={() => onViewMember(member)}
-                    className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors"
+                    className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium text-[#F4F4F5] bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E]/50 hover:text-[#E01536] transition-colors"
                   >
                     View
                   </button>

@@ -146,7 +146,7 @@ export function MemberStatusToggleModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="status-toggle-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget && !toggling) onClose();
       }}
@@ -154,7 +154,7 @@ export function MemberStatusToggleModal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl p-6 relative focus:outline-none"
+        className="w-full max-w-md bg-[#141416] border border-[#27272A] rounded-2xl shadow-2xl p-6 relative focus:outline-none"
       >
         <div
           className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold mb-4 ${
@@ -168,7 +168,7 @@ export function MemberStatusToggleModal({
 
         <h2
           id="status-toggle-title"
-          className="text-lg font-bold text-zinc-100 font-heading"
+          className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-tight"
         >
           {nextState ? "Reactivate Member Account?" : "Deactivate Member Account?"}
         </h2>
@@ -182,7 +182,7 @@ export function MemberStatusToggleModal({
           </div>
         )}
 
-        <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
+        <p className="mt-2 text-xs text-[#8A8D93] leading-relaxed">
           {nextState
             ? `Reactivating ${member.first_name || member.firstName}'s account will restore their gym access and allow them to log into GymPilot again.`
             : `Deactivating ${member.first_name || member.firstName}'s account will immediately revoke all active login sessions and block further access until reactivated.`}
@@ -200,7 +200,7 @@ export function MemberStatusToggleModal({
             type="button"
             onClick={onClose}
             disabled={toggling}
-            className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1E1E22] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
@@ -213,7 +213,7 @@ export function MemberStatusToggleModal({
             title={!isOnline ? "Network offline - status updates require an internet connection" : undefined}
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 ${
               nextState
-                ? "bg-emerald-600 hover:bg-emerald-500 text-white"
+                ? "bg-[#C8102E] hover:bg-[#E01536] text-white"
                 : "bg-rose-600 hover:bg-rose-500 text-white"
             }`}
           >
