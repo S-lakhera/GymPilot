@@ -6,22 +6,8 @@ import { ROUTES } from "../../utils/constants.js";
 
 /**
  * Hero Pass Card for Member Dashboard.
- * Highlights the primary, nearest-expiring active membership pass.
- * Styled with full height flex-col distribution to pair evenly with the Attendance Heatmap card.
- *
- * @param {{
- *   pass: {
- *     subscriptionId: number,
- *     planName: string,
- *     categoryName: string,
- *     startDate: string,
- *     endDate: string,
- *     daysRemaining: number,
- *     status: string
- *   },
- *   hasQueuedRenewal?: boolean,
- *   queuedRenewal?: Object
- * }} props
+ * Highlights the primary, nearest-expiring active membership pass with a subtle
+ * radial Cherry Crimson corner glow and tabular validity metrics.
  */
 export function HeroPassCard({ pass, hasQueuedRenewal = false, queuedRenewal = null }) {
   if (!pass) return null;
@@ -29,31 +15,34 @@ export function HeroPassCard({ pass, hasQueuedRenewal = false, queuedRenewal = n
   const isExpiringSoon = pass.daysRemaining <= 7;
 
   return (
-    <div className="gym-dark-card relative overflow-hidden shadow-xl border border-brand-border h-full flex flex-col justify-between p-4 sm:p-6">
-      {/* Background Accent Glow */}
-      <div className="absolute top-0 right-0 -mt-8 -mr-8 w-48 h-48 bg-emerald-accent/10 rounded-full blur-3xl pointer-events-none" />
-
+    <div
+      className="bg-[#141416] border border-[#27272A] rounded-xl relative overflow-hidden h-full flex flex-col justify-between p-5 sm:p-6"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at top right, rgba(200,16,46,0.14), transparent 60%)",
+      }}
+    >
       {/* Card Content Distributed at Full Height */}
       <div className="relative z-10 flex flex-col justify-between h-full space-y-6">
         {/* Top: Category/Status Badges & Pass Name + Validity */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-accent/15 text-emerald-accent text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-xs font-bold uppercase tracking-wider">
               <Ticket className="w-3.5 h-3.5" />
               Active Pass
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-brand-surface border border-brand-border text-text-muted text-xs font-medium">
+            <span className="px-2.5 py-1 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#8A8D93] text-xs font-medium">
               {pass.categoryName}
             </span>
           </div>
 
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-text-inverted tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-tight">
               {pass.planName}
             </h2>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-text-muted mt-2">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#8A8D93] mt-2 tabular-nums">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-emerald-accent" />
+                <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
                 Valid: {formatDate(pass.startDate)} – {formatDate(pass.endDate)}
               </span>
             </div>
@@ -61,16 +50,16 @@ export function HeroPassCard({ pass, hasQueuedRenewal = false, queuedRenewal = n
         </div>
 
         {/* Bottom Action Group: Expiration Days Badge & Renewal CTA */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 border-t border-brand-border/60">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 border-t border-[#27272A]">
           <div
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold tabular-nums border ${
               isExpiringSoon
-                ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                ? "bg-orange-500/10 text-orange-400 border-orange-500/25"
+                : "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
             }`}
           >
             {isExpiringSoon ? (
-              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-orange-400 shrink-0" />
             ) : (
               <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
             )}
@@ -82,8 +71,8 @@ export function HeroPassCard({ pass, hasQueuedRenewal = false, queuedRenewal = n
 
           <div className="w-full sm:w-auto">
             {hasQueuedRenewal ? (
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold">
-                <CheckCircle className="w-4 h-4 text-sky-400 shrink-0" />
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/25 text-xs font-semibold tabular-nums">
+                <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>
                   Renewal Scheduled ({formatDate(queuedRenewal?.startDate)})
                 </span>
