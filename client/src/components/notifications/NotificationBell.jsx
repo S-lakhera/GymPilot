@@ -45,11 +45,11 @@ function getNotificationIcon(type) {
     case 'COACH_REQUEST_REJECTED':
       return <XCircle className="w-4 h-4 text-rose-400" />;
     case 'WORKOUT_PLAN_ASSIGNED':
-      return <Dumbbell className="w-4 h-4 text-indigo-400" />;
+      return <Dumbbell className="w-4 h-4 text-[#C8102E]" />;
     case 'COACH_REQUEST_SUBMITTED':
       return <UserCheck className="w-4 h-4 text-sky-400" />;
     default:
-      return <Sparkles className="w-4 h-4 text-primary-400" />;
+      return <Sparkles className="w-4 h-4 text-[#C8102E]" />;
   }
 }
 
@@ -69,7 +69,6 @@ export function NotificationBell() {
     deleteNotification,
   } = useNotifications({ autoFetch: true, pollInterval: 45000 });
 
-  // Close popover on outside click or Escape key
   useEffect(() => {
     function handleClickOutside(event) {
       if (
@@ -120,7 +119,7 @@ export function NotificationBell() {
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition focus:outline-none focus:ring-2 focus:ring-primary-500"
+        className="relative p-2 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
         aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
@@ -129,7 +128,7 @@ export function NotificationBell() {
         {unreadCount > 0 && (
           <span
             data-testid="unread-badge"
-            className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-rose-500 rounded-full animate-pulse"
+            className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-[#C8102E] rounded-full"
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
@@ -139,9 +138,8 @@ export function NotificationBell() {
       {/* Popover Dropdown Panel */}
       {isOpen && (
         <>
-          {/* Mobile Backdrop */}
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 sm:hidden"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 sm:hidden"
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
           />
@@ -150,133 +148,135 @@ export function NotificationBell() {
             ref={popoverRef}
             role="dialog"
             aria-label="Notifications panel"
-            className="fixed inset-x-3.5 top-16 mt-1 z-50 max-w-sm mx-auto w-auto max-h-[calc(100dvh-5.5rem)] rounded-2xl sm:absolute sm:inset-auto sm:top-full sm:right-0 sm:left-auto sm:mt-2 sm:w-96 sm:max-w-none sm:mx-0 sm:max-h-[520px] sm:rounded-xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden flex flex-col"
+            className="fixed inset-x-3.5 top-16 mt-1 z-50 max-w-sm mx-auto w-auto max-h-[calc(100dvh-5.5rem)] rounded-xl sm:absolute sm:inset-auto sm:top-full sm:right-0 sm:left-auto sm:mt-2 sm:w-96 sm:max-w-none sm:mx-0 sm:max-h-[520px] bg-[#141416] border border-[#27272A] shadow-2xl overflow-hidden flex flex-col"
           >
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
-            <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-white text-sm">Notifications</h3>
-              {unreadCount > 0 && (
-                <span className="px-2 py-0.5 text-xs font-medium bg-primary-500/20 text-primary-400 rounded-full border border-primary-500/30">
-                  {unreadCount} new
-                </span>
-              )}
-            </div>
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#27272A] bg-[#141416]">
+              <div className="flex items-center gap-2">
+                <h3 className="font-display font-bold uppercase tracking-wider text-[#F4F4F5] text-sm">
+                  Notifications
+                </h3>
+                {unreadCount > 0 && (
+                  <span className="px-2 py-0.5 text-xs font-medium bg-[#C8102E]/15 text-[#F4F4F5] rounded-md border border-[#C8102E]/35">
+                    {unreadCount} new
+                  </span>
+                )}
+              </div>
 
-            <div className="flex items-center gap-1">
-              {unreadCount > 0 && (
+              <div className="flex items-center gap-1">
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={markAllAsRead}
+                    className="flex items-center gap-1 text-xs text-[#8A8D93] hover:text-[#F4F4F5] px-2 py-1 rounded transition"
+                    title="Mark all as read"
+                  >
+                    <CheckCheck className="w-3.5 h-3.5 text-[#C8102E]" />
+                    <span>Mark all read</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={markAllAsRead}
-                  className="flex items-center gap-1 text-xs text-slate-400 hover:text-primary-400 px-2 py-1 rounded transition"
-                  title="Mark all as read"
+                  onClick={() => setIsOpen(false)}
+                  className="p-1 text-[#8A8D93] hover:text-[#F4F4F5] rounded-lg transition"
+                  aria-label="Close notifications"
                 >
-                  <CheckCheck className="w-3.5 h-3.5" />
-                  <span>Mark all read</span>
+                  <X className="w-4 h-4" />
                 </button>
-              )}
+              </div>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="flex items-center gap-2 px-4 py-2 border-b border-[#27272A] bg-[#0B0B0C]/70 text-xs">
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg transition"
-                aria-label="Close notifications"
+                onClick={() => setFilterUnread(false)}
+                className={`px-2.5 py-1 rounded-md font-medium transition ${
+                  !filterUnread
+                    ? 'bg-[#C8102E] text-white'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]'
+                }`}
               >
-                <X className="w-4 h-4" />
+                All ({notifications.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFilterUnread(true)}
+                className={`px-2.5 py-1 rounded-md font-medium transition ${
+                  filterUnread
+                    ? 'bg-[#C8102E] text-white'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]'
+                }`}
+              >
+                Unread ({unreadCount})
               </button>
             </div>
-          </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-2 px-4 py-2 border-b border-slate-800/60 bg-slate-950/40 text-xs">
-            <button
-              type="button"
-              onClick={() => setFilterUnread(false)}
-              className={`px-2.5 py-1 rounded-full font-medium transition ${
-                !filterUnread
-                  ? 'bg-slate-800 text-white'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              All ({notifications.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterUnread(true)}
-              className={`px-2.5 py-1 rounded-full font-medium transition ${
-                filterUnread
-                  ? 'bg-slate-800 text-white'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Unread ({unreadCount})
-            </button>
-          </div>
-
-          {/* List Content */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-800/50">
-            {loading && notifications.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 text-sm">
-                Loading notifications...
-              </div>
-            ) : displayedNotifications.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 text-sm">
-                {filterUnread ? 'No unread notifications' : 'No notifications yet'}
-              </div>
-            ) : (
-              displayedNotifications.map((notif) => (
-                <div
-                  key={notif.id}
-                  onClick={() => handleNotificationClick(notif)}
-                  className={`group relative flex items-start gap-3 p-3.5 transition cursor-pointer ${
-                    notif.isRead
-                      ? 'hover:bg-slate-800/40 opacity-80 hover:opacity-100'
-                      : 'bg-slate-800/30 hover:bg-slate-800/60'
-                  }`}
-                >
-                  {/* Icon badge */}
-                  <div className="flex-shrink-0 mt-0.5 p-2 rounded-lg bg-slate-800/80 border border-slate-700/50">
-                    {getNotificationIcon(notif.type)}
-                  </div>
-
-                  {/* Body */}
-                  <div className="flex-1 min-w-0 pr-6">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <p className={`text-xs font-semibold truncate ${notif.isRead ? 'text-slate-300' : 'text-white'}`}>
-                        {notif.title}
-                      </p>
-                      {!notif.isRead && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary-400 flex-shrink-0" />
-                      )}
-                    </div>
-                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                      {notif.message}
-                    </p>
-                    <span className="inline-block mt-1.5 text-[10px] text-slate-500 font-medium">
-                      {formatRelativeTime(notif.createdAt)}
-                    </span>
-                  </div>
-
-                  {/* Action buttons */}
-                  <div className="absolute right-2 top-3 flex items-center gap-1 opacity-70 sm:opacity-0 group-hover:opacity-100 transition">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        deleteNotification(notif.id);
-                      }}
-                      className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-slate-700/50 transition"
-                      aria-label="Delete notification"
-                      title="Delete"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+            {/* List Content */}
+            <div className="flex-1 overflow-y-auto divide-y divide-[#27272A]">
+              {loading && notifications.length === 0 ? (
+                <div className="p-8 text-center text-[#8A8D93] text-sm">
+                  Loading notifications...
                 </div>
-              ))
-            )}
+              ) : displayedNotifications.length === 0 ? (
+                <div className="p-8 text-center text-[#8A8D93] text-sm">
+                  {filterUnread ? 'No unread notifications' : 'No notifications yet'}
+                </div>
+              ) : (
+                displayedNotifications.map((notif) => (
+                  <div
+                    key={notif.id}
+                    onClick={() => handleNotificationClick(notif)}
+                    className={`group relative flex items-start gap-3 p-3.5 transition cursor-pointer ${
+                      notif.isRead
+                        ? 'hover:bg-[#1E1E22]/50 opacity-80 hover:opacity-100'
+                        : 'bg-[#1E1E22]/40 hover:bg-[#1E1E22]/80'
+                    }`}
+                  >
+                    {/* Icon badge */}
+                    <div className="flex-shrink-0 mt-0.5 p-2 rounded-lg bg-[#1E1E22] border border-[#27272A]">
+                      {getNotificationIcon(notif.type)}
+                    </div>
+
+                    {/* Body */}
+                    <div className="flex-1 min-w-0 pr-6">
+                      <div className="flex items-center gap-1.5 mb-0.5">
+                        <p className={`text-xs font-semibold truncate ${notif.isRead ? 'text-[#8A8D93]' : 'text-[#F4F4F5]'}`}>
+                          {notif.title}
+                        </p>
+                        {!notif.isRead && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] flex-shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-xs text-[#8A8D93] line-clamp-2 leading-relaxed">
+                        {notif.message}
+                      </p>
+                      <span className="inline-block mt-1.5 text-[10px] text-[#8A8D93] font-medium tabular-nums">
+                        {formatRelativeTime(notif.createdAt)}
+                      </span>
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="absolute right-2 top-3 flex items-center gap-1 opacity-70 sm:opacity-0 group-hover:opacity-100 transition">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteNotification(notif.id);
+                        }}
+                        className="p-1 rounded text-[#8A8D93] hover:text-rose-400 hover:bg-[#27272A] transition"
+                        aria-label="Delete notification"
+                        title="Delete"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
-        </div>
-      </>
+        </>
       )}
     </div>
   );
