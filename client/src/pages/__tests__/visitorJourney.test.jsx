@@ -115,14 +115,16 @@ describe("Visitor Journey E2E Integration Suite", () => {
     const { unmount: unmountLanding } = renderVisitorFlow(ROUTES.HOME);
 
     expect(
-      screen.getByRole("heading", { name: /Elevate Your Gym Experience with/i })
+      screen.getByRole("heading", { name: /FORGE STRENGTH\./i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/Role-tailored interfaces for administrators/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Precision membership passes, live floor check-ins/i)
+    ).toBeInTheDocument();
 
     // Verify CTAs for unauthenticated visitor
-    const getStartedLink = screen.getByRole("link", { name: /Get Started Free/i });
+    const exploreLink = screen.getByRole("link", { name: /Explore Memberships/i });
     const signInLink = screen.getByRole("link", { name: /Member Sign In/i });
-    expect(getStartedLink).toHaveAttribute("href", ROUTES.REGISTER);
+    expect(exploreLink).toHaveAttribute("href", "#memberships");
     expect(signInLink).toHaveAttribute("href", ROUTES.LOGIN);
 
     unmountLanding();
