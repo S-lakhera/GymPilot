@@ -1,5 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { formatDate } from "../../utils/formatters.js";
+import { ROUTES } from "../../utils/constants.js";
 import { StatusBadge } from "./StatusBadge.jsx";
 import { Users, ArrowUpRight } from "lucide-react";
 
@@ -12,48 +14,48 @@ import { Users, ArrowUpRight } from "lucide-react";
  */
 export function RecentMembersTable({ members = [] }) {
   return (
-    <div className="bg-workspace-card border border-workspace-border rounded-2xl p-5 shadow-sm flex flex-col h-full">
+    <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5 flex flex-col h-full">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-base font-bold font-display text-text-primary">
+          <h2 className="text-lg font-bold font-display uppercase text-[#F4F4F5]">
             Recent Member Registrations
           </h2>
-          <p className="text-xs text-text-secondary mt-0.5">
+          <p className="text-xs text-[#8A8D93] mt-0.5">
             Latest member on-boarding activity
           </p>
         </div>
-        <span
-          className="text-xs font-medium text-text-muted cursor-not-allowed inline-flex items-center gap-1 opacity-70"
-          title="Full member management available in Phase 5.6"
+        <Link
+          to={ROUTES.MEMBERS}
+          className="text-xs font-semibold text-[#C8102E] hover:text-[#E01536] inline-flex items-center gap-1 transition-colors"
         >
           Manage <ArrowUpRight className="w-3.5 h-3.5" />
-        </span>
+        </Link>
       </div>
 
       {members.length === 0 ? (
-        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-text-secondary border border-dashed border-workspace-border rounded-xl">
-          <Users className="w-8 h-8 text-slate-300 mb-2" />
-          <p className="text-sm font-semibold text-text-primary">No Registered Members</p>
+        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#8A8D93] border border-dashed border-[#27272A] rounded-xl">
+          <Users className="w-8 h-8 text-[#27272A] mb-2" />
+          <p className="text-sm font-semibold text-[#F4F4F5]">No Registered Members</p>
           <p className="text-xs mt-1">New registrations will appear here.</p>
         </div>
       ) : (
-        <div className="divide-y divide-workspace-border/60">
+        <div className="divide-y divide-[#27272A]">
           {members.map((member) => (
             <div
               key={member.id}
-              className="py-3 flex items-center justify-between gap-3 hover:bg-slate-50/50 px-1 rounded-lg transition-colors"
+              className="py-3 flex items-center justify-between gap-3 hover:bg-[#1E1E22]/50 px-2 rounded-lg transition-colors"
             >
               <div className="min-w-0">
-                <div className="text-xs font-bold text-text-primary truncate">
+                <div className="text-xs font-bold text-[#F4F4F5] truncate">
                   {member.full_name}
                 </div>
-                <div className="text-[11px] text-text-secondary truncate">
+                <div className="text-[11px] text-[#8A8D93] truncate">
                   {member.email} {member.phone ? `• ${member.phone}` : ""}
                 </div>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="text-[11px] text-text-muted hidden sm:inline-block">
+                <span className="text-[11px] text-[#8A8D93] hidden sm:inline-block tabular-nums">
                   {formatDate(member.created_at)}
                 </span>
                 <StatusBadge status={member.is_active} type="account" />
@@ -67,4 +69,3 @@ export function RecentMembersTable({ members = [] }) {
 }
 
 export default RecentMembersTable;
-

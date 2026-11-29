@@ -20,9 +20,9 @@ function FinancialTooltip({ active, payload, label }) {
       <div
         role="status"
         aria-live="assertive"
-        className="bg-brand-dark/95 border border-brand-border text-text-inverted rounded-xl p-3 shadow-xl text-xs backdrop-blur-md min-w-[180px]"
+        className="bg-[#0B0B0C] border border-[#27272A] text-[#F4F4F5] rounded-xl p-3 shadow-2xl text-xs min-w-[190px]"
       >
-        <div className="font-bold text-sm text-text-inverted mb-2 border-b border-brand-border/60 pb-1">
+        <div className="font-display font-bold uppercase text-sm text-[#F4F4F5] mb-2 border-b border-[#27272A] pb-1">
           {label} Period
         </div>
         <div className="space-y-1.5">
@@ -33,9 +33,9 @@ function FinancialTooltip({ active, payload, label }) {
                   className="w-2.5 h-2.5 rounded-sm inline-block"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="text-text-muted">{item.name}:</span>
+                <span className="text-[#8A8D93]">{item.name}:</span>
               </div>
-              <span className="font-semibold text-text-inverted">
+              <span className="font-semibold text-[#F4F4F5] tabular-nums">
                 {formatCurrency(item.value)}
               </span>
             </div>
@@ -89,13 +89,13 @@ export function FinancialComparativeChart({ financials }) {
   ];
 
   return (
-    <div className="bg-workspace-card border border-workspace-border rounded-2xl p-5 shadow-sm flex flex-col h-full">
+    <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5 flex flex-col h-full">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-base font-bold font-display text-text-primary">
+          <h2 className="text-lg font-bold font-display uppercase text-[#F4F4F5]">
             Financial Ledger Overview
           </h2>
-          <p className="text-xs text-text-secondary mt-0.5">
+          <p className="text-xs text-[#8A8D93] mt-0.5">
             Gross collections vs refunds vs net revenue across operating periods
           </p>
         </div>
@@ -107,40 +107,40 @@ export function FinancialComparativeChart({ financials }) {
             data={data}
             margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
           >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#27272A" />
             <XAxis
               dataKey="period"
               tickLine={false}
-              axisLine={{ stroke: "#CBD5E1" }}
-              tick={{ fill: "#64748B", fontSize: 12 }}
+              axisLine={{ stroke: "#27272A" }}
+              tick={{ fill: "#8A8D93", fontSize: 12 }}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "#64748B", fontSize: 11 }}
+              tick={{ fill: "#8A8D93", fontSize: 11 }}
               tickFormatter={(val) => `₹${val >= 1000 ? `${(val / 1000).toFixed(0)}k` : val}`}
             />
-            <Tooltip content={<FinancialTooltip />} />
+            <Tooltip content={<FinancialTooltip />} cursor={{ fill: "rgba(30, 30, 34, 0.5)" }} />
             <Legend
               verticalAlign="bottom"
               iconType="circle"
-              wrapperStyle={{ fontSize: "12px", paddingTop: "12px" }}
+              wrapperStyle={{ fontSize: "12px", paddingTop: "12px", color: "#8A8D93" }}
             />
             <Bar
               dataKey="Gross Collections"
-              fill="#94A3B8"
+              fill="#F4F4F5"
               radius={[4, 4, 0, 0]}
               maxBarSize={38}
             />
             <Bar
               dataKey="Completed Refunds"
-              fill="#F43F5E"
+              fill="#F59E0B"
               radius={[4, 4, 0, 0]}
               maxBarSize={38}
             />
             <Bar
               dataKey="Net Revenue"
-              fill="#10B981"
+              fill="#C8102E"
               radius={[4, 4, 0, 0]}
               maxBarSize={38}
             />
@@ -152,4 +152,3 @@ export function FinancialComparativeChart({ financials }) {
 }
 
 export default FinancialComparativeChart;
-

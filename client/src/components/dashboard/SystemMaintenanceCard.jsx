@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { RefreshCw, CheckCircle, AlertTriangle, Loader2, ShieldAlert } from "lucide-react";
+import { RefreshCw, CheckCircle, Loader2, ShieldAlert } from "lucide-react";
 import { dashboardApi } from "../../api/dashboardApi.js";
 import { useToast } from "../../hooks/useToast.js";
 import { formatDateTime } from "../../utils/formatters.js";
@@ -86,17 +86,17 @@ export function SystemMaintenanceCard({ onSyncSuccess }) {
   };
 
   return (
-    <div className="bg-workspace-card border border-workspace-border rounded-2xl p-5 shadow-sm">
+    <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider">
-            <RefreshCw className="w-3 h-3 text-emerald-accent" />
-            Operations & Lifecycle
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] text-[11px] font-semibold uppercase tracking-wider">
+            <RefreshCw className="w-3 h-3 text-[#C8102E]" />
+            Operations &amp; Lifecycle
           </div>
-          <h3 className="text-base font-bold font-display text-text-primary">
+          <h3 className="text-lg font-bold font-display uppercase text-[#F4F4F5]">
             Subscription Status Synchronization
           </h3>
-          <p className="text-xs text-text-secondary max-w-xl">
+          <p className="text-xs text-[#8A8D93] max-w-xl leading-relaxed">
             Passes automatically self-heal via calendar-date bounds. Run this on-demand batch sync to reconcile database records (expire outdated passes, activate queued renewals, and purge stale checkouts).
           </p>
         </div>
@@ -107,7 +107,7 @@ export function SystemMaintenanceCard({ onSyncSuccess }) {
             type="button"
             disabled={isSyncing}
             onClick={() => setShowConfirm(true)}
-            className="btn-primary text-xs py-2 px-4 inline-flex items-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="btn-primary text-xs py-2.5 px-4 inline-flex items-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSyncing ? (
               <>
@@ -132,45 +132,45 @@ export function SystemMaintenanceCard({ onSyncSuccess }) {
           aria-labelledby="confirm-sync-heading"
           ref={dialogRef}
           onKeyDown={handleKeyDown}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
         >
-          <div className="bg-workspace-card border border-workspace-border rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center gap-3 text-amber-600">
-              <div className="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center shrink-0">
-                <ShieldAlert className="w-5 h-5 text-amber-600" />
+          <div className="bg-[#141416] border border-[#27272A] rounded-xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-fade-in">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0">
+                <ShieldAlert className="w-5 h-5 text-amber-400" />
               </div>
               <div>
-                <h4 id="confirm-sync-heading" className="text-base font-bold text-text-primary">
+                <h4 id="confirm-sync-heading" className="text-base font-bold font-display uppercase text-[#F4F4F5]">
                   Confirm Subscription Sync
                 </h4>
-                <p className="text-xs text-text-secondary">
+                <p className="text-xs text-[#8A8D93]">
                   Batch administrative lifecycle maintenance
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-text-secondary leading-relaxed">
-              This will evaluate all memberships against today's date:
+            <p className="text-xs text-[#8A8D93] leading-relaxed">
+              This will evaluate all memberships against today&apos;s date:
               <br />• Expire active subscriptions whose end date has passed.
               <br />• Promote queued renewals whose start date has arrived (if no active plan exists in that category).
               <br />• Purge pending checkouts older than 24 hours.
             </p>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-workspace-border">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#27272A]">
               <button
                 ref={cancelBtnRef}
                 type="button"
                 onClick={() => setShowConfirm(false)}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-text-secondary hover:bg-slate-100 transition-colors"
+                className="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] border border-[#27272A] transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSyncExecute}
-                className="btn-primary text-xs py-1.5 px-4"
+                className="btn-primary text-xs py-2 px-4"
               >
-                Confirm & Run
+                Confirm &amp; Run
               </button>
             </div>
           </div>
@@ -179,16 +179,16 @@ export function SystemMaintenanceCard({ onSyncSuccess }) {
 
       {/* Last Sync Result Badge */}
       {lastSyncResult && (
-        <div className="mt-4 pt-3 border-t border-workspace-border/60 flex flex-wrap items-center justify-between text-xs text-text-secondary gap-2">
+        <div className="mt-4 pt-3 border-t border-[#27272A] flex flex-wrap items-center justify-between text-xs text-[#8A8D93] gap-2 tabular-nums">
           <div className="flex items-center gap-2">
-            <CheckCircle className="w-4 h-4 text-status-success shrink-0" />
+            <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>
-              Last sync: <strong className="text-text-primary">{lastSyncResult.expiredSubscriptions}</strong> expired,{" "}
-              <strong className="text-text-primary">{lastSyncResult.activatedQueuedSubscriptions}</strong> promoted,{" "}
-              <strong className="text-text-primary">{lastSyncResult.purgedStaleSubscriptions}</strong> purged.
+              Last sync: <strong className="text-[#F4F4F5]">{lastSyncResult.expiredSubscriptions}</strong> expired,{" "}
+              <strong className="text-[#F4F4F5]">{lastSyncResult.activatedQueuedSubscriptions}</strong> promoted,{" "}
+              <strong className="text-[#F4F4F5]">{lastSyncResult.purgedStaleSubscriptions}</strong> purged.
             </span>
           </div>
-          <span className="text-[11px] text-text-muted">
+          <span className="text-[11px] text-[#8A8D93]">
             {formatDateTime(lastSyncResult.syncedAt)}
           </span>
         </div>
@@ -198,4 +198,3 @@ export function SystemMaintenanceCard({ onSyncSuccess }) {
 }
 
 export default SystemMaintenanceCard;
-
