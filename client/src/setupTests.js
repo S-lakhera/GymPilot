@@ -1,6 +1,12 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
+// Polyfill requestAnimationFrame / cancelAnimationFrame for GSAP ScrollTrigger teardown in jsdom
+if (typeof window !== 'undefined' && typeof window.requestAnimationFrame !== 'function') {
+  window.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 16);
+  window.cancelAnimationFrame = (id) => clearTimeout(id);
+}
+
 // Polyfill window.matchMedia for GSAP ScrollTrigger / matchMedia in jsdom
 if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
