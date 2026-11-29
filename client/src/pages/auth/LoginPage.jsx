@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -14,6 +14,7 @@ import {
   EyeOff,
   Mail,
   Lock,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -23,12 +24,14 @@ import { mapServerErrorsToForm } from '../../utils/formErrorUtils.js';
 import { Button } from '../../components/ui/button.jsx';
 import { Input } from '../../components/ui/input.jsx';
 import { Field, FieldLabel, FieldError } from '../../components/ui/field.jsx';
+import { LandingHeroBackdrop } from '../../components/auth/LandingHeroBackdrop.jsx';
+import { createMotionContext } from '../../utils/gsapConfig.js';
 
 /**
- * Authentication Login Page.
- * Authenticates user credentials via React Hook Form + Zod,
- * supports password visibility toggle, preserves intended destination,
- * and features development quick-login buttons.
+ * Authentication Login Modal Page.
+ * Renders a centered floating glass card over the blurred hero backdrop,
+ * supports Escape / backdrop click / X dismissal to `/`, segmented Sign In / Sign Up switching,
+ * and always-available Quick Demo Access role pills.
  *
  * @returns {JSX.Element}
  */
@@ -42,6 +45,7 @@ export function LoginPage() {
   const [successMsg, setSuccessMsg] = useState(null);
   const navTimeoutRef = useRef(null);
   const coldStartTimeoutRef = useRef(null);
+  const modalCardRef = useRef(null);
 
   const {
     register,
@@ -58,16 +62,33 @@ export function LoginPage() {
     },
   });
 
-  useEffect(() => {
-    return () => {
-      if (navTimeoutRef.current) {
-        clearTimeout(navTimeoutRef.current);
+  useLayoutEffect(() => {
+    const cleanup = createMotionContext((gsap) => {
+      if (modalCardRef.current) {
+        gsap.fromTo(
+          modalCardRef.current,
+          { scale: 0.96, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.25, ease: 'power2.out' }
+        );
       }
-      if (coldStartTimeoutRef.current) {
-        clearTimeout(coldStartTimeoutRef.current);
+    }, modalCardRef);
+
+    return cleanup;
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        navigate(ROUTES.HOME);
       }
     };
-  }, []);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
+      if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+    };
+  }, [navigate]);
 
   const fromLocation = location.state?.from;
   const destination = fromLocation
@@ -76,11 +97,6 @@ export function LoginPage() {
       : `${fromLocation.pathname || ''}${fromLocation.search || ''}${fromLocation.hash || ''}` || ROUTES.DASHBOARD
     : ROUTES.DASHBOARD;
 
-  /**
-   * Executes credential login and redirects on success.
-   *
-   * @param {{ email: string, password: string }} data
-   */
   const onSubmit = async (data) => {
     setSuccessMsg(null);
     if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
@@ -113,12 +129,6 @@ export function LoginPage() {
     }
   };
 
-  /**
-   * Quick login helper for development testing.
-   *
-   * @param {string} quickEmail
-   * @param {string} quickPassword
-   */
   const handleQuickLogin = async (quickEmail, quickPassword) => {
     if (isSubmitting) return;
     setValue('email', quickEmail, { shouldValidate: true });
@@ -127,68 +137,176 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-      <div className="gym-card max-w-md w-full space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-dark text-emerald-accent shadow-md mb-1 border border-brand-border">
-            <Dumbbell className="w-6 h-6" />
-          </div>
-          <h1 className="text-2xl font-bold font-display text-text-primary">
-            Sign in to GymPilot
-          </h1>
-          <p className="text-xs text-text-secondary">
-            Enter your credentials to access your personalized workspace.
-          </p>
-        </div>
+    <>
+      <LandingHeroBackdrop />
 
-        {/* Session Expired Notice */}
-        {sessionExpiredMessage && (
-          <div className="p-3.5 rounded-xl bg-status-warning/10 border border-status-warning/30 text-status-warning text-sm flex items-start justify-between gap-3">
-            <div className="flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-              <p className="text-xs">{sessionExpiredMessage}</p>
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0B0C]/75 backdrop-blur-md overflow-y-auto"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            navigate(ROUTES.HOME);
+          }
+        }}
+      >
+        <div
+          ref={modalCardRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="login-modal-title"
+          className="w-full max-w-md bg-[#141416] border border-[#27272A] rounded-2xl p-6 sm:p-8 shadow-2xl relative my-auto space-y-5"
+        >
+          {/* Close Button */}
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.HOME)}
+            aria-label="Close authentication modal"
+            className="absolute top-4 right-4 p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          {/* Header */}
+          <div className="text-center space-y-1.5 pt-1">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 text-[#C8102E] mb-1">
+              <Dumbbell className="w-6 h-6" />
             </div>
-            <button
-              type="button"
-              onClick={clearSessionExpiredNotice}
-              className="text-xs underline hover:no-underline font-medium"
+            <h1
+              id="login-modal-title"
+              className="text-3xl font-bold font-display uppercase tracking-tight text-[#F4F4F5]"
             >
-              Dismiss
-            </button>
+              Welcome Back
+            </h1>
+            <p className="text-xs text-[#8A8D93]">
+              Sign in to access your GymPilot training and operations workspace.
+            </p>
           </div>
-        )}
 
-        {/* Root Server Error Alert */}
-        {errors.root?.server && (
-          <div className="p-3.5 rounded-xl bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs flex items-center gap-2 animate-slide-in">
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
-            <span>{errors.root.server.message}</span>
-          </div>
-        )}
-
-        {/* Success Alert */}
-        {successMsg && (
-          <div className="p-3.5 rounded-xl bg-status-success/10 border border-status-success/30 text-status-success text-xs flex items-center gap-2 animate-slide-in">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-            <span>{successMsg}</span>
-          </div>
-        )}
-
-        {/* Dev Quick-Login Buttons */}
-        {import.meta.env.DEV && (
-          <div className="p-3 rounded-xl bg-workspace border border-workspace-border space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-text-secondary block">
-              Quick Test Login (Dev Only)
+          {/* Segmented Mode Switcher */}
+          <div className="bg-[#0B0B0C] p-1 rounded-lg border border-[#27272A] grid grid-cols-2 gap-1 text-xs font-semibold">
+            <span
+              aria-current="page"
+              className="py-2 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] text-center shadow-sm"
+            >
+              Sign In
             </span>
+            <Link
+              to={ROUTES.REGISTER}
+              state={location.state}
+              className="py-2 rounded-md text-[#8A8D93] hover:text-[#F4F4F5] text-center transition-colors"
+            >
+              Sign Up
+            </Link>
+          </div>
+
+          {/* Session Expired Notice */}
+          {sessionExpiredMessage && (
+            <div className="p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 text-sm flex items-start justify-between gap-3">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-400" />
+                <p className="text-xs">{sessionExpiredMessage}</p>
+              </div>
+              <button
+                type="button"
+                onClick={clearSessionExpiredNotice}
+                className="text-xs underline hover:no-underline font-medium shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Root Server Error Alert */}
+          {errors.root?.server && (
+            <div className="p-3.5 rounded-lg bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2 animate-slide-in">
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              <span>{errors.root.server.message}</span>
+            </div>
+          )}
+
+          {/* Success Alert */}
+          {successMsg && (
+            <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs flex items-center gap-2 animate-slide-in">
+              <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-400" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          {/* Credential Form */}
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+            <Field>
+              <FieldLabel htmlFor="login-email" required>
+                Email Address
+              </FieldLabel>
+              <Input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                aria-required="true"
+                aria-describedby={errors.email ? 'login-email-error' : undefined}
+                startIcon={Mail}
+                hasError={Boolean(errors.email)}
+                placeholder="you@example.com"
+                {...register('email')}
+              />
+              <FieldError id="login-email-error" error={errors.email} />
+            </Field>
+
+            <Field>
+              <FieldLabel htmlFor="login-password" required>
+                Password
+              </FieldLabel>
+              <Input
+                id="login-password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                aria-required="true"
+                aria-describedby={errors.password ? 'login-password-error' : undefined}
+                startIcon={Lock}
+                hasError={Boolean(errors.password)}
+                placeholder="••••••••"
+                endSlot={
+                  <button
+                    type="button"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="text-[#8A8D93] hover:text-[#F4F4F5] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                }
+                {...register('password')}
+              />
+              <FieldError id="login-password-error" error={errors.password} />
+            </Field>
+
+            <Button
+              type="submit"
+              isLoading={isSubmitting}
+              className="w-full py-2.5 text-sm"
+            >
+              <LogIn className="w-4 h-4" />
+              {isSubmitting ? 'Signing In...' : 'Sign In'}
+            </Button>
+          </form>
+
+          {/* Quick Demo Access (Available in Dev & Production) */}
+          <div className="pt-2 space-y-2.5">
+            <div className="relative flex items-center justify-center">
+              <div className="border-t border-[#27272A] w-full" />
+              <span className="bg-[#141416] px-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A8D93] whitespace-nowrap">
+                Quick Demo Access
+              </span>
+              <div className="border-t border-[#27272A] w-full" />
+            </div>
+
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
                 disabled={isSubmitting}
-                className="p-2 rounded-lg bg-workspace-card border border-workspace-border hover:border-emerald-accent text-center text-xs font-semibold text-text-primary flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <Shield className="w-3.5 h-3.5 text-emerald-accent" />
+                <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span>Admin</span>
               </button>
 
@@ -196,9 +314,9 @@ export function LoginPage() {
                 type="button"
                 onClick={() => handleQuickLogin('trainer.alex@gympilot.com', 'Password@123')}
                 disabled={isSubmitting}
-                className="p-2 rounded-lg bg-workspace-card border border-workspace-border hover:border-emerald-accent text-center text-xs font-semibold text-text-primary flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <Users className="w-3.5 h-3.5 text-emerald-accent" />
+                <Users className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span>Trainer</span>
               </button>
 
@@ -206,85 +324,28 @@ export function LoginPage() {
                 type="button"
                 onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
                 disabled={isSubmitting}
-                className="p-2 rounded-lg bg-workspace-card border border-workspace-border hover:border-emerald-accent text-center text-xs font-semibold text-text-primary flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <UserCheck className="w-3.5 h-3.5 text-emerald-accent" />
+                <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span>Member</span>
               </button>
             </div>
           </div>
-        )}
 
-        {/* Credential Form */}
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-          <Field>
-            <FieldLabel htmlFor="login-email" required>
-              Email Address
-            </FieldLabel>
-            <Input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              aria-required="true"
-              aria-describedby={errors.email ? 'login-email-error' : undefined}
-              startIcon={Mail}
-              hasError={Boolean(errors.email)}
-              placeholder="you@example.com"
-              {...register('email')}
-            />
-            <FieldError id="login-email-error" error={errors.email} />
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="login-password" required>
-              Password
-            </FieldLabel>
-            <Input
-              id="login-password"
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
-              aria-required="true"
-              aria-describedby={errors.password ? 'login-password-error' : undefined}
-              startIcon={Lock}
-              hasError={Boolean(errors.password)}
-              placeholder="••••••••"
-              endSlot={
-                <button
-                  type="button"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="text-text-muted hover:text-text-primary transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent/50"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              }
-              {...register('password')}
-            />
-            <FieldError id="login-password-error" error={errors.password} />
-          </Field>
-
-          <Button
-            type="submit"
-            isLoading={isSubmitting}
-            className="w-full py-2.5 text-sm"
-          >
-            <LogIn className="w-4 h-4 mr-1.5" />
-            {isSubmitting ? 'Signing In...' : 'Sign In'}
-          </Button>
-        </form>
-
-        {/* Footer Link */}
-        <p className="text-center text-xs text-text-secondary pt-2 border-t border-workspace-border">
-          Don't have an account?{' '}
-          <Link
-            to={ROUTES.REGISTER}
-            className="text-emerald-accent font-semibold hover:underline"
-          >
-            Create an account
-          </Link>
-        </p>
+          {/* Footer Link */}
+          <p className="text-center text-xs text-[#8A8D93] pt-2 border-t border-[#27272A]">
+            Don&apos;t have an account?{' '}
+            <Link
+              to={ROUTES.REGISTER}
+              state={location.state}
+              className="text-[#C8102E] font-semibold hover:text-[#E01536] hover:underline"
+            >
+              Create an account
+            </Link>
+          </p>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
