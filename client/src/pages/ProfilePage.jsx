@@ -56,10 +56,10 @@ export function ProfilePage() {
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Title Header */}
       <div>
-        <h1 className="text-2xl font-bold font-display text-text-primary tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase text-[#F4F4F5] tracking-tight">
           User Profile
         </h1>
-        <p className="text-sm text-text-secondary mt-1">
+        <p className="text-sm text-[#8A8D93] mt-1">
           Manage your personal information, role-specific attributes, and
           security credentials.
         </p>
@@ -67,7 +67,7 @@ export function ProfilePage() {
 
       {/* Recoverable Network / Profile Error Notice */}
       {restoreError && (
-        <div className="p-3.5 rounded-xl bg-status-warning/10 border border-status-warning/30 text-status-warning text-sm flex items-center justify-between gap-3 animate-slide-in">
+        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-sm flex items-center justify-between gap-3 animate-slide-in">
           <div className="flex items-center gap-2.5">
             <AlertTriangle className="w-4 h-4 flex-shrink-0" />
             <span className="text-xs">
@@ -87,18 +87,18 @@ export function ProfilePage() {
       )}
 
       {/* Identity Summary Card */}
-      <div className="gym-card p-6">
+      <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 shadow-lg">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-brand-dark text-emerald-accent flex items-center justify-center font-bold text-2xl shadow-md border border-brand-border flex-shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-[#C8102E]/15 text-[#E01536] flex items-center justify-center font-display font-bold text-3xl shadow-md border border-[#C8102E]/30 flex-shrink-0">
               {user?.firstName?.[0] || "U"}
             </div>
             <div>
-              <h2 className="text-lg font-bold text-text-primary font-display">
+              <h2 className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-tight">
                 {user?.firstName} {user?.lastName}
               </h2>
               <div className="flex flex-wrap items-center gap-2 mt-1">
-                <span className="px-2.5 py-0.5 rounded-full bg-brand-dark text-text-inverted text-xs font-bold uppercase tracking-wider border border-brand-border">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1E1E22] text-[#F4F4F5] text-xs font-bold uppercase tracking-wider border border-[#27272A]">
                   {role}
                 </span>
 
@@ -106,8 +106,8 @@ export function ProfilePage() {
                 <span
                   className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                     isProfileComplete
-                      ? "bg-status-success/15 text-status-success"
-                      : "bg-status-warning/15 text-status-warning"
+                      ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
+                      : "bg-amber-500/15 text-amber-400 border border-amber-500/25"
                   }`}
                 >
                   {isProfileComplete ? (
@@ -126,16 +126,16 @@ export function ProfilePage() {
           </div>
 
           {/* Account Metadata Details */}
-          <div className="flex flex-col sm:items-end gap-1 text-xs text-text-secondary border-t sm:border-t-0 pt-3 sm:pt-0 border-workspace-border">
+          <div className="flex flex-col sm:items-end gap-1 text-xs text-[#8A8D93] border-t sm:border-t-0 pt-3 sm:pt-0 border-[#27272A]">
             <div className="flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-text-muted" />
-              <span className="font-medium text-text-primary">
+              <Mail className="w-3.5 h-3.5 text-[#E01536]" />
+              <span className="font-medium text-[#F4F4F5]">
                 {user?.email || "—"}
               </span>
             </div>
             {formattedDate && (
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-text-muted" />
+                <Calendar className="w-3.5 h-3.5 text-[#8A8D93]" />
                 <span>Member since {formattedDate}</span>
               </div>
             )}
@@ -155,7 +155,7 @@ export function ProfilePage() {
           {role === "trainer" && <TrainerProfileForm />}
           {role === "admin" && <AdminProfileForm />}
           {!role && (
-            <div className="gym-card p-6 text-center text-xs text-text-muted">
+            <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 text-center text-xs text-[#8A8D93]">
               Loading role information...
             </div>
           )}

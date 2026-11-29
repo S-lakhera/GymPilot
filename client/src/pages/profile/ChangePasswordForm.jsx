@@ -86,7 +86,7 @@ export function ChangePasswordForm() {
     <Card className="max-w-xl mx-auto">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <KeyRound className="w-5 h-5 text-emerald-accent" />
+          <KeyRound className="w-5 h-5 text-[#E01536]" />
           <CardTitle>Change Password</CardTitle>
         </div>
         <CardDescription>
@@ -95,7 +95,7 @@ export function ChangePasswordForm() {
       </CardHeader>
       <CardContent>
         {/* Session Invalidation Warning Banner */}
-        <div className="mb-5 p-3.5 rounded-xl bg-status-warning/10 border border-status-warning/30 text-status-warning text-xs flex items-start gap-2.5">
+        <div className="mb-5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs flex items-start gap-2.5">
           <ShieldAlert className="w-4 h-4 flex-shrink-0 mt-0.5" />
           <p>
             When you change your password, your active session on this device will be terminated,
@@ -105,7 +105,7 @@ export function ChangePasswordForm() {
 
         {/* Server Error Alert */}
         {errors.root?.server && (
-          <div className="mb-5 p-3.5 rounded-xl bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs flex items-center gap-2 animate-slide-in">
+          <div className="mb-5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2 animate-slide-in">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{errors.root.server.message}</span>
           </div>
@@ -131,7 +131,7 @@ export function ChangePasswordForm() {
                   type="button"
                   aria-label={showCurrentPassword ? 'Hide current password' : 'Show current password'}
                   onClick={() => setShowCurrentPassword((prev) => !prev)}
-                  className="text-text-muted hover:text-text-primary transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent/50"
+                  className="text-[#8A8D93] hover:text-[#F4F4F5] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]/60"
                 >
                   {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -160,7 +160,7 @@ export function ChangePasswordForm() {
                   type="button"
                   aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
                   onClick={() => setShowNewPassword((prev) => !prev)}
-                  className="text-text-muted hover:text-text-primary transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent/50"
+                  className="text-[#8A8D93] hover:text-[#F4F4F5] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]/60"
                 >
                   {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -192,7 +192,7 @@ export function ChangePasswordForm() {
                   type="button"
                   aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
                   onClick={() => setShowConfirmPassword((prev) => !prev)}
-                  className="text-text-muted hover:text-text-primary transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent/50"
+                  className="text-[#8A8D93] hover:text-[#F4F4F5] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]/60"
                 >
                   {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
