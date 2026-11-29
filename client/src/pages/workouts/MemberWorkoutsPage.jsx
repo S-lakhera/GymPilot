@@ -179,22 +179,23 @@ export function MemberWorkoutsPage() {
   const difficultyColors = {
     beginner: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
     intermediate: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
-    advanced: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
-  }[plan?.difficulty] || 'bg-slate-500/10 text-slate-400 border-slate-500/30';
+    advanced: 'bg-[#C8102E]/15 text-[#E01536] border-[#C8102E]/35',
+  }[plan?.difficulty] || 'bg-[#1E1E22] text-[#8A8D93] border-[#27272A]';
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Top Banner */}
-      <div className="gym-dark-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+      <div className="relative overflow-hidden rounded-2xl bg-[#141416] border border-[#27272A] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C8102E]/10 blur-3xl" />
+        <div className="relative">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#E01536] uppercase tracking-widest mb-1.5">
             <Dumbbell className="w-4 h-4" />
             Member Training Workspace
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-text-inverted">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F4F4F5]">
             My Workout Regimen
           </h1>
-          <p className="text-xs sm:text-sm text-text-muted mt-0.5">
+          <p className="text-xs sm:text-sm text-[#8A8D93] mt-1">
             Follow your personalized training routine, track sets and reps, and execute each movement.
           </p>
         </div>
@@ -202,8 +203,8 @@ export function MemberWorkoutsPage() {
 
       {/* Main Content Area */}
       {isLoading ? (
-        <div className="p-16 text-center text-text-muted space-y-3">
-          <Loader2 className="w-7 h-7 animate-spin mx-auto text-emerald-400" />
+        <div className="p-16 text-center text-[#8A8D93] space-y-3 rounded-2xl bg-[#141416] border border-[#27272A]">
+          <Loader2 className="w-7 h-7 animate-spin mx-auto text-[#C8102E]" />
           <p className="text-xs">Loading your workout routine...</p>
         </div>
       ) : error ? (
@@ -213,7 +214,7 @@ export function MemberWorkoutsPage() {
           <button
             type="button"
             onClick={loadData}
-            className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition-colors"
+            className="px-3.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition-colors"
           >
             Retry
           </button>
@@ -240,7 +241,7 @@ export function MemberWorkoutsPage() {
               </div>
               <Link
                 to={ROUTES.PLANS}
-                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 text-brand-dark font-semibold text-xs hover:bg-amber-400 transition-colors shadow-sm self-start sm:self-auto"
+                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 text-[#0B0B0C] font-semibold text-xs hover:bg-amber-400 transition-colors shadow-sm self-start sm:self-auto"
               >
                 Renew Gym Pass
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -248,17 +249,17 @@ export function MemberWorkoutsPage() {
             </div>
           )}
 
-          {/* Assigned Coach Card (Streamlined: no about bio, no coaching target) */}
+          {/* Assigned Coach Card (Streamlined unified coaching identity card) */}
           {coach && (
-            <div className="bg-brand-surface border border-brand-border rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-4 sm:p-5 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 sm:gap-4">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-emerald-accent/10 border border-emerald-accent/30 flex items-center justify-center text-emerald-accent font-bold text-xl shadow-inner shrink-0">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 flex items-center justify-center text-[#E01536] font-display font-bold text-2xl shadow-inner shrink-0">
                     {coach.trainerName?.[0]?.toUpperCase() || 'C'}
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-text-inverted truncate">
+                      <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5] truncate">
                         {coach.trainerName}
                       </h3>
                       {coach.trainerGender && (
@@ -284,10 +285,10 @@ export function MemberWorkoutsPage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm font-medium text-emerald-accent mt-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-[#E01536] mt-0.5">
                       {coach.specialization || 'Certified Personal Coach'}
                     </p>
-                    <div className="text-xs text-text-muted mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="text-xs text-[#8A8D93] mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                       {coach.experienceYears !== undefined && (
                         <span className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5" />
@@ -309,18 +310,18 @@ export function MemberWorkoutsPage() {
                   {coach.trainerEmail && (
                     <a
                       href={`mailto:${coach.trainerEmail}`}
-                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-brand-dark/50 border border-brand-border text-xs text-text-muted hover:text-text-inverted hover:border-emerald-accent/40 transition-colors"
+                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/45 transition-colors"
                     >
-                      <Mail className="w-3.5 h-3.5 text-emerald-accent shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-[#E01536] shrink-0" />
                       <span className="truncate">{coach.trainerEmail}</span>
                     </a>
                   )}
                   {coach.trainerPhone && (
                     <a
                       href={`tel:${coach.trainerPhone}`}
-                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-brand-dark/50 border border-brand-border text-xs text-text-muted hover:text-text-inverted hover:border-emerald-accent/40 transition-colors"
+                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/45 transition-colors"
                     >
-                      <Phone className="w-3.5 h-3.5 text-emerald-accent shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-[#E01536] shrink-0" />
                       <span>{coach.trainerPhone}</span>
                     </a>
                   )}
@@ -329,15 +330,15 @@ export function MemberWorkoutsPage() {
 
               {/* Compact Credentials */}
               {coach.certifications && (
-                <div className="pt-3 border-t border-brand-border/60 mt-3 flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mr-1 flex items-center gap-1">
-                    <Award className="w-3 h-3 text-emerald-accent" />
+                <div className="pt-3 border-t border-[#27272A] mt-3 flex items-center gap-2 flex-wrap">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A8D93] mr-1 flex items-center gap-1">
+                    <Award className="w-3 h-3 text-[#E01536]" />
                     Credentials:
                   </span>
                   {coach.certifications.split(',').map((cert, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded-md bg-brand-dark/60 border border-brand-border text-xs text-text-inverted font-medium"
+                      className="px-2 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] font-medium"
                     >
                       {cert.trim()}
                     </span>
@@ -349,22 +350,22 @@ export function MemberWorkoutsPage() {
 
           {/* Pending Coach Request Banner */}
           {pendingRequest && !coach && (
-            <div className="bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-brand-border">
+            <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#27272A]">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
                     <Clock className="w-6 h-6 animate-pulse" />
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-text-inverted">
+                      <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5]">
                         Coaching Request Under Review
                       </h3>
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
                         Pending Admin Approval
                       </span>
                     </div>
-                    <p className="text-xs text-text-muted mt-0.5">
+                    <p className="text-xs text-[#8A8D93] mt-0.5">
                       Requested on {formatDateIST(pendingRequest.requestedAt)}
                     </p>
                   </div>
@@ -374,7 +375,7 @@ export function MemberWorkoutsPage() {
                   type="button"
                   onClick={() => handleCancelRequest(pendingRequest.requestId)}
                   disabled={isCancelling}
-                  className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 text-xs font-medium transition-colors disabled:opacity-50 self-start sm:self-auto"
+                  className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 text-xs font-medium transition-colors disabled:opacity-50 self-start sm:self-auto"
                 >
                   <XCircle className="w-3.5 h-3.5" />
                   <span>{isCancelling ? 'Cancelling...' : 'Cancel Request'}</span>
@@ -383,11 +384,11 @@ export function MemberWorkoutsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-[10px] text-text-muted uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] text-[#8A8D93] uppercase tracking-wider block mb-1">
                     Requested Coach
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-text-inverted">
+                    <span className="text-sm font-semibold text-[#F4F4F5]">
                       {pendingRequest.trainerName}
                     </span>
                     {pendingRequest.trainerGender && (
@@ -402,17 +403,17 @@ export function MemberWorkoutsPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-emerald-400 mt-0.5">
+                  <p className="text-xs text-[#E01536] mt-0.5">
                     {pendingRequest.trainerSpecialization}
                   </p>
                 </div>
 
                 {pendingRequest.notes && (
                   <div>
-                    <span className="text-[10px] text-text-muted uppercase tracking-wider block mb-1">
+                    <span className="text-[10px] text-[#8A8D93] uppercase tracking-wider block mb-1">
                       Your Note / Goals
                     </span>
-                    <p className="text-xs text-text-muted bg-brand-dark/50 p-2.5 rounded-lg border border-brand-border italic">
+                    <p className="text-xs text-[#A1A1AA] bg-[#1E1E22] p-2.5 rounded-lg border border-[#27272A] italic">
                       "{pendingRequest.notes}"
                     </p>
                   </div>
@@ -423,16 +424,16 @@ export function MemberWorkoutsPage() {
 
           {/* Coaching Invitation Banner for unassigned members */}
           {!coach && !pendingRequest && (
-            <div className="bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/30 flex items-center justify-center text-[#E01536] shrink-0">
                   <Users className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-text-inverted">
+                  <h3 className="text-base font-bold text-[#F4F4F5]">
                     1-on-1 Personal Coaching
                   </h3>
-                  <p className="text-xs text-text-muted mt-0.5">
+                  <p className="text-xs text-[#8A8D93] mt-0.5">
                     Level up your workouts with personalized guidance and nutrition tips from certified trainers.
                   </p>
                 </div>
@@ -440,7 +441,7 @@ export function MemberWorkoutsPage() {
               <button
                 type="button"
                 onClick={() => setIsRequestCoachOpen(true)}
-                className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors shadow-lg shadow-emerald-500/20 inline-flex items-center justify-center gap-2 shrink-0"
+                className="px-4 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-lg shadow-[#C8102E]/25 inline-flex items-center justify-center gap-2 shrink-0"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Connect With a Personal Coach</span>
@@ -450,19 +451,19 @@ export function MemberWorkoutsPage() {
 
           {!plan ? (
             /* Empty State */
-            <div className="p-10 sm:p-14 text-center bg-brand-surface border border-brand-border rounded-2xl space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto">
+            <div className="p-10 sm:p-14 text-center bg-[#141416] border border-[#27272A] rounded-2xl space-y-4">
+              <div className="w-14 h-14 rounded-2xl bg-[#C8102E]/10 border border-[#C8102E]/25 flex items-center justify-center text-[#E01536] mx-auto">
                 <Dumbbell className="w-7 h-7" />
               </div>
               <div className="max-w-md mx-auto space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-text-inverted">
+                <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5]">
                   {coach
                     ? 'Workout Plan in Preparation'
                     : pendingRequest
                     ? 'Coaching Assignment Pending'
                     : 'No Workout Plan Assigned Yet'}
                 </h3>
-                <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#8A8D93] leading-relaxed">
                   {coach
                     ? `Your coach (${coach.trainerName}) has not created a tailored workout split for your profile yet. Once assigned, your routine, exercises, sets, and rest intervals will appear here.`
                     : pendingRequest
@@ -475,7 +476,7 @@ export function MemberWorkoutsPage() {
             /* Plan Showcase */
             <div className="space-y-6">
           {/* Plan Hero Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border space-y-4 shadow-sm">
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#141416] border border-[#27272A] space-y-4 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
@@ -488,21 +489,21 @@ export function MemberWorkoutsPage() {
                     Active Program
                   </span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-text-inverted">
+                <h2 className="text-lg sm:text-xl font-bold text-[#F4F4F5]">
                   {plan.title}
                 </h2>
                 {plan.goal && (
-                  <p className="text-xs sm:text-sm text-emerald-400 font-medium mt-1 flex items-center gap-1.5">
+                  <p className="text-xs sm:text-sm text-[#E01536] font-medium mt-1 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     Goal: {plan.goal}
                   </p>
                 )}
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-text-muted bg-brand-dark/40 px-3.5 py-2.5 rounded-xl border border-brand-border/60 self-start sm:self-auto">
+              <div className="flex items-center gap-4 text-xs text-[#8A8D93] bg-[#1E1E22] px-3.5 py-2.5 rounded-xl border border-[#27272A] self-start sm:self-auto">
                 <div>
                   <span className="text-[10px] uppercase tracking-wider block">Split Days</span>
-                  <strong className="text-emerald-400 font-bold text-sm">
+                  <strong className="text-[#E01536] font-bold text-sm">
                     {plan.days?.length || 0} Sessions
                   </strong>
                 </div>
@@ -511,8 +512,8 @@ export function MemberWorkoutsPage() {
 
             {/* Coach Notes */}
             {plan.notes && (
-              <div className="p-3 rounded-xl bg-brand-dark/50 border border-brand-border/50 text-xs text-text-muted leading-relaxed">
-                <span className="font-semibold text-text-inverted mr-1.5">Coach Instructions:</span>
+              <div className="p-3 rounded-xl bg-[#1E1E22] border border-[#27272A] text-xs text-[#A1A1AA] leading-relaxed">
+                <span className="font-semibold text-[#F4F4F5] mr-1.5">Coach Instructions:</span>
                 "{plan.notes}"
               </div>
             )}
@@ -527,10 +528,10 @@ export function MemberWorkoutsPage() {
                     key={day.id || idx}
                     type="button"
                     onClick={() => setActiveDayIdx(idx)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-2 ${
+                    className={`px-4 py-2.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
                       activeDayIdx === idx
-                        ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20'
-                        : 'bg-brand-surface text-text-muted hover:text-text-inverted border border-brand-border'
+                        ? 'bg-[#C8102E] text-white font-bold shadow-md shadow-[#C8102E]/25'
+                        : 'bg-[#141416] text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] border border-[#27272A]'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5" />
@@ -556,18 +557,18 @@ export function MemberWorkoutsPage() {
                   )}
 
                   {/* Session Checklist Header & Progress Bar */}
-                  <div className="p-4 rounded-xl bg-brand-surface border border-brand-border space-y-2.5">
+                  <div className="p-4 rounded-xl bg-[#141416] border border-[#27272A] space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-text-muted">
-                        Session Execution: <strong className="text-text-inverted">{completedExercisesCount} of {totalExercises} movements complete</strong>
+                      <span className="font-medium text-[#8A8D93]">
+                        Session Execution: <strong className="text-[#F4F4F5]">{completedExercisesCount} of {totalExercises} movements complete</strong>
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="font-bold text-emerald-400">{progressPercent}%</span>
+                        <span className="font-bold text-[#E01536]">{progressPercent}%</span>
                         {completedExercisesCount > 0 && (
                           <button
                             type="button"
                             onClick={handleResetChecklist}
-                            className="text-[11px] text-text-muted hover:text-text-inverted inline-flex items-center gap-1 transition-colors"
+                            className="text-[11px] text-[#8A8D93] hover:text-[#F4F4F5] inline-flex items-center gap-1 transition-colors"
                             title="Reset checklist for today's session"
                           >
                             <RotateCcw className="w-3 h-3" />
@@ -578,9 +579,9 @@ export function MemberWorkoutsPage() {
                     </div>
 
                     {/* Progress Bar Track */}
-                    <div className="w-full h-2 rounded-full bg-slate-950 border border-brand-border/60 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-[#1E1E22] border border-[#27272A] overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 rounded-full"
+                        className="h-full bg-gradient-to-r from-[#C8102E] to-[#E01536] transition-all duration-300 rounded-full shadow-[0_0_12px_rgba(200,16,46,0.45)]"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -614,8 +615,8 @@ export function MemberWorkoutsPage() {
                           onClick={() => handleToggleExercise(ex.id || exIdx)}
                           className={`p-4 rounded-xl border transition-all cursor-pointer select-none flex items-start sm:items-center justify-between gap-3 ${
                             isComplete
-                              ? 'bg-emerald-950/20 border-emerald-500/40 opacity-80'
-                              : 'bg-brand-surface border-brand-border hover:border-brand-border/90'
+                              ? 'bg-[#C8102E]/10 border-[#C8102E]/40 opacity-85'
+                              : 'bg-[#141416] border-[#27272A] hover:border-[#3F3F46]'
                           }`}
                         >
                           <div className="flex items-start sm:items-center gap-3.5">
@@ -634,9 +635,9 @@ export function MemberWorkoutsPage() {
                                 className="sr-only"
                               />
                               {isComplete ? (
-                                <CheckCircle2 className="w-5 h-5 text-emerald-400 fill-emerald-500/20" />
+                                <CheckCircle2 className="w-5 h-5 text-[#E01536] fill-[#C8102E]/20" />
                               ) : (
-                                <Circle className="w-5 h-5 text-text-muted hover:text-emerald-400 transition-colors" />
+                                <Circle className="w-5 h-5 text-[#8A8D93] hover:text-[#E01536] transition-colors" />
                               )}
                             </label>
 
@@ -645,14 +646,14 @@ export function MemberWorkoutsPage() {
                                 <h4
                                   className={`text-sm font-bold transition-colors ${
                                     isComplete
-                                      ? 'line-through text-text-muted'
-                                      : 'text-text-inverted'
+                                      ? 'line-through text-[#8A8D93]'
+                                      : 'text-[#F4F4F5]'
                                   }`}
                                 >
                                   {ex.exerciseName || ex.customName || `Exercise ${exIdx + 1}`}
                                 </h4>
                                 {ex.muscleGroup && (
-                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-dark border border-brand-border text-emerald-400 uppercase tracking-wider">
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#1E1E22] border border-[#27272A] text-[#E01536] uppercase tracking-wider">
                                     {ex.muscleGroup}
                                   </span>
                                 )}
@@ -660,7 +661,7 @@ export function MemberWorkoutsPage() {
 
                               {/* Movement Notes / Cues */}
                               {ex.notes && (
-                                <p className="text-xs text-text-muted italic mt-1">
+                                <p className="text-xs text-[#8A8D93] italic mt-1">
                                   {ex.notes}
                                 </p>
                               )}
@@ -669,15 +670,15 @@ export function MemberWorkoutsPage() {
 
                           {/* Exercise Target Pills */}
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="px-2.5 py-1 rounded-lg bg-brand-dark/90 border border-brand-border/60 text-xs font-semibold text-text-inverted">
+                            <span className="px-2.5 py-1 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs font-semibold text-[#F4F4F5]">
                               {ex.sets} Sets
                             </span>
-                            <span className="px-2.5 py-1 rounded-lg bg-brand-dark/90 border border-brand-border/60 text-xs font-semibold text-emerald-400">
+                            <span className="px-2.5 py-1 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs font-semibold text-[#E01536]">
                               {ex.reps} Reps
                             </span>
                             {ex.restSeconds > 0 && (
-                              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-brand-dark/60 text-xs text-text-muted">
-                                <Clock className="w-3 h-3 text-text-muted" />
+                              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#1E1E22] border border-[#27272A]/60 text-xs text-[#8A8D93]">
+                                <Clock className="w-3 h-3 text-[#8A8D93]" />
                                 {ex.restSeconds}s
                               </span>
                             )}

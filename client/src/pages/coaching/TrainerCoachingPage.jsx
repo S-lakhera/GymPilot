@@ -209,13 +209,13 @@ export function TrainerCoachingPage() {
   if (isLoading && !data) {
     return (
       <div className="space-y-6 animate-pulse p-4 sm:p-6 max-w-7xl mx-auto">
-        <div className="h-10 bg-slate-200 dark:bg-zinc-800 rounded w-1/3" />
+        <div className="h-10 bg-[#141416] border border-[#27272A] rounded-xl w-1/3" />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 bg-slate-200 dark:bg-zinc-800 rounded-xl" />
+            <div key={i} className="h-24 bg-[#141416] border border-[#27272A] rounded-xl" />
           ))}
         </div>
-        <div className="h-64 bg-slate-200 dark:bg-zinc-800 rounded-2xl" />
+        <div className="h-64 bg-[#141416] border border-[#27272A] rounded-2xl" />
       </div>
     );
   }
@@ -223,13 +223,13 @@ export function TrainerCoachingPage() {
   if (error && !data) {
     return (
       <div className="space-y-6 p-4 sm:p-6 max-w-7xl mx-auto">
-        <div className="p-8 text-center bg-brand-surface border border-brand-border rounded-2xl shadow-sm">
+        <div className="p-8 text-center bg-[#141416] border border-[#27272A] rounded-2xl shadow-sm">
           <AlertTriangle className="w-12 h-12 text-amber-400 mx-auto mb-3" />
-          <h2 className="text-lg font-bold text-text-inverted mb-2">Failed to Load Client Roster</h2>
-          <p className="text-sm text-text-muted mb-4">{error}</p>
+          <h2 className="text-lg font-bold text-[#F4F4F5] mb-2">Failed to Load Client Roster</h2>
+          <p className="text-sm text-[#8A8D93] mb-4">{error}</p>
           <button
             onClick={() => refresh()}
-            className="px-4 py-2 bg-emerald-accent hover:bg-emerald-accent/90 text-brand-dark text-xs font-semibold rounded-xl inline-flex items-center gap-2 transition-colors"
+            className="px-4 py-2 bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold rounded-lg inline-flex items-center gap-2 transition-colors shadow-lg shadow-[#C8102E]/25"
           >
             <RefreshCw className="w-4 h-4" />
             Retry
@@ -242,44 +242,67 @@ export function TrainerCoachingPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-display text-text-inverted">
-            Coaching Roster & Client Attendance
-          </h1>
-          <p className="text-sm text-text-muted mt-1">
-            Track assigned athletes, health conditions, active gym floor presence, and workout consistency.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleRefresh}
-            disabled={isLoading}
-            className="flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg bg-brand-surface border border-brand-border text-text-muted hover:text-text-inverted hover:border-emerald-accent/40 transition-colors disabled:opacity-50"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh Roster
-          </button>
+      {/* Coaching Hero Banner with Lazy Video Accent */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#141416] border border-[#27272A] p-5 sm:p-7 shadow-lg">
+        <video
+          src="/media/coaching-session.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full sm:w-3/5 object-cover opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'linear-gradient(90deg, #0B0B0C 35%, rgba(11,11,12,0.35) 100%)',
+          }}
+        />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#E01536] mb-1.5">
+              Personal Coaching Studio
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase tracking-tight text-[#F4F4F5]">
+              Coaching Roster & Client Attendance
+            </h1>
+            <p className="text-sm text-[#A1A1AA] mt-1 max-w-2xl">
+              Track assigned athletes, health conditions, active gym floor presence, and workout consistency.
+            </p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              onClick={handleRefresh}
+              disabled={isLoading}
+              className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 transition-colors disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              Refresh Roster
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Capacity & Attendance Overview Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Capacity Utilization Card */}
-        <div className="sm:col-span-2 bg-brand-surface border border-brand-border rounded-xl p-5 shadow-sm">
+        <div className="sm:col-span-2 bg-[#141416] border border-[#27272A] rounded-xl p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-accent/10 border border-emerald-accent/20 flex items-center justify-center text-emerald-accent">
+              <div className="w-10 h-10 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/30 flex items-center justify-center text-[#E01536]">
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#8A8D93]">
                   Client Capacity Load
                 </p>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-2xl font-bold text-text-inverted">
+                  <span className="text-2xl font-bold font-display text-[#F4F4F5]">
                     {activeCount}{' '}
-                    <span className="text-sm font-normal text-text-muted">/ {maxClients}</span>
+                    <span className="text-sm font-normal text-[#8A8D93]">/ {maxClients}</span>
                   </span>
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
@@ -296,7 +319,7 @@ export function TrainerCoachingPage() {
               </div>
             </div>
             {trainerProfile?.specialization && (
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-brand-dark/50 border border-brand-border text-text-muted">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#A1A1AA]">
                 {trainerProfile.specialization}
               </span>
             )}
@@ -304,19 +327,19 @@ export function TrainerCoachingPage() {
 
           {/* Progress Bar */}
           <div className="mt-4">
-            <div className="w-full h-2.5 rounded-full bg-brand-dark overflow-hidden border border-brand-border">
+            <div className="w-full h-2.5 rounded-full bg-[#1E1E22] overflow-hidden border border-[#27272A]">
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
                   capacityPct >= 100
                     ? 'bg-rose-500'
                     : capacityPct >= 80
                     ? 'bg-amber-500'
-                    : 'bg-emerald-accent'
+                    : 'bg-[#C8102E]'
                 }`}
                 style={{ width: `${capacityPct}%` }}
               />
             </div>
-            <div className="flex justify-between items-center mt-1.5 text-[11px] text-text-muted">
+            <div className="flex justify-between items-center mt-1.5 text-[11px] text-[#8A8D93]">
               <span>{maxClients - activeCount > 0 ? `${maxClients - activeCount} client slots available` : 'At maximum capacity'}</span>
               <span>Soft limit: {maxClients} athletes</span>
             </div>
@@ -324,76 +347,76 @@ export function TrainerCoachingPage() {
         </div>
 
         {/* Active on Gym Floor Now */}
-        <div className="bg-brand-surface border border-brand-border rounded-xl p-5 shadow-sm">
+        <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
               <Activity className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#8A8D93]">
                 In Gym Floor Now
               </p>
-              <p className="text-2xl font-bold text-emerald-400 mt-0.5">
+              <p className="text-2xl font-bold font-display text-emerald-400 mt-0.5">
                 {attendanceOverview?.metrics?.activeInGymNow ?? 0}
               </p>
             </div>
           </div>
-          <p className="text-xs text-text-muted mt-3">Currently checked in and training.</p>
+          <p className="text-xs text-[#8A8D93] mt-3">Currently checked in and training.</p>
         </div>
 
         {/* Visited Today */}
-        <div className="bg-brand-surface border border-brand-border rounded-xl p-5 shadow-sm">
+        <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <CalendarCheck className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#8A8D93]">
                 Attended Today
               </p>
-              <p className="text-2xl font-bold text-text-inverted mt-0.5">
+              <p className="text-2xl font-bold font-display text-[#F4F4F5] mt-0.5">
                 {attendanceOverview?.metrics?.visitedToday ?? 0}
               </p>
             </div>
           </div>
-          <p className="text-xs text-text-muted mt-3">Completed or active sessions today.</p>
+          <p className="text-xs text-[#8A8D93] mt-3">Completed or active sessions today.</p>
         </div>
 
         {/* Grace Period / Paused */}
-        <div className="bg-brand-surface border border-brand-border rounded-xl p-5 shadow-sm">
+        <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#8A8D93]">
                 10-Day Grace
               </p>
-              <p className="text-2xl font-bold text-amber-400 mt-0.5">{pausedCount}</p>
+              <p className="text-2xl font-bold font-display text-amber-400 mt-0.5">{pausedCount}</p>
             </div>
           </div>
-          <p className="text-xs text-text-muted mt-3">Pass expired; renewal grace active.</p>
+          <p className="text-xs text-[#8A8D93] mt-3">Pass expired; renewal grace active.</p>
         </div>
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-brand-surface border border-brand-border rounded-xl p-4 shadow-sm">
+      <div className="bg-[#141416] border border-[#27272A] rounded-xl p-4 shadow-sm">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#8A8D93] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search athlete by name, email, or phone..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-brand-dark/50 border border-brand-border rounded-lg pl-9 pr-3 py-2 text-sm text-text-inverted placeholder:text-text-muted/60 focus:outline-none focus:border-emerald-accent/50 transition-colors"
+              className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg pl-9 pr-3 py-2 text-sm text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E] transition-colors"
             />
           </div>
           <div className="flex items-center gap-2">
             <select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className="bg-brand-dark/50 border border-brand-border rounded-lg px-3 py-2 text-sm text-text-inverted focus:outline-none focus:border-emerald-accent/50 transition-colors"
+              className="bg-[#1E1E22] border border-[#27272A] rounded-lg px-3 py-2 text-sm text-[#F4F4F5] focus:outline-none focus:border-[#C8102E] transition-colors"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active Only</option>
@@ -406,14 +429,14 @@ export function TrainerCoachingPage() {
 
       {/* Client Roster List */}
       {filteredClients.length === 0 ? (
-        <div className="bg-brand-surface border border-brand-border rounded-xl p-12 text-center">
-          <div className="w-14 h-14 rounded-full bg-brand-dark flex items-center justify-center mx-auto text-text-muted mb-3">
+        <div className="bg-[#141416] border border-[#27272A] rounded-xl p-12 text-center">
+          <div className="w-14 h-14 rounded-full bg-[#1E1E22] border border-[#27272A] flex items-center justify-center mx-auto text-[#8A8D93] mb-3">
             <Users className="w-7 h-7" />
           </div>
-          <h3 className="text-base font-semibold text-text-inverted">
+          <h3 className="text-base font-semibold text-[#F4F4F5]">
             {searchTerm || statusFilter ? 'No matching clients found' : 'No clients assigned yet'}
           </h3>
-          <p className="text-sm text-text-muted max-w-md mx-auto mt-1">
+          <p className="text-sm text-[#8A8D93] max-w-md mx-auto mt-1">
             {searchTerm || statusFilter
               ? 'Try modifying your search query or status filter.'
               : 'When members select you as their coach and their assignment is confirmed by the admin, their profile and training health cards will appear here.'}
@@ -428,24 +451,24 @@ export function TrainerCoachingPage() {
             return (
               <div
                 key={client.assignmentId}
-                className={`bg-brand-surface border rounded-xl p-5 shadow-sm transition-all hover:border-emerald-accent/30 flex flex-col justify-between ${
+                className={`bg-[#141416] border rounded-xl p-5 shadow-sm transition-all hover:border-[#C8102E]/40 flex flex-col justify-between ${
                   isPaused
                     ? 'border-amber-500/40 bg-amber-500/[0.02]'
                     : isActive
-                    ? 'border-brand-border'
-                    : 'border-zinc-800 opacity-70'
+                    ? 'border-[#27272A]'
+                    : 'border-[#27272A] opacity-70'
                 }`}
               >
                 <div>
                   {/* Client Header & Status */}
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-dark border border-brand-border flex items-center justify-center text-emerald-accent font-bold text-sm sm:text-base shrink-0">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#1E1E22] border border-[#27272A] flex items-center justify-center text-[#E01536] font-bold text-sm sm:text-base shrink-0">
                         {client.memberName?.[0]?.toUpperCase() || 'M'}
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h4 className="text-sm sm:text-base font-semibold text-text-inverted truncate">
+                          <h4 className="text-sm sm:text-base font-semibold text-[#F4F4F5] truncate">
                             {client.memberName}
                           </h4>
                           <span
@@ -511,13 +534,13 @@ export function TrainerCoachingPage() {
                   )}
 
                   {/* Active Passes, Coaching Since & Attendance Consistency */}
-                  <div className="mt-4 pt-3 border-t border-brand-border/60 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="mt-4 pt-3 border-t border-[#27272A] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <p className="text-[11px] font-medium text-text-muted uppercase tracking-wider flex items-center gap-1">
-                        <Activity className="w-3 h-3 text-emerald-accent" />
+                      <p className="text-[11px] font-medium text-[#8A8D93] uppercase tracking-wider flex items-center gap-1">
+                        <Activity className="w-3 h-3 text-[#E01536]" />
                         Pass Status
                       </p>
-                      <p className="text-text-inverted mt-0.5 font-medium">
+                      <p className="text-[#F4F4F5] mt-0.5 font-medium">
                         {client.activePassName ? (
                           <span className="text-emerald-400">{client.activePassName}</span>
                         ) : (
@@ -527,23 +550,23 @@ export function TrainerCoachingPage() {
                     </div>
 
                     <div>
-                      <p className="text-[11px] font-medium text-text-muted uppercase tracking-wider flex items-center gap-1">
-                        <Calendar className="w-3 h-3 text-emerald-accent" />
+                      <p className="text-[11px] font-medium text-[#8A8D93] uppercase tracking-wider flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-[#E01536]" />
                         Coaching Since
                       </p>
-                      <p className="text-text-inverted mt-0.5">
+                      <p className="text-[#F4F4F5] mt-0.5">
                         {formatDateIST(client.assignedAt)}
                       </p>
                     </div>
 
                     {client.visitsThisMonth !== null && client.visitsThisMonth !== undefined && (
-                      <div className="sm:col-span-2 pt-2 border-t border-brand-border/40 flex items-center justify-between text-xs text-text-muted">
+                      <div className="sm:col-span-2 pt-2 border-t border-[#27272A] flex items-center justify-between text-xs text-[#8A8D93]">
                         <span>
-                          Visits This Month: <strong className="text-emerald-400 font-semibold">{client.visitsThisMonth} sessions</strong>
+                          Visits This Month: <strong className="text-[#E01536] font-semibold">{client.visitsThisMonth} sessions</strong>
                         </span>
                         {client.lastCheckInTime && (
                           <span className="text-[11px]">
-                            Last Visit: <strong className="text-text-inverted">{formatDateIST(client.lastCheckInTime)}</strong>
+                            Last Visit: <strong className="text-[#F4F4F5]">{formatDateIST(client.lastCheckInTime)}</strong>
                           </span>
                         )}
                       </div>
@@ -552,12 +575,12 @@ export function TrainerCoachingPage() {
 
                   {/* Medical Conditions / Health Goals */}
                   {client.healthConditions && (
-                    <div className="mt-3 p-2.5 rounded-lg bg-brand-dark/40 border border-brand-border text-xs">
+                    <div className="mt-3 p-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs">
                       <p className="text-[11px] font-semibold text-rose-300 flex items-center gap-1 mb-1">
                         <HeartPulse className="w-3 h-3 text-rose-400" />
                         Health & Medical Advisory
                       </p>
-                      <p className="text-text-muted leading-relaxed">
+                      <p className="text-[#A1A1AA] leading-relaxed">
                         {client.healthConditions}
                       </p>
                     </div>
@@ -565,39 +588,39 @@ export function TrainerCoachingPage() {
 
                   {/* Assignment Notes */}
                   {client.notes && (
-                    <div className="mt-2.5 p-2 rounded-lg bg-brand-dark/20 text-xs text-text-muted flex items-start gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-text-muted shrink-0 mt-0.5" />
+                    <div className="mt-2.5 p-2 rounded-lg bg-[#1E1E22]/60 border border-[#27272A]/60 text-xs text-[#8A8D93] flex items-start gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#8A8D93] shrink-0 mt-0.5" />
                       <span className="italic line-clamp-2">"{client.notes}"</span>
                     </div>
                   )}
                 </div>
 
                 {/* Footer Details & Attendance Action Buttons */}
-                <div className="mt-4 pt-3 border-t border-brand-border/40 flex items-center justify-between text-xs text-text-muted">
+                <div className="mt-4 pt-3 border-t border-[#27272A] flex items-center justify-between text-xs text-[#8A8D93]">
                   <span>Assignment #{client.assignmentId}</span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => navigate(`/workouts?memberId=${client.memberId}`, { state: { client } })}
-                      className="px-2 py-1 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 font-medium inline-flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-[#C8102E]/15 hover:bg-[#C8102E]/25 text-[#F4F4F5] border border-[#C8102E]/35 font-medium inline-flex items-center gap-1 transition-colors"
                       title="Manage Athlete Workout Plan"
                     >
-                      <Dumbbell className="w-3.5 h-3.5" />
+                      <Dumbbell className="w-3.5 h-3.5 text-[#E01536]" />
                       Workout
                     </button>
                     <button
                       type="button"
                       onClick={() => openClientAttendance(client)}
-                      className="px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium inline-flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-[#1E1E22] hover:bg-[#27272A] text-[#F4F4F5] border border-[#27272A] font-medium inline-flex items-center gap-1 transition-colors"
                       title="Inspect Member Attendance History & Consistency"
                     >
-                      <CalendarCheck className="w-3.5 h-3.5" />
+                      <CalendarCheck className="w-3.5 h-3.5 text-emerald-400" />
                       Attendance
                     </button>
                     <button
                       type="button"
                       onClick={() => openClientProfile(client)}
-                      className="text-text-muted hover:text-text-inverted font-medium transition-colors"
+                      className="text-[#8A8D93] hover:text-[#F4F4F5] font-medium transition-colors"
                     >
                       Profile
                     </button>
@@ -611,23 +634,23 @@ export function TrainerCoachingPage() {
 
       {/* Pagination Controls */}
       {data?.pagination?.totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 bg-brand-surface border border-brand-border rounded-xl text-xs text-text-muted">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#141416] border border-[#27272A] rounded-xl text-xs text-[#8A8D93]">
           <span>
-            Showing page <strong className="text-text-inverted">{data.pagination.page}</strong> of{' '}
-            <strong className="text-text-inverted">{data.pagination.totalPages}</strong> ({data.pagination.total} clients)
+            Showing page <strong className="text-[#F4F4F5]">{data.pagination.page}</strong> of{' '}
+            <strong className="text-[#F4F4F5]">{data.pagination.totalPages}</strong> ({data.pagination.total} clients)
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={data.pagination.page <= 1 || isLoading}
-              className="px-3 py-1.5 rounded-lg border border-brand-border bg-brand-surface text-text-muted hover:text-text-inverted hover:border-emerald-accent/40 disabled:opacity-40 transition-colors"
+              className="px-3 py-1.5 rounded-lg border border-[#27272A] bg-[#1E1E22] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 disabled:opacity-40 transition-colors"
             >
               Previous
             </button>
             <button
               onClick={() => setPage((p) => Math.min(data.pagination.totalPages, p + 1))}
               disabled={data.pagination.page >= data.pagination.totalPages || isLoading}
-              className="px-3 py-1.5 rounded-lg border border-brand-border bg-brand-surface text-text-muted hover:text-text-inverted hover:border-emerald-accent/40 disabled:opacity-40 transition-colors"
+              className="px-3 py-1.5 rounded-lg border border-[#27272A] bg-[#1E1E22] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 disabled:opacity-40 transition-colors"
             >
               Next
             </button>
@@ -643,41 +666,41 @@ export function TrainerCoachingPage() {
           aria-labelledby="athlete-profile-modal-title"
           data-testid="athlete-modal-backdrop"
           onClick={() => setSelectedClient(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fade-in overflow-y-auto"
         >
           <div
             ref={modalDialogRef}
             tabIndex="-1"
-            className="bg-brand-surface border border-brand-border rounded-2xl max-w-2xl w-full h-[90vh] sm:h-[540px] max-h-[90dvh] sm:max-h-[540px] p-4 sm:p-6 shadow-2xl flex flex-col focus:outline-none overflow-hidden my-auto"
+            className="bg-[#141416] border border-[#27272A] rounded-2xl max-w-2xl w-full h-[90vh] sm:h-[540px] max-h-[90dvh] sm:max-h-[540px] p-4 sm:p-6 shadow-2xl flex flex-col focus:outline-none overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-brand-border pb-3 shrink-0 gap-3">
+            <div className="flex items-center justify-between border-b border-[#27272A] pb-3 shrink-0 gap-3">
               <div className="min-w-0 flex-1">
-                <h3 id="athlete-profile-modal-title" className="text-base sm:text-lg font-bold text-text-inverted truncate">
+                <h3 id="athlete-profile-modal-title" className="text-base sm:text-lg font-bold text-[#F4F4F5] truncate">
                   Athlete Profile: {selectedClient.memberName}
                 </h3>
-                <span className="text-xs text-text-muted truncate block">{selectedClient.memberEmail}</span>
+                <span className="text-xs text-[#8A8D93] truncate block">{selectedClient.memberEmail}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedClient(null)}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-text-muted hover:text-text-inverted hover:bg-brand-dark/50 border border-transparent hover:border-brand-border transition-colors shrink-0"
+                className="p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] border border-transparent hover:border-[#27272A] transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Tabs */}
-            <div className="flex items-center gap-2 border-b border-brand-border/60 py-2.5 shrink-0 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-2 border-b border-[#27272A] py-2.5 shrink-0 overflow-x-auto no-scrollbar">
               <button
                 type="button"
                 onClick={() => setClientModalTab('profile')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 ${
                   clientModalTab === 'profile'
-                    ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                    : 'text-text-muted hover:text-text-inverted'
+                    ? 'bg-[#C8102E] text-white'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]'
                 }`}
               >
                 Profile & Health
@@ -692,8 +715,8 @@ export function TrainerCoachingPage() {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 ${
                   clientModalTab === 'attendance'
-                    ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                    : 'text-text-muted hover:text-text-inverted'
+                    ? 'bg-[#C8102E] text-white'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]'
                 }`}
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -707,28 +730,28 @@ export function TrainerCoachingPage() {
                 <div className="space-y-3 text-sm">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                     <div className="min-w-0">
-                      <span className="text-text-muted block">Email</span>
-                      <span className="text-text-inverted font-medium break-all">{selectedClient.memberEmail}</span>
+                      <span className="text-[#8A8D93] block">Email</span>
+                      <span className="text-[#F4F4F5] font-medium break-all">{selectedClient.memberEmail}</span>
                     </div>
                     <div className="min-w-0">
-                      <span className="text-text-muted block">Phone</span>
-                      <span className="text-text-inverted font-medium">{selectedClient.memberPhone || 'N/A'}</span>
+                      <span className="text-[#8A8D93] block">Phone</span>
+                      <span className="text-[#F4F4F5] font-medium">{selectedClient.memberPhone || 'N/A'}</span>
                     </div>
                     <div className="min-w-0">
-                      <span className="text-text-muted block">Gender</span>
-                      <span className="text-text-inverted font-medium capitalize">{selectedClient.memberGender || 'Not specified'}</span>
+                      <span className="text-[#8A8D93] block">Gender</span>
+                      <span className="text-[#F4F4F5] font-medium capitalize">{selectedClient.memberGender || 'Not specified'}</span>
                     </div>
                     <div className="min-w-0">
-                      <span className="text-text-muted block">Status</span>
+                      <span className="text-[#8A8D93] block">Status</span>
                       <span className="font-semibold text-emerald-400">{selectedClient.status}</span>
                     </div>
                     <div className="min-w-0">
-                      <span className="text-text-muted block">Assigned On</span>
-                      <span className="text-text-inverted font-medium">{formatDateIST(selectedClient.assignedAt)}</span>
+                      <span className="text-[#8A8D93] block">Assigned On</span>
+                      <span className="text-[#F4F4F5] font-medium">{formatDateIST(selectedClient.assignedAt)}</span>
                     </div>
                     <div className="min-w-0">
-                      <span className="text-text-muted block">Emergency Contact</span>
-                      <span className="text-text-inverted font-medium break-words">
+                      <span className="text-[#8A8D93] block">Emergency Contact</span>
+                      <span className="text-[#F4F4F5] font-medium break-words">
                         {selectedClient.emergencyContactName ? `${selectedClient.emergencyContactName} (${selectedClient.emergencyContactPhone || 'No phone'})` : 'None'}
                       </span>
                     </div>
@@ -746,9 +769,9 @@ export function TrainerCoachingPage() {
                   )}
 
                   {selectedClient.notes && (
-                    <div className="p-3 rounded-lg bg-brand-dark/50 border border-brand-border">
-                      <span className="text-xs text-text-muted block mb-1">Coaching / Onboarding Notes:</span>
-                      <p className="text-xs text-text-inverted">{selectedClient.notes}</p>
+                    <div className="p-3 rounded-lg bg-[#1E1E22] border border-[#27272A]">
+                      <span className="text-xs text-[#8A8D93] block mb-1">Coaching / Onboarding Notes:</span>
+                      <p className="text-xs text-[#F4F4F5]">{selectedClient.notes}</p>
                     </div>
                   )}
 
@@ -762,8 +785,8 @@ export function TrainerCoachingPage() {
               ) : (
                 <div className="space-y-3 text-xs">
                   {clientAttendance.isLoading ? (
-                    <div className="p-8 text-center text-text-muted flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" />
+                    <div className="p-8 text-center text-[#8A8D93] flex items-center justify-center gap-2">
+                      <RefreshCw className="w-4 h-4 animate-spin text-[#C8102E]" />
                       Loading client attendance records...
                     </div>
                   ) : clientAttendance.error ? (

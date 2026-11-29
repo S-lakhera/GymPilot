@@ -278,25 +278,25 @@ export function WorkoutPlanFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
       <div
         ref={modalRef}
-        className="bg-slate-900 border border-brand-border rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto"
+        className="bg-[#141416] border border-[#27272A] rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-brand-border/60 flex items-center justify-between bg-slate-950/40">
+        <div className="p-4 sm:p-5 border-b border-[#27272A] flex items-center justify-between bg-[#0B0B0C]/60">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/30 flex items-center justify-center text-[#E01536]">
               <Dumbbell className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-text-inverted">
+              <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-[#F4F4F5]">
                 {existingPlan ? 'Edit Workout Plan' : 'Create Workout Plan'}
               </h2>
-              <p className="text-xs text-text-muted mt-0.5">
+              <p className="text-xs text-[#8A8D93] mt-0.5">
                 Design custom day splits, target sets, and rep prescriptions for your athlete.
               </p>
             </div>
@@ -304,7 +304,7 @@ export function WorkoutPlanFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-inverted hover:bg-brand-dark/60 transition-colors"
+            className="p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -323,14 +323,14 @@ export function WorkoutPlanFormModal({
           {/* Top Row: Athlete, Title, Goal, Difficulty */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-medium text-text-muted mb-1.5">
+              <label className="block text-xs font-medium text-[#8A8D93] mb-1.5">
                 Assigned Athlete <span className="text-rose-400">*</span>
               </label>
               <select
                 value={memberId}
                 onChange={(e) => setMemberId(e.target.value)}
                 disabled={Boolean(existingPlan) || Boolean(initialMemberId)}
-                className="w-full px-3 py-2 text-xs rounded-lg bg-brand-dark/70 border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500 disabled:opacity-60"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E] disabled:opacity-60"
                 required
               >
                 <option value="">Select Athlete...</option>
@@ -343,7 +343,7 @@ export function WorkoutPlanFormModal({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-text-muted mb-1.5">
+              <label className="block text-xs font-medium text-[#8A8D93] mb-1.5">
                 Plan Title <span className="text-rose-400">*</span>
               </label>
               <input
@@ -351,13 +351,13 @@ export function WorkoutPlanFormModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. 3-Day Hypertrophy Split"
-                className="w-full px-3 py-2 text-xs rounded-lg bg-brand-dark/70 border border-brand-border text-text-inverted placeholder:text-text-muted/60 focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-text-muted mb-1.5">
+              <label className="block text-xs font-medium text-[#8A8D93] mb-1.5">
                 Primary Goal
               </label>
               <input
@@ -365,18 +365,18 @@ export function WorkoutPlanFormModal({
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 placeholder="e.g. Strength & Muscle Gain"
-                className="w-full px-3 py-2 text-xs rounded-lg bg-brand-dark/70 border border-brand-border text-text-inverted placeholder:text-text-muted/60 focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-text-muted mb-1.5">
+              <label className="block text-xs font-medium text-[#8A8D93] mb-1.5">
                 Difficulty
               </label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg bg-brand-dark/70 border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
               >
                 <option value="beginner">Beginner</option>
                 <option value="intermediate">Intermediate</option>
@@ -387,7 +387,7 @@ export function WorkoutPlanFormModal({
 
           {/* Coaching Notes */}
           <div>
-            <label className="block text-xs font-medium text-text-muted mb-1.5">
+            <label className="block text-xs font-medium text-[#8A8D93] mb-1.5">
               Trainer Instructions / Overview Notes
             </label>
             <textarea
@@ -395,28 +395,28 @@ export function WorkoutPlanFormModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Emphasize a 3-second eccentric on compound lifts. Rest 90-120 seconds between sets."
-              className="w-full px-3 py-2 text-xs rounded-lg bg-brand-dark/70 border border-brand-border text-text-inverted placeholder:text-text-muted/60 focus:outline-none focus:border-emerald-500 resize-none"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E] resize-none"
             />
           </div>
 
           {/* Days Tabs Bar */}
-          <div className="pt-2 border-t border-brand-border/60">
+          <div className="pt-2 border-t border-[#27272A]">
             <div className="flex items-center justify-between mb-3">
-              <label className="text-xs font-semibold text-text-inverted uppercase tracking-wider">
+              <label className="text-xs font-semibold text-[#F4F4F5] uppercase tracking-wider">
                 Workout Split Routines ({days.length} {days.length === 1 ? 'Day' : 'Days'})
               </label>
               <button
                 type="button"
                 onClick={handleAddDay}
-                className="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-colors inline-flex items-center gap-1"
+                className="px-2.5 py-1 text-xs font-medium rounded-lg bg-[#C8102E]/15 hover:bg-[#C8102E]/25 text-[#F4F4F5] border border-[#C8102E]/35 transition-colors inline-flex items-center gap-1"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 text-[#E01536]" />
                 Add Day
               </button>
             </div>
 
             {/* Day Selector Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-brand-border/40">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#27272A]">
               {days.map((day, idx) => (
                 <button
                   key={idx}
@@ -424,8 +424,8 @@ export function WorkoutPlanFormModal({
                   onClick={() => setActiveDayIdx(idx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-2 ${
                     activeDayIdx === idx
-                      ? 'bg-emerald-500 text-slate-950 font-semibold shadow-sm'
-                      : 'bg-brand-dark/70 text-text-muted hover:text-text-inverted border border-brand-border/50'
+                      ? 'bg-[#C8102E] text-white font-semibold shadow-sm shadow-[#C8102E]/25'
+                      : 'bg-[#1E1E22] text-[#8A8D93] hover:text-[#F4F4F5] border border-[#27272A]'
                   }`}
                 >
                   <span>{day.dayName || `Day ${idx + 1}`}</span>
@@ -435,7 +435,7 @@ export function WorkoutPlanFormModal({
                         e.stopPropagation();
                         handleRemoveDay(idx);
                       }}
-                      className="hover:text-rose-400 hover:scale-110 transition-transform p-0.5"
+                      className="hover:text-rose-200 hover:scale-110 transition-transform p-0.5"
                       title="Remove Day"
                     >
                       ×
@@ -448,10 +448,10 @@ export function WorkoutPlanFormModal({
 
           {/* Active Day Configuration */}
           {currentDay && (
-            <div className="space-y-4 bg-brand-dark/30 p-4 rounded-xl border border-brand-border/50">
+            <div className="space-y-4 bg-[#0B0B0C]/60 p-4 rounded-xl border border-[#27272A]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-text-muted mb-1">
+                  <label className="block text-[11px] font-medium text-[#8A8D93] mb-1">
                     Day Label / Focus <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -459,12 +459,12 @@ export function WorkoutPlanFormModal({
                     value={currentDay.dayName}
                     onChange={(e) => handleCurrentDayChange('dayName', e.target.value)}
                     placeholder="e.g. Day 1 - Push Focus (Chest, Delts, Triceps)"
-                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-950 border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-text-muted mb-1">
+                  <label className="block text-[11px] font-medium text-[#8A8D93] mb-1">
                     Warm-Up Routine / Mobility Notes
                   </label>
                   <input
@@ -472,7 +472,7 @@ export function WorkoutPlanFormModal({
                     value={currentDay.warmupNotes}
                     onChange={(e) => handleCurrentDayChange('warmupNotes', e.target.value)}
                     placeholder="e.g. 5 min rowing machine + shoulder dislocations"
-                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-950 border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                   />
                 </div>
               </div>
@@ -480,21 +480,21 @@ export function WorkoutPlanFormModal({
               {/* Exercises Table */}
               <div className="pt-2">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-medium text-text-muted uppercase tracking-wider">
+                  <span className="text-[11px] font-medium text-[#8A8D93] uppercase tracking-wider">
                     Exercises for this Day ({currentDay.exercises.length})
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setShowCustomExModal(true)}
-                      className="text-[11px] text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+                      className="text-[11px] text-[#E01536] hover:text-[#F4F4F5] font-medium transition-colors"
                     >
                       + Custom Movement
                     </button>
                     <button
                       type="button"
                       onClick={handleAddExercise}
-                      className="px-2 py-1 text-xs font-medium rounded-md bg-brand-dark/80 hover:bg-brand-dark text-text-inverted border border-brand-border transition-colors inline-flex items-center gap-1"
+                      className="px-2.5 py-1 text-xs font-medium rounded-md bg-[#1E1E22] hover:bg-[#27272A] text-[#F4F4F5] border border-[#27272A] transition-colors inline-flex items-center gap-1"
                     >
                       <Plus className="w-3 h-3" />
                       Add Exercise
@@ -506,14 +506,14 @@ export function WorkoutPlanFormModal({
                   {currentDay.exercises.map((ex, exIdx) => (
                     <div
                       key={exIdx}
-                      className="p-3 rounded-lg bg-slate-950/80 border border-brand-border/60 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
+                      className="p-3 rounded-lg bg-[#141416] border border-[#27272A] grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
                     >
                       {/* Movement select or custom name */}
                       <div className="sm:col-span-4">
                         <select
                           value={ex.exerciseId}
                           onChange={(e) => handleExerciseChange(exIdx, 'exerciseId', e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs rounded-md bg-brand-dark border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500"
+                          className="w-full px-2.5 py-1.5 text-xs rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                         >
                           <option value="">Select Movement...</option>
                           {/* Group by muscle group */}
@@ -537,14 +537,14 @@ export function WorkoutPlanFormModal({
                             value={ex.customName || ''}
                             onChange={(e) => handleExerciseChange(exIdx, 'customName', e.target.value)}
                             placeholder="Or enter custom exercise..."
-                            className="mt-1 w-full px-2.5 py-1 text-[11px] rounded-md bg-brand-dark/60 border border-brand-border/60 text-text-inverted placeholder:text-text-muted/50 focus:outline-none"
+                            className="mt-1 w-full px-2.5 py-1 text-[11px] rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder:text-[#8A8D93]/60 focus:outline-none focus:border-[#C8102E]"
                           />
                         )}
                       </div>
 
                       {/* Sets */}
                       <div className="sm:col-span-2">
-                        <label className="block text-[10px] text-text-muted mb-0.5 sm:hidden">Sets</label>
+                        <label className="block text-[10px] text-[#8A8D93] mb-0.5 sm:hidden">Sets</label>
                         <input
                           type="number"
                           min="1"
@@ -552,27 +552,27 @@ export function WorkoutPlanFormModal({
                           value={ex.sets}
                           onChange={(e) => handleExerciseChange(exIdx, 'sets', e.target.value)}
                           placeholder="Sets (3)"
-                          className="w-full px-2.5 py-1.5 text-xs rounded-md bg-brand-dark border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500 text-center"
+                          className="w-full px-2.5 py-1.5 text-xs rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E] text-center"
                           title="Target Sets"
                         />
                       </div>
 
                       {/* Reps */}
                       <div className="sm:col-span-2">
-                        <label className="block text-[10px] text-text-muted mb-0.5 sm:hidden">Reps</label>
+                        <label className="block text-[10px] text-[#8A8D93] mb-0.5 sm:hidden">Reps</label>
                         <input
                           type="text"
                           value={ex.reps}
                           onChange={(e) => handleExerciseChange(exIdx, 'reps', e.target.value)}
                           placeholder="Reps (10-12)"
-                          className="w-full px-2.5 py-1.5 text-xs rounded-md bg-brand-dark border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500 text-center"
+                          className="w-full px-2.5 py-1.5 text-xs rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E] text-center"
                           title="Target Reps (e.g. 10-12, Failure)"
                         />
                       </div>
 
                       {/* Rest Seconds */}
                       <div className="sm:col-span-1">
-                        <label className="block text-[10px] text-text-muted mb-0.5 sm:hidden">Rest (s)</label>
+                        <label className="block text-[10px] text-[#8A8D93] mb-0.5 sm:hidden">Rest (s)</label>
                         <input
                           type="number"
                           step="15"
@@ -581,7 +581,7 @@ export function WorkoutPlanFormModal({
                           value={ex.restSeconds}
                           onChange={(e) => handleExerciseChange(exIdx, 'restSeconds', e.target.value)}
                           placeholder="Rest (s)"
-                          className="w-full px-1.5 py-1.5 text-xs rounded-md bg-brand-dark border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500 text-center"
+                          className="w-full px-1.5 py-1.5 text-xs rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E] text-center"
                           title="Rest in seconds"
                         />
                       </div>
@@ -593,7 +593,7 @@ export function WorkoutPlanFormModal({
                           value={ex.notes || ''}
                           onChange={(e) => handleExerciseChange(exIdx, 'notes', e.target.value)}
                           placeholder="Cues / RPE / Tempo..."
-                          className="w-full px-2 py-1.5 text-xs rounded-md bg-brand-dark border border-brand-border text-text-inverted placeholder:text-text-muted/50 focus:outline-none focus:border-emerald-500"
+                          className="w-full px-2 py-1.5 text-xs rounded-md bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder:text-[#8A8D93]/60 focus:outline-none focus:border-[#C8102E]"
                           title="Coaching Cues"
                         />
                       </div>
@@ -618,16 +618,16 @@ export function WorkoutPlanFormModal({
 
           {/* Quick Custom Exercise Mini Modal */}
           {showCustomExModal && (
-            <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-3">
+            <div className="p-4 rounded-xl bg-[#0B0B0C] border border-[#C8102E]/40 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-[#E01536] flex items-center gap-1.5">
                   <Plus className="w-3.5 h-3.5" />
                   Add Custom Movement to Catalog
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowCustomExModal(false)}
-                  className="text-text-muted hover:text-text-inverted text-xs"
+                  className="text-[#8A8D93] hover:text-[#F4F4F5] text-xs"
                 >
                   ✕
                 </button>
@@ -638,12 +638,12 @@ export function WorkoutPlanFormModal({
                   value={customExName}
                   onChange={(e) => setCustomExName(e.target.value)}
                   placeholder="e.g. Landmine Press"
-                  className="px-3 py-1.5 text-xs rounded-lg bg-brand-dark border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500"
+                  className="px-3 py-1.5 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                 />
                 <select
                   value={customExMuscle}
                   onChange={(e) => setCustomExMuscle(e.target.value)}
-                  className="px-3 py-1.5 text-xs rounded-lg bg-brand-dark border border-brand-border text-text-inverted focus:outline-none focus:border-emerald-500"
+                  className="px-3 py-1.5 text-xs rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                 >
                   <option value="chest">Chest</option>
                   <option value="back">Back</option>
@@ -659,14 +659,14 @@ export function WorkoutPlanFormModal({
                 <button
                   type="button"
                   onClick={() => setShowCustomExModal(false)}
-                  className="px-2.5 py-1 text-xs rounded-md bg-brand-dark text-text-muted hover:text-text-inverted"
+                  className="px-2.5 py-1 text-xs rounded-md bg-[#1E1E22] text-[#8A8D93] hover:text-[#F4F4F5]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveCustomExercise}
-                  className="px-3 py-1 text-xs rounded-md bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400"
+                  className="px-3 py-1 text-xs rounded-md bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold"
                 >
                   Save Movement
                 </button>
@@ -676,11 +676,11 @@ export function WorkoutPlanFormModal({
         </form>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-brand-border/60 flex items-center justify-end gap-3 bg-slate-950/40">
+        <div className="p-4 border-t border-[#27272A] flex items-center justify-end gap-3 bg-[#0B0B0C]/60">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-brand-border/70 text-xs font-medium text-text-muted hover:text-text-inverted transition-colors"
+            className="px-4 py-2 rounded-lg border border-[#27272A] text-xs font-medium text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors"
           >
             Cancel
           </button>
@@ -688,7 +688,7 @@ export function WorkoutPlanFormModal({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors shadow-lg shadow-emerald-500/20 disabled:opacity-50 inline-flex items-center gap-2"
+            className="px-5 py-2 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-lg shadow-[#C8102E]/25 disabled:opacity-50 inline-flex items-center gap-2"
           >
             {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             <span>{existingPlan ? 'Update Plan' : 'Save & Assign Plan'}</span>
