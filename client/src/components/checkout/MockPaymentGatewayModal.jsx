@@ -184,7 +184,7 @@ export function MockPaymentGatewayModal({
                   id="gateway-heading"
                   className="text-base font-bold font-display uppercase text-[#F4F4F5]"
                 >
-                  GymPilot Secure Gateway
+                  GymForge Secure Gateway
                 </h3>
                 <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
                   Demo
@@ -319,7 +319,7 @@ export function MockPaymentGatewayModal({
               <div className="text-xs font-semibold">
                 {processingStep === 1 && "Connecting to bank authentication servers..."}
                 {processingStep === 2 && "Verifying payment authorization token..."}
-                {processingStep === 3 && "Completing settlement with GymPilot ledger..."}
+                {processingStep === 3 && "Completing settlement with GymForge ledger..."}
               </div>
               <p className="text-[10px] text-[#8A8D93]">
                 Please do not refresh or close this window

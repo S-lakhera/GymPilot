@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Outlet, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
-  Dumbbell,
   LayoutDashboard,
   Users,
   UserCog,
@@ -20,6 +19,7 @@ import {
 import { useAuth } from '../hooks/useAuth.js';
 import { ROUTES } from '../utils/constants.js';
 import { cn } from '../utils/cn.js';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
 import { NotificationBell } from '../components/notifications/NotificationBell.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
@@ -120,17 +120,10 @@ export function AdminLayout({ children }) {
         >
           <Link
             to={ROUTES.HOME}
-            className="flex items-center gap-2.5 group focus:outline-none"
-            aria-label="GymPilot Home"
+            className="inline-flex items-center group focus:outline-none"
+            aria-label="GymForge Home"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 flex items-center justify-center group-hover:bg-[#C8102E]/25 transition-colors flex-shrink-0">
-              <Dumbbell className="w-5 h-5 text-[#C8102E]" />
-            </div>
-            {!sidebarCollapsed && (
-              <span className="text-lg font-bold font-display text-[#F4F4F5] tracking-wider uppercase">
-                GYM<span className="text-[#C8102E]">PILOT</span>
-              </span>
-            )}
+            <BrandLogo size="md" showText={!sidebarCollapsed} />
           </Link>
           {!sidebarCollapsed && (
             <button
@@ -219,11 +212,8 @@ export function AdminLayout({ children }) {
         )}
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-[#27272A]">
-          <Link to={ROUTES.HOME} className="flex items-center gap-2.5" onClick={closeMobileMenu}>
-            <Dumbbell className="w-5 h-5 text-[#C8102E]" />
-            <span className="text-lg font-bold font-display text-[#F4F4F5] tracking-wider uppercase">
-              GYM<span className="text-[#C8102E]">PILOT</span>
-            </span>
+          <Link to={ROUTES.HOME} className="inline-flex items-center" onClick={closeMobileMenu}>
+            <BrandLogo size="md" />
           </Link>
           <button
             type="button"

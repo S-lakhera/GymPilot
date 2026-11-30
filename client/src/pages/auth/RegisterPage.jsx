@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
-  Dumbbell,
   UserPlus,
   AlertCircle,
   CheckCircle2,
@@ -23,6 +22,7 @@ import { mapServerErrorsToForm } from '../../utils/formErrorUtils.js';
 import { Button } from '../../components/ui/button.jsx';
 import { Input } from '../../components/ui/input.jsx';
 import { Field, FieldLabel, FieldError } from '../../components/ui/field.jsx';
+import { BrandLogo } from '../../components/common/BrandLogo.jsx';
 import { LandingHeroBackdrop } from '../../components/auth/LandingHeroBackdrop.jsx';
 import { createMotionContext } from '../../utils/gsapConfig.js';
 
@@ -105,7 +105,7 @@ export function RegisterPage() {
     try {
       const user = await registerUser(data);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
-      const greeting = `Welcome to GymPilot, ${user.firstName}!`;
+      const greeting = `Welcome to GymForge, ${user.firstName}!`;
       setSuccessMsg(`${greeting} Opening your dashboard...`);
       showToast({
         type: 'success',
@@ -153,14 +153,14 @@ export function RegisterPage() {
 
           {/* Header */}
           <div className="text-center space-y-1.5 pt-1">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 text-[#C8102E] mb-1">
-              <Dumbbell className="w-6 h-6" />
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-[#0B0B0C] border border-[#27272A] mb-1 shadow-md">
+              <BrandLogo size="md" showText={false} />
             </div>
             <h1
               id="register-modal-title"
               className="text-3xl font-bold font-display uppercase tracking-tight text-[#F4F4F5]"
             >
-              Join GymPilot
+              Join GymForge
             </h1>
             <p className="text-xs text-[#8A8D93]">
               Create your athlete profile to unlock passes, workouts, and floor access.

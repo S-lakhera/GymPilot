@@ -184,7 +184,7 @@ export function MemberStatusToggleModal({
 
         <p className="mt-2 text-xs text-[#8A8D93] leading-relaxed">
           {nextState
-            ? `Reactivating ${member.first_name || member.firstName}'s account will restore their gym access and allow them to log into GymPilot again.`
+            ? `Reactivating ${member.first_name || member.firstName}'s account will restore their gym access and allow them to log into GymForge again.`
             : `Deactivating ${member.first_name || member.firstName}'s account will immediately revoke all active login sessions and block further access until reactivated.`}
         </p>
 

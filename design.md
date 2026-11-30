@@ -1,4 +1,4 @@
-# GymPilot — Phase 8 Complete UI & UX Redesign Specification (`design.md`)
+# GymForge — Phase 8 Complete UI & UX Redesign Specification (`design.md`)
 
 **Target Phase:** Phase 8 — Complete Visual & Motion Overhaul  
 **Frontend Stack:** React 18, Vite, JavaScript (ESM), Tailwind CSS, GSAP + ScrollTrigger, Lucide React, Recharts  
@@ -88,7 +88,7 @@ Place all static media inside `client/public/media/` so Vite serves them cleanly
 * **Positioning:** `fixed top-4 inset-x-0 z-50 px-4 sm:px-6` wrapping a `max-w-7xl mx-auto` floating bar (`h-16 rounded-2xl border border-[#27272A]/80 bg-[#0B0B0C]/65 backdrop-blur-md transition-all duration-300`).
 * **Scroll Behavior (GSAP ScrollTrigger):** After scrolling `80px`, transition smoothly to `bg-[#0B0B0C]/92 border-[#27272A] shadow-lg`.
 * **3-Zone Content (Spacious & Uncluttered):**
-  1. **Left:** Geometric Dumbbell/Shield icon in `#C8102E` + `GYMPILOT` (`font-display font-bold text-xl tracking-wider text-[#F4F4F5]`). Clicking navigates to `/`.
+  1. **Left:** Split Octagon Barbell-Anvil SVG emblem in `#F4F4F5` & `#C8102E` (`BrandLogo.jsx`) + italic `GYMFORGE` (`font-display italic font-extrabold text-xl tracking-wider`). Clicking navigates to `/`.
   2. **Center (3 Links Only on Desktop):** `Disciplines` (`#disciplines`), `Memberships` (`#memberships`), `Workspaces` (`#workspaces`) in `text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5]`.
   3. **Right:** Optional compact `PwaInstallButton` (icon-only), `Sign In` (`text-sm font-medium text-[#F4F4F5] hover:text-[#C8102E]`), and primary `Join Now` button (`bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold px-4 py-2 rounded-lg`). *(If already authenticated, replace Sign In / Join Now with a single Cherry Red `Dashboard →` button).*
 
@@ -136,7 +136,7 @@ Preserve the existing **collapsible left sidebar + top utility strip** architect
      * **Row 1 (Strength & Hypertrophy):** Plays trimmed `discipline-strength.mp4` inside a `4:5` or `16:10` dark framed container (`rounded-xl border border-[#27272A]`) paired with copy and `View Strength Passes →`.
      * **Row 2 (CrossFit & Conditioning):** Displays `discipline-conditioning.webp` with GSAP ScrollTrigger subtle vertical parallax (`yPercent: -8` to `8`).
      * **Row 3 (Mobility & Recovery):** Displays `discipline-mobility.webp` with matching reveal.
-4. **Section 4 — The GymPilot Ecosystem (`#workspaces`):**
+4. **Section 4 — The GymForge Ecosystem (`#workspaces`):**
    * Interactive 3-tab switcher (`Member Mobile PWA`, `Trainer Coaching Hub`, `Executive Admin Desk`) inside a `#141416` showcase container (`border border-[#27272A] rounded-2xl p-6 sm:p-10`).
    * Switching tabs smoothly fades/slides (GSAP) between tailored feature checklists and stylized dark UI preview cards showing live pass tracking, workout checklists, and attendance analytics.
 5. **Section 5 — Platform Capabilities Strip:**
@@ -153,11 +153,11 @@ Preserve the existing **collapsible left sidebar + top utility strip** architect
 7. **Section 7 — Multi-Column Athletic Footer:**
    * Background `bg-[#0B0B0C] border-t border-[#27272A] pt-16 pb-10`.
    * 4-Column Grid:
-     * **Col 1 (Brand):** GymPilot logo, 2-line mission statement, and inline `Install Mobile App (PWA)` button.
+     * **Col 1 (Brand):** GymForge logo, 2-line mission statement, and inline `Install Mobile App (PWA)` button.
      * **Col 2 (Navigation):** Home (`/`), Membership Plans (`/plans`), Member Login (`/login`), Create Account (`/register`).
      * **Col 3 (Training Domains):** Strength & Power, CrossFit & HIIT, Yoga & Mobility, Personal Coaching.
      * **Col 4 (Club Hours & System):** `Mon – Sat: 05:00 AM – 11:00 PM IST`, `Sun: 06:00 AM – 09:00 PM IST`, and a live emerald pulse dot (`All Systems Operational`).
-   * Bottom copyright bar with `© 2026 GymPilot` and portfolio/engineering stack note.
+   * Bottom copyright bar with `© 2026 GymForge` and portfolio/engineering stack note.
 
 ### 5.2 Authentication Modal Over Landing Page (`/login` & `/register`)
 
@@ -165,7 +165,7 @@ Preserve the existing **collapsible left sidebar + top utility strip** architect
 * **Visual Presentation:** Render the dimmed, blurred Landing Page hero (`pointer-events-none select-none opacity-45 blur-sm`) behind a centered `fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0B0C]/75 backdrop-blur-md`.
 * **Compact Auth Card (`w-full max-w-md bg-[#141416] border border-[#27272A] rounded-2xl p-6 sm:p-8 shadow-2xl relative`):**
   * Top-right `X` close button (`aria-label="Close authentication modal"`) navigating to `/`.
-  * Centered GymPilot emblem + `WELCOME BACK` / `JOIN GYMPILOT` (`font-display text-3xl uppercase`).
+  * Centered GymForge emblem + `WELCOME BACK` / `JOIN GYMFORGE` (`font-display text-3xl uppercase`).
   * **Segmented Mode Switcher (`bg-[#0B0B0C] p-1 rounded-lg border border-[#27272A] grid grid-cols-2`):** Toggles smoothly between **Sign In** (`/login`) and **Sign Up** (`/register`).
   * **Dark Form Inputs:** `bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder-[#8A8D93] rounded-lg px-3.5 py-2.5 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E]`. *(Completely eliminates the old low-contrast grey-on-white inputs).*
   * Full-width Cherry Red submit button (`bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold py-2.5 rounded-lg`).

@@ -62,7 +62,7 @@ const WORKSPACE_TABS = [
 ];
 
 /**
- * Section 4 — The GymPilot Ecosystem (#workspaces).
+ * Section 4 — The GymForge Ecosystem (#workspaces).
  * Interactive 3-tab showcase switching smoothly with GSAP between Member, Trainer, and Admin previews.
  *
  * @returns {JSX.Element}
@@ -95,7 +95,7 @@ export function EcosystemShowcase() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
           <p className="text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
-            THE GYMPILOT ECOSYSTEM
+            THE GYMFORGE ECOSYSTEM
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.95] text-[#F4F4F5]">
             THREE SPECIALIZED ROLE WORKSPACES
@@ -105,7 +105,7 @@ export function EcosystemShowcase() {
         {/* 3-Tab Switcher */}
         <div
           role="tablist"
-          aria-label="GymPilot Workspaces"
+          aria-label="GymForge Workspaces"
           className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-[#141416] border border-[#27272A]"
         >
           {WORKSPACE_TABS.map((tab) => {

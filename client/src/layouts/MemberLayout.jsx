@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Outlet, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
-  Dumbbell,
   LayoutDashboard,
   Ticket,
   ClipboardList,
@@ -13,6 +12,7 @@ import {
 import { useAuth } from '../hooks/useAuth.js';
 import { ROUTES } from '../utils/constants.js';
 import { cn } from '../utils/cn.js';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
 import { NotificationBell } from '../components/notifications/NotificationBell.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
@@ -79,13 +79,8 @@ export function MemberLayout({ children }) {
       <header className="hidden md:block sticky top-4 z-50 px-4 sm:px-6 pt-4">
         <div className="max-w-7xl mx-auto h-16 px-5 rounded-2xl bg-[#0B0B0C]/85 backdrop-blur-md border border-[#27272A] flex items-center justify-between shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
           {/* Brand Logo */}
-          <Link to={ROUTES.HOME} className="flex items-center gap-2.5 group focus:outline-none">
-            <div className="w-9 h-9 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 flex items-center justify-center group-hover:bg-[#C8102E]/25 transition-colors">
-              <Dumbbell className="w-4.5 h-4.5 text-[#C8102E]" />
-            </div>
-            <span className="text-lg font-bold font-display text-[#F4F4F5] tracking-wider uppercase">
-              GYM<span className="text-[#C8102E]">PILOT</span>
-            </span>
+          <Link to={ROUTES.HOME} className="inline-flex items-center group focus:outline-none">
+            <BrandLogo size="md" />
           </Link>
 
           {/* 4 Core Links */}
@@ -168,11 +163,8 @@ export function MemberLayout({ children }) {
       {/* Mobile Top Bar (< 768px) */}
       <header className="md:hidden bg-[#0B0B0C]/90 backdrop-blur-md border-b border-[#27272A] sticky top-0 z-50">
         <div className="px-4 h-14 flex items-center justify-between">
-          <Link to={ROUTES.HOME} className="flex items-center gap-2">
-            <Dumbbell className="w-4.5 h-4.5 text-[#C8102E]" />
-            <span className="text-base font-bold font-display text-[#F4F4F5] tracking-wider uppercase">
-              GYM<span className="text-[#C8102E]">PILOT</span>
-            </span>
+          <Link to={ROUTES.HOME} className="inline-flex items-center">
+            <BrandLogo size="sm" />
           </Link>
 
           <div className="flex items-center gap-2">

@@ -26,7 +26,7 @@ export function RouteLoadingSpinner({ fullScreen = false }) {
         <div className="absolute inset-0 w-14 h-14 rounded-xl border-2 border-transparent border-t-[#C8102E] animate-spin" />
       </div>
       <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[#8A8D93]">
-        Loading GymPilot...
+        Loading GymForge...
       </p>
     </div>
   );

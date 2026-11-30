@@ -24,7 +24,7 @@ describe('PwaInstallButton Component', () => {
 
     render(<PwaInstallButton />);
 
-    const button = screen.getByRole('button', { name: /Install GymPilot App/i });
+    const button = screen.getByRole('button', { name: /Install GymForge App/i });
     expect(button).toBeInTheDocument();
     expect(screen.getByText('Install App')).toBeInTheDocument();
 
@@ -40,7 +40,7 @@ describe('PwaInstallButton Component', () => {
 
     render(<PwaInstallButton compact />);
 
-    const button = screen.getByRole('button', { name: /Install GymPilot App/i });
+    const button = screen.getByRole('button', { name: /Install GymForge App/i });
     expect(button).toBeInTheDocument();
     expect(screen.queryByText('Install App')).not.toBeInTheDocument();
   });

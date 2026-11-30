@@ -94,7 +94,7 @@ export function IosInstallModal() {
             </div>
             <div>
               <h3 id="ios-install-title" className="text-base font-bold font-display uppercase text-[#F4F4F5]">
-                Install GymPilot on iOS
+                Install GymForge on iOS
               </h3>
               <p className="text-xs text-[#8A8D93]">Quick setup for Safari on iPhone &amp; iPad</p>
             </div>
@@ -115,7 +115,7 @@ export function IosInstallModal() {
               1
             </div>
             <div className="flex-1 text-sm text-[#8A8D93] leading-relaxed">
-              Open GymPilot in <strong className="text-[#F4F4F5]">Safari</strong> and tap the{' '}
+              Open GymForge in <strong className="text-[#F4F4F5]">Safari</strong> and tap the{' '}
               <span className="inline-flex items-center gap-1 font-semibold text-[#F4F4F5] bg-[#1E1E22] px-1.5 py-0.5 rounded border border-[#27272A]">
                 <Share className="w-3.5 h-3.5 text-[#C8102E] inline" /> Share
               </span>{' '}
@@ -141,7 +141,7 @@ export function IosInstallModal() {
               3
             </div>
             <div className="flex-1 text-sm text-[#8A8D93] leading-relaxed">
-              Tap <strong className="text-[#F4F4F5]">Add</strong> in the top-right corner to launch GymPilot anytime in full-screen standalone mode.
+              Tap <strong className="text-[#F4F4F5]">Add</strong> in the top-right corner to launch GymForge anytime in full-screen standalone mode.
             </div>
           </div>
         </div>

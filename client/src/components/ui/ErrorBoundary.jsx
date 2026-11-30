@@ -107,7 +107,7 @@ export class ErrorBoundary extends Component {
           </div>
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8102E]">
-              GymPilot System Recovery
+              GymForge System Recovery
             </span>
             <h2 className="text-2xl font-bold font-display uppercase text-[#F4F4F5]">
               Something went wrong

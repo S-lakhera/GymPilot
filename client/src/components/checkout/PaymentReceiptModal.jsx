@@ -69,7 +69,7 @@ export function PaymentReceiptModal({ isOpen, receiptData, onClose }) {
           <div className="flex items-center justify-between border-b border-[#27272A] pb-3">
             <div className="flex items-center gap-2 text-[#F4F4F5] font-bold">
               <Receipt className="w-4 h-4 text-[#C8102E]" />
-              <span>GymPilot Official Receipt</span>
+              <span>GymForge Official Receipt</span>
             </div>
             <span className="text-[11px] font-mono text-[#8A8D93]">
               {payment.transaction_reference || payment.transactionReference}
@@ -124,7 +124,7 @@ export function PaymentReceiptModal({ isOpen, receiptData, onClose }) {
         </div>
 
         <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#8A8D93]">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#C8102E]" /> Verified Transaction • Stored securely in GymPilot Ledger
+          <ShieldCheck className="w-3.5 h-3.5 text-[#C8102E]" /> Verified Transaction • Stored securely in GymForge Ledger
         </div>
 
         <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#27272A]">

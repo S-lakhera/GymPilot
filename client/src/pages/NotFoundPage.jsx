@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Dumbbell, Home, LayoutDashboard } from 'lucide-react';
+import { Home, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
 import { ROUTES } from '../utils/constants.js';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 
 /**
  * 404 Route Not Found Page.
- * Styled with GymPilot branding and provides quick recovery links to Home or Dashboard.
+ * Styled with GymForge branding and provides quick recovery links to Home or Dashboard.
  *
  * @returns {JSX.Element}
  */
@@ -16,8 +17,8 @@ export function NotFoundPage() {
   return (
     <div className="min-h-screen bg-[#0B0B0C] flex items-center justify-center p-4">
       <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-8 max-w-md w-full text-center space-y-6 shadow-2xl">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] shadow-md mx-auto">
-          <Dumbbell className="w-8 h-8" />
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#0B0B0C] border border-[#27272A] shadow-md mx-auto">
+          <BrandLogo size="lg" showText={false} />
         </div>
 
         <div className="space-y-2">

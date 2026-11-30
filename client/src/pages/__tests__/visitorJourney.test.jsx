@@ -167,7 +167,7 @@ describe("Visitor Journey E2E Integration Suite", () => {
     // 3. Verify Registration Page experience
     const { unmount: unmountRegister } = renderVisitorFlow(ROUTES.REGISTER);
 
-    expect(screen.getByRole("heading", { name: /Join GymPilot/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Join GymForge/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/First Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Last Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();

@@ -29,7 +29,7 @@ export function PwaUpdatePrompt() {
             Update Available
           </h4>
           <p className="text-xs text-[#8A8D93] mt-0.5 leading-relaxed">
-            A new version of GymPilot is ready. Update now for the latest features and optimizations.
+            A new version of GymForge is ready. Update now for the latest features and optimizations.
           </p>
 
           <div className="flex items-center gap-2 mt-3">

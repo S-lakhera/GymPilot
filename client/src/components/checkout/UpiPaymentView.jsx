@@ -6,7 +6,7 @@ import { QrCode, Smartphone, Copy, Check } from "lucide-react";
  */
 export function UpiPaymentView({ amount, vpa, onVpaChange }) {
   const [copied, setCopied] = useState(false);
-  const sampleVpa = "gympilot.pay@upi";
+  const sampleVpa = "gymforge.pay@upi";
 
   const handleCopy = async () => {
     try {

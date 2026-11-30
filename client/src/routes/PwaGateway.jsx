@@ -18,7 +18,7 @@ export function PwaGateway() {
   const { isAuthenticated, isRestoring } = useAuth();
 
   if (isRestoring) {
-    return <SplashLoader message="Launching GymPilot..." />;
+    return <SplashLoader message="Launching GymForge..." />;
   }
 
   if (isAuthenticated) {

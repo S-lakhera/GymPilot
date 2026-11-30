@@ -16,9 +16,9 @@ export default defineConfig({
         "maskable-icon-512x512.png",
       ],
       manifest: {
-        name: "GymPilot - Gym Management Platform",
-        short_name: "GymPilot",
-        description: "Full-Stack Modern Gym Management Platform",
+        name: "GymForge",
+        short_name: "GymForge",
+        description: "GymForge - Dark Athletic Performance Club & Gym Operating System",
         theme_color: "#0B0B0C",
         background_color: "#0B0B0C",
         display: "standalone",

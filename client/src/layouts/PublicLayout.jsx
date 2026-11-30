@@ -1,9 +1,10 @@
 import React, { useRef, useLayoutEffect, useState } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { Dumbbell, ArrowRight, Activity } from 'lucide-react';
+import { ArrowRight, Activity } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
 import { ROUTES } from '../utils/constants.js';
 import { cn } from '../utils/cn.js';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
 import { createMotionContext } from '../utils/gsapConfig.js';
 
@@ -46,13 +47,8 @@ export function PublicLayout({ children }) {
           )}
         >
           {/* Left: Brand Emblem */}
-          <Link to={ROUTES.HOME} className="flex items-center gap-2.5 group focus:outline-none">
-            <div className="w-9 h-9 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 flex items-center justify-center group-hover:bg-[#C8102E]/25 transition-colors">
-              <Dumbbell className="w-5 h-5 text-[#C8102E]" />
-            </div>
-            <span className="font-display font-bold text-xl tracking-wider text-[#F4F4F5] uppercase">
-              GYM<span className="text-[#C8102E]">PILOT</span>
-            </span>
+          <Link to={ROUTES.HOME} className="inline-flex items-center group focus:outline-none">
+            <BrandLogo size="md" />
           </Link>
 
           {/* Center: 3 Anchor Links on Desktop */}
@@ -64,16 +60,16 @@ export function PublicLayout({ children }) {
               Disciplines
             </a>
             <a
-              href="/#memberships"
-              className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
-            >
-              Memberships
-            </a>
-            <a
               href="/#workspaces"
               className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
             >
               Workspaces
+            </a>
+            <a
+              href="/#memberships"
+              className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
+            >
+              Memberships
             </a>
           </nav>
 
@@ -120,13 +116,8 @@ export function PublicLayout({ children }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#27272A]">
             {/* Col 1: Brand & PWA */}
             <div className="space-y-4">
-              <Link to={ROUTES.HOME} className="inline-flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#C8102E]/15 border border-[#C8102E]/35 flex items-center justify-center">
-                  <Dumbbell className="w-4 h-4 text-[#C8102E]" />
-                </div>
-                <span className="font-display font-bold text-lg tracking-wider text-[#F4F4F5] uppercase">
-                  GYM<span className="text-[#C8102E]">PILOT</span>
-                </span>
+              <Link to={ROUTES.HOME} className="inline-flex items-center">
+                <BrandLogo size="sm" />
               </Link>
               <p className="text-xs text-[#8A8D93] leading-relaxed max-w-xs">
                 Performance club operating system built for high-output athletes, coaches, and modern gym operators.
@@ -215,7 +206,7 @@ export function PublicLayout({ children }) {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8A8D93]">
-            <p>&copy; {new Date().getFullYear()} GymPilot. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} GymForge. All rights reserved.</p>
             <p>React 18 • Node.js &amp; Express • MySQL 8 Architecture</p>
           </div>
         </div>
