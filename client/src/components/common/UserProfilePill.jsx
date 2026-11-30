@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, LayoutDashboard, LogOut, ShieldCheck } from 'lucide-react';
+import { ChevronDown, Download, LayoutDashboard, LogOut, ShieldCheck } from 'lucide-react';
 import { ROUTES } from '../../utils/constants.js';
 import { cn } from '../../utils/cn.js';
+import { usePwa } from '../../hooks/usePwa.js';
 
 /**
  * Shared avatar pill button + dropdown account menu used across Dynamic Island
@@ -13,7 +14,9 @@ import { cn } from '../../utils/cn.js';
  *   role?: string|null,
  *   onLogout: () => void|Promise<void>,
  *   showName?: boolean,
+ *   firstNameOnly?: boolean,
  *   showDashboardItem?: boolean,
+ *   showInstallItem?: boolean,
  *   closeSignal?: unknown,
  *   ariaLabel?: string,
  *   compact?: boolean
@@ -25,7 +28,9 @@ export function UserProfilePill({
   role,
   onLogout,
   showName = true,
+  firstNameOnly = false,
   showDashboardItem = false,
+  showInstallItem = false,
   closeSignal,
   ariaLabel,
   compact = false,
@@ -35,6 +40,7 @@ export function UserProfilePill({
   const triggerRef = useRef(null);
   const menuListRef = useRef(null);
   const location = useLocation();
+  const { isInstallable, installApp } = usePwa();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -129,11 +135,13 @@ export function UserProfilePill({
         ? 'Trainer Portal'
         : 'Member Portal';
 
+  const firstWordName = user?.firstName?.trim().split(/\s+/)[0] || '';
   const displayName = user?.firstName
     ? `${user.firstName}${user?.lastName ? ` ${user.lastName[0]}.` : ''}`
     : 'Member';
+  const pillLabel = firstNameOnly ? (firstWordName || 'Member') : displayName;
 
-  const initial = user?.firstName?.[0] || 'M';
+  const initial = firstWordName[0] || 'M';
 
   const handleLogoutClick = async () => {
     setMenuOpen(false);
@@ -165,7 +173,7 @@ export function UserProfilePill({
         </span>
         {showName && (
           <span className="text-xs font-medium text-[#F4F4F5] max-w-[96px] truncate">
-            {displayName}
+            {pillLabel}
           </span>
         )}
         <ChevronDown
@@ -209,6 +217,21 @@ export function UserProfilePill({
             <ShieldCheck className="w-4 h-4 text-[#C8102E]" />
             <span>Profile &amp; Security</span>
           </Link>
+
+          {showInstallItem && isInstallable && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setMenuOpen(false);
+                installApp();
+              }}
+              className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none transition-colors text-left"
+            >
+              <Download className="w-4 h-4 text-[#C8102E]" />
+              <span>Install App</span>
+            </button>
+          )}
 
           <div className="my-1 border-t border-[#27272A]" />
 

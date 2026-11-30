@@ -161,20 +161,22 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
       profileBtn.compareDocumentPosition(dashboardBtn) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
 
-    // Mobile header renders download icon + profile pill without Dashboard button or hamburger
+    // Mobile header renders short profile pill (first word only) + mandatory Dashboard button,
+    // with Install App moved cleanly inside the dropdown menu and no hamburger
     const mobileHeader = screen.getByTestId('public-mobile-header');
     expect(
-      within(mobileHeader).getByRole('button', { name: /install gymforge app/i })
-    ).toBeInTheDocument();
-    expect(
-      within(mobileHeader).queryByRole('button', { name: /dashboard/i })
+      within(mobileHeader).queryByRole('button', { name: /install gymforge app/i })
     ).not.toBeInTheDocument();
     const mobileMenuBtn = within(mobileHeader).getByRole('button', { name: /account menu/i });
     expect(mobileMenuBtn).toHaveTextContent('Rahul');
+    expect(mobileMenuBtn).not.toHaveTextContent('Rahul S.');
+    const mobileDashboardBtn = within(mobileHeader).getByRole('button', { name: /dashboard/i });
+    expect(mobileDashboardBtn).toBeInTheDocument();
 
-    // Clicking profile pill opens account menu
+    // Clicking profile pill opens account menu including Install App item
     fireEvent.click(mobileMenuBtn);
     expect(screen.getByRole('menuitem', { name: /profile & security/i })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /install app/i })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /sign out/i })).toBeInTheDocument();
   });
 

@@ -146,17 +146,29 @@ export function PublicLayout({ children }) {
           </Link>
 
           <div className="flex items-center gap-2">
-            <PwaInstallButton compact />
             {isAuthenticated ? (
-              <UserProfilePill
-                user={user}
-                role={role || user?.role}
-                onLogout={handleLogout}
-                showDashboardItem
-                ariaLabel="Account menu"
-              />
+              <>
+                <UserProfilePill
+                  user={user}
+                  role={role || user?.role}
+                  onLogout={handleLogout}
+                  firstNameOnly
+                  compact
+                  showInstallItem
+                  ariaLabel="Account menu"
+                />
+                <button
+                  type="button"
+                  onClick={() => navigate(ROUTES.DASHBOARD)}
+                  className="inline-flex items-center gap-1 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs px-3 py-1.5 rounded-full transition-colors shadow-[0_0_16px_rgba(200,16,46,0.25)] whitespace-nowrap"
+                >
+                  <span>Dashboard</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </>
             ) : (
               <>
+                <PwaInstallButton compact />
                 <Link
                   to={ROUTES.LOGIN}
                   className="text-xs font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2 py-1.5 transition-colors whitespace-nowrap"

@@ -14,7 +14,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
   const formattedRole = role ? role.charAt(0).toUpperCase() + role.slice(1) : '';
 
   return (
-    <div className="bg-[#0B0B0C] w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-6">
+    <div className="bg-[#0B0B0C] w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-24 pb-6">
       <section className="min-h-[83vh] lg:h-[85vh] w-full rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#0B0B0C] flex items-center">
         {/* Background Video — object-[center_20%] keeps deadlift torso centred, hides bottom-right watermark */}
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -27,8 +27,13 @@ export function LandingHeroSection({ isAuthenticated, role }) {
             preload="none"
             className="w-full h-full object-cover object-[center_20%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/50 via-[38%] to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/10" />
+          {/* Mobile (<768px) Scrim: protects full-width headline & red eyebrow against bright upper-center portrait crop */}
+          <div className="md:hidden absolute inset-0 bg-gradient-to-r from-[#0B0B0C]/90 via-[#0B0B0C]/65 to-[#0B0B0C]/30" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/45 to-[#0B0B0C]/25" />
+
+          {/* Desktop (>=768px) Scrim: preserved untouched */}
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/50 via-[38%] to-transparent" />
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/10" />
         </div>
 
         {/* Left-Aligned Hero Content — identical padding & rhythm to MemberDashboard */}

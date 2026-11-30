@@ -77,7 +77,7 @@ export function LandingMembershipsSection({
   return (
     <section
       id="memberships"
-      className="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-10"
+      className="scroll-mt-0 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-10"
     >
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">

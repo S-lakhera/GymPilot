@@ -42,7 +42,7 @@ export function DisciplinesEditorial() {
   return (
     <section
       id="disciplines"
-      className="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-24 sm:space-y-32 overflow-hidden"
+      className="scroll-mt-0 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-24 sm:space-y-32 overflow-hidden"
     >
       {/* Section Header */}
       <div className="max-w-2xl space-y-3">
