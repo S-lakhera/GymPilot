@@ -519,7 +519,14 @@ export function ProfilePage() {
           </div>
 
           {/* Right Column — Numbered Dossier Modules */}
-          <div className="lg:col-span-8 lg:pt-0 pb-16" ref={dossierCardsRef}>
+          <div
+            className={`lg:col-span-8 lg:pt-0 ${
+              activeTab === "security"
+                ? "lg:self-center pb-8 lg:pb-0"
+                : "lg:self-start pb-16"
+            }`}
+            ref={dossierCardsRef}
+          >
             <div
               ref={panelRef}
               id={activePanelId}

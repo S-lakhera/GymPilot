@@ -106,11 +106,15 @@ describe('ProfilePage Component', () => {
       expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
     });
 
+    const rightColumn = screen.getByRole('tabpanel').parentElement;
+    expect(rightColumn).toHaveClass('lg:self-start');
+
     const securityTab = screen.getByRole('tab', { name: /Security & Password/i });
     fireEvent.click(securityTab);
 
     expect(screen.getByText('04 // SECURITY CREDENTIALS')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Change Password/i })).toBeInTheDocument();
+    expect(rightColumn).toHaveClass('lg:self-center');
 
     const detailsTab = screen.getByRole('tab', { name: /Profile Details/i });
     fireEvent.click(detailsTab);
@@ -118,6 +122,7 @@ describe('ProfilePage Component', () => {
     await waitFor(() => {
       expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
     });
+    expect(rightColumn).toHaveClass('lg:self-start');
   });
 
   it('supports keyboard ArrowDown navigation across vertical dossier tabs', () => {
