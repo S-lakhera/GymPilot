@@ -116,7 +116,7 @@ export function MemberDashboard() {
       className="w-full max-w-[1440px] mx-auto space-y-6"
     >
       {/* Kinetic Welcome Hero Banner (80–85vh first-viewport showcase, generous left padding & energetic rhythm) */}
-      <section className="member-dash-stagger min-h-[80vh] lg:h-[85vh] rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#0B0B0C] flex items-center">
+      <section className="member-dash-stagger min-h-[83vh] lg:h-[85vh] rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#0B0B0C] flex items-center">
         <video
           src="/media/dashboard-back.mp4"
           autoPlay
