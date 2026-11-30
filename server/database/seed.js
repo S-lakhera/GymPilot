@@ -8,9 +8,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function seedDatabase() {
-  if (env.nodeEnv === 'production' && !process.argv.includes('--force')) {
+  const explicitNodeEnv = process.env.NODE_ENV?.trim();
+  const isExplicitDevelopment = explicitNodeEnv === 'development';
+  const hasForce = process.argv.includes('--force');
+
+  if (!isExplicitDevelopment && !hasForce) {
     console.error(
-      '❌  Refusing to seed shared demo accounts into production. Pass --force only for non-production staging.'
+      `❌  Refusing to seed shared demo accounts when NODE_ENV=${explicitNodeEnv || '(unset)'}. Set NODE_ENV=development or pass --force explicitly.`
     );
     process.exit(1);
   }

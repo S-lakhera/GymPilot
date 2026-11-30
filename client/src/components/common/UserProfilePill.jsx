@@ -15,6 +15,7 @@ import { usePwa } from '../../hooks/usePwa.js';
  *   onLogout: () => void|Promise<void>,
  *   showName?: boolean,
  *   firstNameOnly?: boolean,
+ *   nameClassName?: string,
  *   showDashboardItem?: boolean,
  *   showInstallItem?: boolean,
  *   closeSignal?: unknown,
@@ -29,6 +30,7 @@ export function UserProfilePill({
   onLogout,
   showName = true,
   firstNameOnly = false,
+  nameClassName = '',
   showDashboardItem = false,
   showInstallItem = false,
   closeSignal,
@@ -172,7 +174,7 @@ export function UserProfilePill({
           {initial}
         </span>
         {showName && (
-          <span className="text-xs font-medium text-[#F4F4F5] max-w-[96px] truncate">
+          <span className={cn('text-xs font-medium text-[#F4F4F5] max-w-[96px] truncate', nameClassName)}>
             {pillLabel}
           </span>
         )}
@@ -201,7 +203,7 @@ export function UserProfilePill({
               to={ROUTES.DASHBOARD}
               role="menuitem"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none transition-colors"
+              className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F4F4F5] transition-colors"
             >
               <LayoutDashboard className="w-4 h-4 text-[#C8102E]" />
               <span>Dashboard</span>
@@ -212,7 +214,7 @@ export function UserProfilePill({
             to={ROUTES.PROFILE}
             role="menuitem"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none transition-colors"
+            className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F4F4F5] transition-colors"
           >
             <ShieldCheck className="w-4 h-4 text-[#C8102E]" />
             <span>Profile &amp; Security</span>
@@ -226,7 +228,7 @@ export function UserProfilePill({
                 setMenuOpen(false);
                 installApp();
               }}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none transition-colors text-left"
+              className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] focus:bg-[#1E1E22] focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F4F4F5] transition-colors text-left"
             >
               <Download className="w-4 h-4 text-[#C8102E]" />
               <span>Install App</span>
@@ -239,7 +241,7 @@ export function UserProfilePill({
             type="button"
             role="menuitem"
             onClick={handleLogoutClick}
-            className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-rose-400 hover:bg-rose-950/30 focus:bg-rose-950/30 focus:outline-none transition-colors text-left"
+            className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-rose-400 hover:bg-rose-950/30 focus:bg-rose-950/30 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F4F4F5] transition-colors text-left"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>

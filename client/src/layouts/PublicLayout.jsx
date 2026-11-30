@@ -49,7 +49,7 @@ export function PublicLayout({ children }) {
           isContracted
             ? 'w-auto h-11 px-5 rounded-full bg-[#0B0B0C]/92 backdrop-blur-xl border border-[#27272A] hover:border-[#C8102E]/70 shadow-[0_10px_30px_rgba(0,0,0,0.75)] cursor-pointer justify-center'
             : cn(
-                'w-[92%] max-w-[1440px] h-16 px-6 rounded-full justify-between backdrop-blur-md border',
+                'w-[92%] max-w-[1440px] h-16 px-4 lg:px-6 rounded-full justify-between backdrop-blur-md border',
                 isManualExpanded
                   ? 'bg-[#0B0B0C]/92 backdrop-blur-xl border-[#C8102E]/40 shadow-[0_12px_36px_rgba(0,0,0,0.75)]'
                   : 'bg-[#0B0B0C]/80 border-[#27272A] shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
@@ -81,13 +81,13 @@ export function PublicLayout({ children }) {
             </Link>
 
             {/* Center: 3 Anchor Links */}
-            <nav aria-label="Primary sections" className="island-nav-item flex items-center gap-8 whitespace-nowrap shrink-0">
+            <nav aria-label="Primary sections" className="island-nav-item flex items-center gap-4 lg:gap-8 whitespace-nowrap shrink-0">
               {PUBLIC_SECTIONS.map((sec) => (
                 <a
                   key={sec.href}
                   href={sec.href}
                   onClick={() => isManualExpanded && contract()}
-                  className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
+                  className="text-xs lg:text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
                 >
                   {sec.label}
                 </a>
@@ -95,7 +95,7 @@ export function PublicLayout({ children }) {
             </nav>
 
             {/* Right: PWA Install + Profile Pill & Auth / Dashboard CTAs */}
-            <nav aria-label="Account actions" className="island-nav-item flex items-center gap-3 whitespace-nowrap shrink-0">
+            <nav aria-label="Account actions" className="island-nav-item flex items-center gap-2 lg:gap-3 whitespace-nowrap shrink-0">
               <PwaInstallButton compact />
               {isAuthenticated ? (
                 <>
@@ -103,28 +103,29 @@ export function PublicLayout({ children }) {
                     user={user}
                     role={role || user?.role}
                     onLogout={handleLogout}
+                    nameClassName="hidden lg:inline"
                     closeSignal={isContracted}
                   />
                   <button
                     type="button"
                     onClick={() => navigate(ROUTES.DASHBOARD)}
-                    className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                    className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs lg:text-sm px-3 lg:px-4 py-1.5 lg:py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
                   >
                     <span>Dashboard</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
                   </button>
                 </>
               ) : (
                 <>
                   <Link
                     to={ROUTES.LOGIN}
-                    className="text-sm font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2.5 py-2 transition-colors"
+                    className="text-xs lg:text-sm font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2 lg:px-2.5 py-1.5 lg:py-2 transition-colors"
                   >
                     Sign In
                   </Link>
                   <Link
                     to={ROUTES.REGISTER}
-                    className="bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                    className="bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs lg:text-sm px-3 lg:px-4 py-1.5 lg:py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
                   >
                     Join Now
                   </Link>

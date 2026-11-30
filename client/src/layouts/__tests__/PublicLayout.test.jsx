@@ -150,12 +150,14 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
     expect(screen.queryByRole('button', { name: /toggle section navigation/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: /mobile sections/i })).not.toBeInTheDocument();
 
-    // Desktop right utility cluster shows profile pill to the left of Dashboard button
+    // Desktop right utility cluster shows profile pill (name hidden below lg for tablet fit) to the left of Dashboard button
     const accountNav = screen.getByRole('navigation', { name: /account actions/i });
     const accountButtons = within(accountNav).getAllByRole('button');
     // Install icon, profile pill, Dashboard button
     expect(accountButtons.some((btn) => btn.textContent.includes('Rahul'))).toBe(true);
     const profileBtn = accountButtons.find((btn) => btn.textContent.includes('Rahul'));
+    const profileNameSpan = profileBtn.querySelector('.hidden.lg\\:inline');
+    expect(profileNameSpan).toBeTruthy();
     const dashboardBtn = within(accountNav).getByRole('button', { name: /dashboard/i });
     expect(
       profileBtn.compareDocumentPosition(dashboardBtn) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -173,11 +175,15 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
     const mobileDashboardBtn = within(mobileHeader).getByRole('button', { name: /dashboard/i });
     expect(mobileDashboardBtn).toBeInTheDocument();
 
-    // Clicking profile pill opens account menu including Install App item
+    // Clicking profile pill opens account menu including Install App item and contrasting focus-visible rings on every menuitem
     fireEvent.click(mobileMenuBtn);
-    expect(screen.getByRole('menuitem', { name: /profile & security/i })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /install app/i })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /sign out/i })).toBeInTheDocument();
+    const profileItem = screen.getByRole('menuitem', { name: /profile & security/i });
+    const installItem = screen.getByRole('menuitem', { name: /install app/i });
+    const signOutItem = screen.getByRole('menuitem', { name: /sign out/i });
+    for (const item of [profileItem, installItem, signOutItem]) {
+      expect(item).toBeInTheDocument();
+      expect(item.className).toContain('focus-visible:ring-[#F4F4F5]');
+    }
   });
 
   it('performs smooth width/height FLIP morphing on both contraction and expansion', () => {

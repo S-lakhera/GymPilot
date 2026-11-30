@@ -34,7 +34,7 @@ import { createMotionContext } from '../../utils/gsapConfig.js';
  * @returns {JSX.Element}
  */
 export function RegisterPage() {
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, cancelPendingAuth } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -80,10 +80,11 @@ export function RegisterPage() {
 
   const dismissModal = useCallback(() => {
     submissionIdRef.current += 1;
+    cancelPendingAuth?.();
     if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
     if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
     navigate(ROUTES.HOME);
-  }, [navigate]);
+  }, [navigate, cancelPendingAuth]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -96,11 +97,12 @@ export function RegisterPage() {
     return () => {
       isMountedRef.current = false;
       submissionIdRef.current += 1;
+      cancelPendingAuth?.();
       window.removeEventListener('keydown', handleKeyDown);
       if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
     };
-  }, [dismissModal]);
+  }, [dismissModal, cancelPendingAuth]);
 
   const onSubmit = async (data) => {
     const submissionId = ++submissionIdRef.current;
@@ -119,7 +121,7 @@ export function RegisterPage() {
     try {
       const user = await registerUser(data);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
-      if (!isMountedRef.current || submissionId !== submissionIdRef.current) {
+      if (!user || !isMountedRef.current || submissionId !== submissionIdRef.current) {
         return;
       }
 

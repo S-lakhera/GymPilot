@@ -36,7 +36,7 @@ import { createMotionContext } from '../../utils/gsapConfig.js';
  * @returns {JSX.Element}
  */
 export function LoginPage() {
-  const { login, sessionExpiredMessage, clearSessionExpiredNotice } = useAuth();
+  const { login, cancelPendingAuth, sessionExpiredMessage, clearSessionExpiredNotice } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -80,10 +80,11 @@ export function LoginPage() {
 
   const dismissModal = useCallback(() => {
     submissionIdRef.current += 1;
+    cancelPendingAuth?.();
     if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
     if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
     navigate(ROUTES.HOME);
-  }, [navigate]);
+  }, [navigate, cancelPendingAuth]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -96,11 +97,12 @@ export function LoginPage() {
     return () => {
       isMountedRef.current = false;
       submissionIdRef.current += 1;
+      cancelPendingAuth?.();
       window.removeEventListener('keydown', handleKeyDown);
       if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
     };
-  }, [dismissModal]);
+  }, [dismissModal, cancelPendingAuth]);
 
   const fromLocation = location.state?.from;
   const destination = fromLocation
@@ -126,7 +128,7 @@ export function LoginPage() {
     try {
       const user = await login(data);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
-      if (!isMountedRef.current || submissionId !== submissionIdRef.current) {
+      if (!user || !isMountedRef.current || submissionId !== submissionIdRef.current) {
         return;
       }
 

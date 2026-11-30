@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { createContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { authApi } from '../api/authApi.js';
 import { setAccessToken as setAxiosAccessToken, setSessionExpiredCallback } from '../api/axiosClient.js';
 
@@ -72,6 +72,20 @@ export function AuthProvider({ children }) {
   const [isRestoring, setIsRestoring] = useState(true);
   const [sessionExpiredMessage, setSessionExpiredMessage] = useState(null);
   const [restoreError, setRestoreError] = useState(null);
+  const isMountedRef = useRef(true);
+  const authAttemptIdRef = useRef(0);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      authAttemptIdRef.current += 1;
+    };
+  }, []);
+
+  const cancelPendingAuth = useCallback(() => {
+    authAttemptIdRef.current += 1;
+  }, []);
 
   /**
    * Syncs the access token in both React state and the Axios interceptor's in-memory store.
@@ -89,6 +103,7 @@ export function AuthProvider({ children }) {
    * @param {string} [reasonMessage] - Descriptive reason for session expiration
    */
   const handleTerminalSessionExpired = useCallback((reasonMessage) => {
+    authAttemptIdRef.current += 1;
     updateAccessToken(null);
     setUser(null);
     setProfile(null);
@@ -115,6 +130,7 @@ export function AuthProvider({ children }) {
      * Executes the silent session restoration flow.
      */
     async function restoreSession() {
+      const restoreAttemptId = authAttemptIdRef.current;
       try {
         // Coordinate refresh across tabs and deduplicate within tab
         const refreshResult = await runWithRestoreLock(async () => {
@@ -134,12 +150,20 @@ export function AuthProvider({ children }) {
           return result;
         });
 
-        if (refreshResult?.accessToken && isMounted) {
+        if (
+          refreshResult?.accessToken &&
+          isMounted &&
+          restoreAttemptId === authAttemptIdRef.current
+        ) {
           updateAccessToken(refreshResult.accessToken);
 
           // Extract basic identity claims from access token payload so session is established immediately
           const tokenPayload = parseJwtPayload(refreshResult.accessToken);
-          if (tokenPayload?.id && isMounted) {
+          if (
+            tokenPayload?.id &&
+            isMounted &&
+            restoreAttemptId === authAttemptIdRef.current
+          ) {
             setUser({
               id: tokenPayload.id,
               email: tokenPayload.email,
@@ -152,7 +176,7 @@ export function AuthProvider({ children }) {
           // Fetch user profile with the newly rotated access token
           try {
             const meResult = await authApi.getMe();
-            if (isMounted) {
+            if (isMounted && restoreAttemptId === authAttemptIdRef.current) {
               setUser(meResult.user);
               setProfile(meResult.profile || null);
               setIsProfileComplete(Boolean(meResult.isProfileComplete));
@@ -160,7 +184,7 @@ export function AuthProvider({ children }) {
             }
           } catch (profileErr) {
             console.warn('Could not fetch enriched profile details during restore:', profileErr);
-            if (isMounted) {
+            if (isMounted && restoreAttemptId === authAttemptIdRef.current) {
               // Preserve active token and retain recoverable state instead of treating as guest
               setRestoreError(profileErr);
             }
@@ -168,7 +192,7 @@ export function AuthProvider({ children }) {
         }
       } catch (err) {
         // Failure on startup is expected for unauthenticated visitors or expired cookies
-        if (isMounted) {
+        if (isMounted && restoreAttemptId === authAttemptIdRef.current) {
           updateAccessToken(null);
           setUser(null);
           setProfile(null);
@@ -190,34 +214,58 @@ export function AuthProvider({ children }) {
   }, [updateAccessToken]);
 
   /**
-   * User Credential Login.
-   * Sets user identity immediately upon login success, then attempts profile enrichment.
-   *
-   * @param {{ email: string, password: string }} credentials
-   * @returns {Promise<Object>} Authenticated user object
+   * Executes an auth mutation (`login` / `register`) guarded by an attempt generation counter
+   * so superseded or cancelled attempts never commit stale token, user, or profile state.
    */
-  const login = useCallback(
-    async ({ email, password }) => {
-      const loginResult = await authApi.login({ email, password });
-      updateAccessToken(loginResult.accessToken);
+  const executeAuthAttempt = useCallback(
+    async (authRequest, actionLabel) => {
+      const attemptId = ++authAttemptIdRef.current;
+      const authResult = await authRequest();
 
-      // Immediately establish session with credentials response
-      setUser(loginResult.user);
+      if (!isMountedRef.current || attemptId !== authAttemptIdRef.current) {
+        return null;
+      }
+
+      updateAccessToken(authResult.accessToken);
+
+      // Immediately establish session with credentials/registration response
+      setUser(authResult.user);
+      setProfile(null);
+      setIsProfileComplete(false);
+      setRestoreError(null);
       setSessionExpiredMessage(null);
 
       // Attempt to enrich with role-specific 1:1 profile details without blocking session establishment
       try {
         const meResult = await authApi.getMe();
+        if (!isMountedRef.current || attemptId !== authAttemptIdRef.current) {
+          return null;
+        }
         if (meResult?.user) setUser(meResult.user);
         setProfile(meResult?.profile || null);
         setIsProfileComplete(Boolean(meResult?.isProfileComplete));
       } catch (profileErr) {
-        console.warn('Could not fetch enriched profile details on login:', profileErr);
+        if (isMountedRef.current && attemptId === authAttemptIdRef.current) {
+          console.warn(`Could not fetch enriched profile details on ${actionLabel}:`, profileErr);
+        }
       }
 
-      return loginResult.user;
+      return authResult.user;
     },
     [updateAccessToken]
+  );
+
+  /**
+   * User Credential Login.
+   * Sets user identity immediately upon login success, then attempts profile enrichment.
+   *
+   * @param {{ email: string, password: string }} credentials
+   * @returns {Promise<Object|null>} Authenticated user object or null if superseded/cancelled
+   */
+  const login = useCallback(
+    ({ email, password }) =>
+      executeAuthAttempt(() => authApi.login({ email, password }), 'login'),
+    [executeAuthAttempt]
   );
 
   /**
@@ -225,30 +273,12 @@ export function AuthProvider({ children }) {
    * Sets user identity immediately upon registration success, then attempts profile enrichment.
    *
    * @param {Object} payload - Registration details
-   * @returns {Promise<Object>} Registered user object
+   * @returns {Promise<Object|null>} Registered user object or null if superseded/cancelled
    */
   const register = useCallback(
-    async (payload) => {
-      const regResult = await authApi.register(payload);
-      updateAccessToken(regResult.accessToken);
-
-      // Immediately establish session with registration response
-      setUser(regResult.user);
-      setSessionExpiredMessage(null);
-
-      // Attempt to enrich with role-specific 1:1 profile details without blocking session establishment
-      try {
-        const meResult = await authApi.getMe();
-        if (meResult?.user) setUser(meResult.user);
-        setProfile(meResult?.profile || null);
-        setIsProfileComplete(Boolean(meResult?.isProfileComplete));
-      } catch (profileErr) {
-        console.warn('Could not fetch enriched profile details on registration:', profileErr);
-      }
-
-      return regResult.user;
-    },
-    [updateAccessToken]
+    (payload) =>
+      executeAuthAttempt(() => authApi.register(payload), 'registration'),
+    [executeAuthAttempt]
   );
 
   /**
@@ -258,6 +288,7 @@ export function AuthProvider({ children }) {
    * @returns {Promise<void>}
    */
   const logout = useCallback(async () => {
+    authAttemptIdRef.current += 1;
     try {
       await authApi.logout();
     } catch (err) {
@@ -339,6 +370,7 @@ export function AuthProvider({ children }) {
    * without calling the backend logout endpoint (e.g. following password change).
    */
   const clearLocalSession = useCallback(() => {
+    authAttemptIdRef.current += 1;
     updateAccessToken(null);
     setUser(null);
     setProfile(null);
@@ -368,6 +400,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      cancelPendingAuth,
       retryRestoreProfile,
       updateUser,
       updateProfile,
@@ -386,6 +419,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      cancelPendingAuth,
       retryRestoreProfile,
       updateUser,
       updateProfile,
