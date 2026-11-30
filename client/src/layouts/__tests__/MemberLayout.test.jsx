@@ -11,6 +11,13 @@ vi.mock('../../hooks/useAuth.js', () => ({
   }),
 }));
 
+vi.mock('../../hooks/usePwa.js', () => ({
+  usePwa: () => ({
+    isInstallable: true,
+    installApp: vi.fn(),
+  }),
+}));
+
 const setScrollY = (value) => {
   Object.defineProperty(window, 'scrollY', {
     value,
@@ -121,10 +128,14 @@ describe('MemberLayout Component', () => {
     );
 
     const mobileTrigger = screen.getByRole('button', { name: /member account menu/i });
+    // Post-login member headers keep Install App inside profile dropdown instead of navbar icon button
+    expect(screen.queryByRole('button', { name: /install gymforge app/i })).not.toBeInTheDocument();
+
     fireEvent.keyDown(mobileTrigger, { key: 'Enter' });
 
     const menuItems = screen.getAllByRole('menuitem');
-    expect(menuItems.length).toBeGreaterThanOrEqual(2);
+    expect(menuItems.length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByRole('menuitem', { name: /install app/i })).toBeInTheDocument();
     expect(document.activeElement).toBe(menuItems[0]);
 
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'ArrowDown' });

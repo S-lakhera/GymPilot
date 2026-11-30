@@ -11,7 +11,6 @@ import { useDynamicIsland } from '../hooks/useDynamicIsland.js';
 import { ROUTES } from '../utils/constants.js';
 import { cn } from '../utils/cn.js';
 import { BrandLogo } from '../components/common/BrandLogo.jsx';
-import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
 import { NotificationBell } from '../components/notifications/NotificationBell.jsx';
 import { UserProfilePill } from '../components/common/UserProfilePill.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
@@ -123,12 +122,12 @@ export function MemberLayout({ children }) {
 
             {/* Right Utility Cluster */}
             <div className="island-nav-item flex items-center gap-2.5 whitespace-nowrap shrink-0">
-              <PwaInstallButton compact />
               <NotificationBell />
               <UserProfilePill
                 user={user}
                 role={user?.role}
                 onLogout={handleLogout}
+                showInstallItem
                 closeSignal={isContracted}
               />
             </div>
@@ -144,13 +143,13 @@ export function MemberLayout({ children }) {
           </Link>
 
           <div className="flex items-center gap-2">
-            <PwaInstallButton compact />
             <NotificationBell />
             <UserProfilePill
               user={user}
               role={user?.role}
               onLogout={handleLogout}
               showName={false}
+              showInstallItem
               compact
               ariaLabel="Member account menu"
             />
