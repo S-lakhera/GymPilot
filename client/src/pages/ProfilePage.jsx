@@ -1,23 +1,28 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useId } from "react";
 import gsap from "gsap";
 import {
-  User,
   Mail,
   Phone,
-  Shield,
   CheckCircle2,
   AlertTriangle,
   Calendar,
   Lock,
   Fingerprint,
   ShieldCheck,
-  Activity,
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { MemberProfileForm } from "./profile/MemberProfileForm.jsx";
 import { TrainerProfileForm } from "./profile/TrainerProfileForm.jsx";
 import { AdminProfileForm } from "./profile/AdminProfileForm.jsx";
 import { ChangePasswordForm } from "./profile/ChangePasswordForm.jsx";
+
+function matchesMediaQuery(query) {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(query).matches
+  );
+}
 
 /**
  * Computes a simple profile completeness percentage from available user/profile fields.
@@ -63,6 +68,7 @@ export function ProfilePage() {
     useAuth();
   const [retrying, setRetrying] = useState(false);
   const [activeTab, setActiveTab] = useState("details");
+  const tabsBaseId = useId();
 
   // GSAP refs
   const pageRef = useRef(null);
@@ -71,6 +77,7 @@ export function ProfilePage() {
   const sheenRef = useRef(null);
   const panelRef = useRef(null);
   const dossierCardsRef = useRef(null);
+  const isInitialTabRenderRef = useRef(true);
 
   const handleRetry = async () => {
     setRetrying(true);
@@ -108,16 +115,13 @@ export function ProfilePage() {
 
   // --- GSAP Page Entrance Timeline ---
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (prefersReducedMotion || !pageRef.current) return;
+    if (matchesMediaQuery("(prefers-reduced-motion: reduce)") || !pageRef.current) {
+      return;
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      // Header fade in
       if (headerRef.current) {
         tl.fromTo(
           headerRef.current,
@@ -126,7 +130,6 @@ export function ProfilePage() {
         );
       }
 
-      // ID Card slide in from left
       if (idCardRef.current) {
         tl.fromTo(
           idCardRef.current,
@@ -136,7 +139,6 @@ export function ProfilePage() {
         );
       }
 
-      // Dossier cards stagger
       if (dossierCardsRef.current) {
         const cards = dossierCardsRef.current.querySelectorAll("[data-dossier-card]");
         if (cards.length > 0) {
@@ -151,15 +153,18 @@ export function ProfilePage() {
     }, pageRef);
 
     return () => ctx.revert();
-  }, [role, activeTab]);
+  }, []);
 
   // --- GSAP Tab Switch Transition ---
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    if (isInitialTabRenderRef.current) {
+      isInitialTabRenderRef.current = false;
+      return;
+    }
 
-    if (prefersReducedMotion || !panelRef.current) return;
+    if (matchesMediaQuery("(prefers-reduced-motion: reduce)") || !panelRef.current) {
+      return;
+    }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -174,17 +179,16 @@ export function ProfilePage() {
 
   // --- 3D Tilt + Cursor Sheen on Athlete ID Pass ---
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     const card = idCardRef.current;
     const sheen = sheenRef.current;
 
-    if (prefersReducedMotion || !card) return;
-
-    // Only tilt on devices with fine pointer (desktop)
-    const isDesktop = window.matchMedia("(pointer: fine)").matches;
-    if (!isDesktop) return;
+    if (
+      matchesMediaQuery("(prefers-reduced-motion: reduce)") ||
+      !card ||
+      !matchesMediaQuery("(pointer: fine)")
+    ) {
+      return;
+    }
 
     const qx = gsap.quickTo(card, "rotateX", { duration: 0.4, ease: "power2.out" });
     const qy = gsap.quickTo(card, "rotateY", { duration: 0.4, ease: "power2.out" });
@@ -195,8 +199,8 @@ export function ProfilePage() {
       const rect = card.getBoundingClientRect();
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
-      const px = (cx / rect.width - 0.5) * 2; // -1 to 1
-      const py = (cy / rect.height - 0.5) * 2; // -1 to 1
+      const px = (cx / rect.width - 0.5) * 2;
+      const py = (cy / rect.height - 0.5) * 2;
 
       qx(-py * 5);
       qy(px * 5);
@@ -228,8 +232,51 @@ export function ProfilePage() {
     };
   }, []);
 
+  const handleTabKeyDown = (e) => {
+    const isNext = e.key === "ArrowDown" || e.key === "ArrowRight";
+    const isPrev = e.key === "ArrowUp" || e.key === "ArrowLeft";
+    const isHome = e.key === "Home";
+    const isEnd = e.key === "End";
+
+    if (!isNext && !isPrev && !isHome && !isEnd) {
+      return;
+    }
+
+    e.preventDefault();
+    const order = ["details", "security"];
+    const currentIndex = order.indexOf(activeTab);
+    let nextTab = activeTab;
+
+    if (isHome) nextTab = order[0];
+    else if (isEnd) nextTab = order[order.length - 1];
+    else if (isNext) nextTab = order[(currentIndex + 1) % order.length];
+    else if (isPrev) nextTab = order[(currentIndex - 1 + order.length) % order.length];
+
+    setActiveTab(nextTab);
+    const nextBtn = e.currentTarget.parentElement?.querySelector(
+      `#${CSS.escape(`${tabsBaseId}-tab-${nextTab}`)}`,
+    );
+    nextBtn?.focus();
+  };
+
+  const readinessStatus =
+    role === "admin"
+      ? { ready: true, label: "System Clearance Active" }
+      : role === "trainer"
+        ? {
+            ready: Boolean(profile?.specialization),
+            label: `Coaching Credentials ${profile?.specialization ? "Filed" : "Pending"}`,
+          }
+        : {
+            ready: hasEmergencyContact,
+            label: `Emergency Contact ${hasEmergencyContact ? "Filed" : "Missing"}`,
+          };
+
+  const activeTriggerId = `${tabsBaseId}-tab-${activeTab}`;
+  const activePanelId = `${tabsBaseId}-panel-${activeTab}`;
+
   return (
-    <div ref={pageRef} className="w-full max-w-[1440px] mx-auto relative min-h-screen">
+    <div ref={pageRef} className="w-full max-w-[1440px] mx-auto relative">
       {/* Atmospheric Dark Gym Backdrop */}
       <div
         className="fixed inset-0 w-full h-full pointer-events-none z-0"
@@ -244,7 +291,7 @@ export function ProfilePage() {
       </div>
 
       {/* Page Content */}
-      <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <div className="relative z-10 space-y-8">
         {/* Hero Header */}
         <div ref={headerRef}>
           <p className="text-xs uppercase tracking-widest text-[#C8102E] font-semibold mb-2">
@@ -410,17 +457,16 @@ export function ProfilePage() {
                   </div>
                   <div className="flex items-center gap-2 mt-2.5 text-[10px]">
                     <ShieldCheck
-                      className={`w-3 h-3 ${hasEmergencyContact ? "text-emerald-400" : "text-[#8A8D93]"}`}
+                      className={`w-3 h-3 ${readinessStatus.ready ? "text-emerald-400" : "text-[#8A8D93]"}`}
                     />
                     <span
                       className={
-                        hasEmergencyContact
+                        readinessStatus.ready
                           ? "text-emerald-400"
                           : "text-[#8A8D93]"
                       }
                     >
-                      Emergency Contact{" "}
-                      {hasEmergencyContact ? "Filed" : "Missing"}
+                      {readinessStatus.label}
                     </span>
                   </div>
                 </div>
@@ -433,11 +479,14 @@ export function ProfilePage() {
                 className="flex flex-col gap-1.5 p-1.5 rounded-xl bg-[#0B0B0C] border border-[#27272A]"
               >
                 <button
+                  id={`${tabsBaseId}-tab-details`}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "details"}
+                  aria-controls={`${tabsBaseId}-panel-details`}
                   tabIndex={activeTab === "details" ? 0 : -1}
                   onClick={() => setActiveTab("details")}
+                  onKeyDown={handleTabKeyDown}
                   className={`flex items-center gap-2.5 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${
                     activeTab === "details"
                       ? "bg-[#C8102E] text-white font-semibold"
@@ -448,11 +497,14 @@ export function ProfilePage() {
                   Profile Details
                 </button>
                 <button
+                  id={`${tabsBaseId}-tab-security`}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "security"}
+                  aria-controls={`${tabsBaseId}-panel-security`}
                   tabIndex={activeTab === "security" ? 0 : -1}
                   onClick={() => setActiveTab("security")}
+                  onKeyDown={handleTabKeyDown}
                   className={`flex items-center gap-2.5 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${
                     activeTab === "security"
                       ? "bg-[#C8102E] text-white font-semibold"
@@ -468,7 +520,14 @@ export function ProfilePage() {
 
           {/* Right Column — Numbered Dossier Modules */}
           <div className="lg:col-span-8" ref={dossierCardsRef}>
-            <div ref={panelRef}>
+            <div
+              ref={panelRef}
+              id={activePanelId}
+              role="tabpanel"
+              aria-labelledby={activeTriggerId}
+              tabIndex={0}
+              className="focus:outline-none"
+            >
               {activeTab === "details" && (
                 <>
                   {role === "member" && <MemberProfileForm />}

@@ -1,0 +1,129 @@
+import React from 'react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { ProfilePage } from '../../ProfilePage.jsx';
+
+let mockAuthState;
+
+vi.mock('../../../hooks/useAuth.js', () => ({
+  useAuth: () => mockAuthState,
+}));
+
+vi.mock('../../../hooks/useToast.js', () => ({
+  useToast: () => ({
+    showToast: vi.fn(),
+  }),
+}));
+
+vi.mock('../../../api/userApi.js', () => ({
+  userApi: {
+    getProfile: vi.fn().mockResolvedValue({
+      user: {
+        id: 2,
+        firstName: 'Rahul',
+        lastName: 'Sharma',
+        email: 'rahul.sharma@gymforge.com',
+        phone: '+91-9876543210',
+      },
+      profile: {
+        date_of_birth: '1995-04-12',
+        gender: 'male',
+        emergency_contact_name: 'Pooja Sharma',
+        emergency_contact_phone: '+91-9999988888',
+        health_conditions: '',
+      },
+      isProfileComplete: true,
+    }),
+    updateProfile: vi.fn(),
+  },
+}));
+
+describe('ProfilePage Component', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockAuthState = {
+      user: {
+        id: 2,
+        firstName: 'Rahul',
+        lastName: 'Sharma',
+        email: 'rahul.sharma@gymforge.com',
+        phone: '+91-9876543210',
+        createdAt: '2026-01-15T10:00:00Z',
+      },
+      profile: {
+        date_of_birth: '1995-04-12',
+        gender: 'male',
+        emergency_contact_name: 'Pooja Sharma',
+        emergency_contact_phone: '+91-9999988888',
+      },
+      isProfileComplete: true,
+      role: 'member',
+      restoreError: null,
+      retryRestoreProfile: vi.fn(),
+      updateUserProfile: vi.fn(),
+      clearLocalSession: vi.fn(),
+    };
+  });
+
+  it('renders Athlete Dossier hero header, sticky ID pass, readiness bar, and member modules', async () => {
+    render(
+      <MemoryRouter>
+        <ProfilePage />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText(/Athlete Credentials & Floor Clearance/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /ATHLETE\s+DOSSIER\./i })).toBeInTheDocument();
+    expect(screen.getByText('Rahul Sharma')).toBeInTheDocument();
+    expect(screen.getByText('MEMBER')).toBeInTheDocument();
+    expect(screen.getByText('Profile Complete')).toBeInTheDocument();
+    expect(screen.getByText('Floor Clearance Readiness')).toBeInTheDocument();
+    expect(screen.getByText('100%')).toBeInTheDocument();
+    expect(screen.getByText('Emergency Contact Filed')).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+      expect(screen.getByText('02 // MEMBERSHIP & FLOOR SAFETY')).toBeInTheDocument();
+      expect(screen.getByText('03 // HEALTH & MEDICAL NOTES')).toBeInTheDocument();
+    });
+  });
+
+  it('switches between Profile Details and Security & Password tabs', async () => {
+    render(
+      <MemoryRouter>
+        <ProfilePage />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+    });
+
+    const securityTab = screen.getByRole('tab', { name: /Security & Password/i });
+    fireEvent.click(securityTab);
+
+    expect(screen.getByText('04 // SECURITY CREDENTIALS')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Change Password/i })).toBeInTheDocument();
+
+    const detailsTab = screen.getByRole('tab', { name: /Profile Details/i });
+    fireEvent.click(detailsTab);
+
+    await waitFor(() => {
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+    });
+  });
+
+  it('supports keyboard ArrowDown navigation across vertical dossier tabs', () => {
+    render(
+      <MemoryRouter>
+        <ProfilePage />
+      </MemoryRouter>
+    );
+
+    const detailsTab = screen.getByRole('tab', { name: /Profile Details/i });
+    fireEvent.keyDown(detailsTab, { key: 'ArrowDown' });
+
+    expect(screen.getByText('04 // SECURITY CREDENTIALS')).toBeInTheDocument();
+  });
+});
