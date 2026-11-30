@@ -90,7 +90,7 @@ export function EcosystemShowcase() {
   return (
     <section
       id="workspaces"
-      className="scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10"
+      className="scroll-mt-24 py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-10"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">

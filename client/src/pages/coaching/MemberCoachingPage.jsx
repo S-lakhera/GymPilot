@@ -121,7 +121,7 @@ export function MemberCoachingPage() {
 
   if (isLoading && !data) {
     return (
-      <div className="space-y-6 animate-pulse p-4 sm:p-6 max-w-7xl mx-auto">
+      <div className="space-y-6 animate-pulse w-full max-w-[1440px] mx-auto">
         <div className="h-10 bg-[#141416] border border-[#27272A] rounded-xl w-1/3" />
         <div className="h-64 bg-[#141416] border border-[#27272A] rounded-2xl" />
       </div>
@@ -130,7 +130,7 @@ export function MemberCoachingPage() {
 
   if (error && !data) {
     return (
-      <div className="space-y-6 p-4 sm:p-6 max-w-7xl mx-auto">
+      <div className="space-y-6 w-full max-w-[1440px] mx-auto">
         <div className="p-8 text-center bg-[#141416] border border-[#27272A] rounded-2xl shadow-sm">
           <AlertTriangle className="w-12 h-12 text-amber-400 mx-auto mb-3" />
           <h2 className="text-lg font-bold text-[#F4F4F5] mb-2">Failed to Load Coaching Status</h2>
@@ -148,7 +148,7 @@ export function MemberCoachingPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Header Hero Banner with Lazy Video Accent */}
       <CoachingHeroBanner
         eyebrow="1-on-1 Coaching Network"

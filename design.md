@@ -65,6 +65,12 @@ Load Google Fonts in `client/index.html`: **`Barlow Condensed`** (weights `600`,
   * Badges & Filter Chips: `rounded-md` (`6px`).
 * **No Heavy Drop Shadows:** Elevation is communicated via surface step (`#0B0B0C` $\rightarrow$ `#141416` $\rightarrow$ `#1E1E22`) and `1px` borders, not blurry grey shadows.
 
+### 2.5 Layout Container & Padding Standard
+
+* **Primary Container (`max-w-[1440px]`):** All floating Dynamic Island navbars (`w-[92%] max-w-[1440px]`), public page sections & footer (`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8`), member portal pages (`MemberLayout` `<main>` with `w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8`), and admin/trainer workspace views (`w-full max-w-[1440px] mx-auto` inside layout `<main>` `p-4 sm:p-6 lg:p-8`) align to a unified `1440px` maximum width.
+* **No Duplicate Nested Padding:** Pages rendered inside `MemberLayout`, `AdminLayout`, or `TrainerLayout` rely strictly on the layout shell's `<main>` padding and must not re-apply outer `px-*` / `py-*` padding on their root wrapper.
+* **Focused Form Exceptions:** Single-column account settings (`ProfilePage.jsx`) stay at `max-w-4xl mx-auto` (`896px`), and centered authentication / 404 modal cards stay at `max-w-md` (`448px`).
+
 ---
 
 ## 3. Media Assets & Performance Budget
@@ -87,7 +93,7 @@ Place all static media inside `client/public/media/` so Vite serves them cleanly
 
 ### 4.1 Public Floating Glass Navbar (`PublicLayout.jsx`)
 
-* **Positioning:** `fixed top-4 inset-x-0 z-50 px-4 sm:px-6` wrapping a `max-w-7xl mx-auto` floating bar (`h-16 rounded-2xl border border-[#27272A]/80 bg-[#0B0B0C]/65 backdrop-blur-md transition-all duration-300`).
+* **Positioning:** `fixed top-4 left-1/2 -translate-x-1/2 z-50` wrapping a `w-[92%] max-w-[1440px]` floating pill bar (`h-16 px-6 rounded-full border border-[#27272A] bg-[#0B0B0C]/80 backdrop-blur-md transition-colors duration-[600ms]`).
 * **Scroll Behavior (GSAP ScrollTrigger):** After scrolling `80px`, transition smoothly to `bg-[#0B0B0C]/92 border-[#27272A] shadow-lg`.
 * **3-Zone Content (Spacious & Uncluttered):**
   1. **Left:** Split Octagon Barbell-Anvil SVG emblem in `#F4F4F5` & `#C8102E` (`BrandLogo.jsx`) + italic `GYMFORGE` (`font-display italic font-extrabold text-xl tracking-wider`). Clicking navigates to `/`.
@@ -96,7 +102,7 @@ Place all static media inside `client/public/media/` so Vite serves them cleanly
 
 ### 4.2 Member Layout (`MemberLayout.jsx`)
 
-* **Desktop Top Floating Bar:** Uses the exact same floating glass shell (`max-w-7xl mx-auto rounded-2xl bg-[#0B0B0C]/85 backdrop-blur-md border border-[#27272A]`), keeping navigation minimal with **4 core links**: `Dashboard` (`/dashboard`), `Passes` (`/passes`), `Workouts` (`/workouts`), `Profile` (`/profile`). *(Coaching stays unified inside the Member Workouts workspace).*
+* **Desktop Top Floating Bar:** Uses the exact same floating glass shell (`w-[92%] max-w-[1440px] h-16 px-6 rounded-full bg-[#0B0B0C]/80 backdrop-blur-md border border-[#27272A]`), keeping navigation minimal with **4 core links**: `Dashboard` (`/dashboard`), `Passes` (`/passes`), `Workouts` (`/workouts`), `Profile` (`/profile`). *(Coaching stays unified inside the Member Workouts workspace).*
 * **Right Utility Cluster:** `PwaInstallButton` (icon), `NotificationBell` dropdown, and a **User Avatar Pill** (`Rahul S.`) opening a dark `#141416` menu with `Profile & Security` (`/profile`) and `Sign Out`.
 * **Mobile PWA Bottom Tab Bar (`< 768px`):** Fixed bottom glass bar (`bg-[#0B0B0C]/95 backdrop-blur-lg border-t border-[#27272A] pb-safe`) with 4 equal tabs (`Dashboard`, `Passes`, `Workouts`, `Profile`). Active tab uses `#C8102E` icon + top `2px` Cherry Red indicator line.
 

@@ -140,7 +140,7 @@ export function AdminCoachingPage() {
 
   if (isLoading && !data) {
     return (
-      <div className="space-y-6 animate-pulse p-4 sm:p-6 max-w-7xl mx-auto">
+      <div className="space-y-6 animate-pulse w-full max-w-[1440px] mx-auto">
         <div className="h-10 bg-[#141416] border border-[#27272A] rounded-xl w-1/3" />
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
@@ -154,7 +154,7 @@ export function AdminCoachingPage() {
 
   if (error && !data) {
     return (
-      <div className="p-4 sm:p-6 max-w-7xl mx-auto">
+      <div className="w-full max-w-[1440px] mx-auto">
         <div className="p-8 text-center bg-[#141416] border border-[#27272A] rounded-2xl shadow-sm">
           <AlertTriangle className="w-12 h-12 text-amber-400 mx-auto mb-3" />
           <h2 className="text-lg font-bold text-[#F4F4F5] mb-2">Failed to Load Coaching Workspace</h2>
@@ -176,7 +176,7 @@ export function AdminCoachingPage() {
   const atCapacityTrainersCount = trainers.filter((t) => t.is_at_capacity).length;
 
   return (
-    <div className="space-y-8 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+    <div className="space-y-8 w-full max-w-[1440px] mx-auto">
       {/* Header & Quick Sync */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#27272A] pb-6">
         <div>

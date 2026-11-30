@@ -277,7 +277,7 @@ export function AdminAttendancePage() {
   }
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {error && data && (
         <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs flex items-center justify-between">
           <span className="flex items-center gap-2">

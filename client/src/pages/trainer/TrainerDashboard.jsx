@@ -69,7 +69,7 @@ export function TrainerDashboard() {
   const { profile } = data || {};
 
   return (
-    <div ref={containerRef} className="space-y-6 max-w-7xl mx-auto">
+    <div ref={containerRef} className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Welcome Banner */}
       <div className="trainer-dash-stagger bg-[#141416] border border-[#27272A] border-l-4 border-l-[#C8102E] rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

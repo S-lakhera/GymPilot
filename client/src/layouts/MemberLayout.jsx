@@ -146,7 +146,7 @@ export function MemberLayout({ children }) {
           isContracted
             ? 'w-auto h-11 px-5 rounded-full bg-[#0B0B0C]/92 backdrop-blur-xl border border-[#27272A] hover:border-[#C8102E]/70 shadow-[0_10px_30px_rgba(0,0,0,0.75)] cursor-pointer justify-center'
             : cn(
-                'w-[92%] max-w-6xl h-16 px-6 rounded-full justify-between backdrop-blur-md border',
+                'w-[92%] max-w-[1440px] h-16 px-6 rounded-full justify-between backdrop-blur-md border',
                 isManualExpanded
                   ? 'bg-[#0B0B0C]/92 backdrop-blur-xl border-[#C8102E]/40 shadow-[0_12px_36px_rgba(0,0,0,0.75)]'
                   : 'bg-[#0B0B0C]/80 border-[#27272A] shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
@@ -264,7 +264,7 @@ export function MemberLayout({ children }) {
       </header>
 
       {/* Page Content */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 md:pt-24 pb-24 md:pb-8">
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:pt-24 pb-24 md:pb-8">
         <ErrorBoundary variant="content" key={location.pathname}>
           {children || <Outlet />}
         </ErrorBoundary>

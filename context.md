@@ -744,6 +744,7 @@ Follows the architectural flow: **API → Hooks → State → UI**.
 - **Phase 8 UI/UX & Typography Standard (`GymForge` Design System):**
   - Reskinned the entire frontend UI to the Noir Iron (`#0B0B0C` / `#141416` / `#1E1E22`) & Cherry Crimson (`#C8102E` / `#E01536`) aesthetic and rebranded user-facing UI surfaces to **GymForge** (preserving backend APIs and DB contracts).
   - `Barlow Condensed` remains active on all `h1`–`h6` and `.font-display` elements at compact `0em` tracking (`tracking-normal`) paired with larger display sizes (`text-6xl sm:text-7xl lg:text-[5.5rem]` landing hero, `text-5xl sm:text-6xl lg:text-7xl` workouts hero), while `Inter` (`font-sans font-semibold tracking-normal`) is used for body copy and card/empty-state titles, reserving `tracking-wider` (`0.08em`) solely for small uppercase eyebrows and badges.
+  - **Container Width Standard (`max-w-[1440px]`):** Floating navbars (`w-[92%] max-w-[1440px]`), public landing/catalog sections & footer (`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8`), member `<main>` & member pages (`w-full max-w-[1440px] mx-auto`), and admin/trainer workspace views (`w-full max-w-[1440px] mx-auto` without duplicate nested horizontal padding inside layout `<main>`) standardize on `1440px`, keeping focused exceptions for `ProfilePage` (`max-w-4xl`) and auth/404 modals (`max-w-md`).
 
 - [x] **Production Cloud Deployment & Live Endpoints:**
   - Frontend: Deployed on Vercel at `https://gympilot-zeta.vercel.app` (auto-deploying from `main`, SPA rewrites in `vercel.json`).

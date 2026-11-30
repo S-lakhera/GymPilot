@@ -30,7 +30,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
       </div>
 
       {/* Left-Aligned Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3 select-none">
           <p className="hero-stagger text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
             PERFORMANCE CLUB &amp; OPERATING SYSTEM

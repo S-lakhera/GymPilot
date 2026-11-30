@@ -169,7 +169,7 @@ export function TrainerWorkoutsPage() {
   const uniqueAthletesWithPlan = new Set(plans.filter((p) => p.isActive).map((p) => p.memberId)).size;
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Header Banner with Coaching Video Accent */}
       <CoachingHeroBanner
         icon={<Dumbbell className="w-4 h-4" />}

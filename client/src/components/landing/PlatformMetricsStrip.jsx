@@ -43,7 +43,7 @@ export function PlatformMetricsStrip() {
       aria-label="Platform capabilities"
       className="bg-[#141416] border-y border-[#27272A] py-12 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
         {PLATFORM_METRICS.map((metric) => (
           <div key={metric.label} className="space-y-1.5">
             <div className="font-display text-3xl sm:text-5xl font-extrabold text-[#F4F4F5] tabular-nums tracking-normal">

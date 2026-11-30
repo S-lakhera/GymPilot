@@ -72,7 +72,7 @@ export function PublicLayout({ children }) {
           isContracted
             ? 'w-auto h-11 px-5 rounded-full bg-[#0B0B0C]/92 backdrop-blur-xl border border-[#27272A] hover:border-[#C8102E]/70 shadow-[0_10px_30px_rgba(0,0,0,0.75)] cursor-pointer justify-center'
             : cn(
-                'w-[92%] max-w-6xl h-16 px-6 rounded-full justify-between backdrop-blur-md border',
+                'w-[92%] max-w-[1440px] h-16 px-6 rounded-full justify-between backdrop-blur-md border',
                 isManualExpanded
                   ? 'bg-[#0B0B0C]/92 backdrop-blur-xl border-[#C8102E]/40 shadow-[0_12px_36px_rgba(0,0,0,0.75)]'
                   : 'bg-[#0B0B0C]/80 border-[#27272A] shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
@@ -229,7 +229,7 @@ export function PublicLayout({ children }) {
 
       {/* 4-Column Noir Iron Athletic Footer */}
       <footer className="bg-[#0B0B0C] border-t border-[#27272A] pt-16 pb-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#27272A]">
             {/* Col 1: Brand & PWA */}
             <div className="space-y-4">

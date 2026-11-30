@@ -197,7 +197,7 @@ export function MemberWorkoutsPage() {
   return (
     <div
       data-testid="member-workouts-container"
-      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8"
+      className="w-full max-w-[1440px] mx-auto space-y-8"
     >
       {/* Top 78vh Cinematic Hero Banner with Coaching Video Accent */}
       <CoachingHeroBanner
