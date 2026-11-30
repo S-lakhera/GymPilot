@@ -158,7 +158,7 @@ export function RegisterPage() {
             </div>
             <h1
               id="register-modal-title"
-              className="text-3xl font-bold font-display uppercase tracking-tight text-[#F4F4F5]"
+              className="text-3xl font-bold font-display uppercase tracking-[0.025em] text-[#F4F4F5]"
             >
               Join GymForge
             </h1>

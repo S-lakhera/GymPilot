@@ -87,7 +87,7 @@ export function DiscountsManagementPage() {
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8102E]/15 text-[#E01536] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#C8102E]/30">
             Promotional Engine
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-[0.025em]">
             Promotional Discounts & Coupons
           </h1>
           <p className="mt-1 text-sm text-[#8A8D93]">

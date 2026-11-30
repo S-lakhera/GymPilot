@@ -31,7 +31,7 @@ export function LandingHeroBackdrop() {
           <div className="text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
             PERFORMANCE CLUB &amp; OPERATING SYSTEM
           </div>
-          <div className="font-display text-6xl sm:text-7xl lg:text-8xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F4F4F5]">
+          <div className="font-display text-6xl sm:text-7xl lg:text-8xl font-extrabold uppercase leading-[0.95] tracking-[0.025em] text-[#F4F4F5]">
             FORGE STRENGTH. MASTER YOUR TRAINING.
           </div>
         </div>

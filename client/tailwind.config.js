@@ -64,7 +64,14 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Barlow Condensed', 'Inter', 'sans-serif'],
+        display: [
+          ['Barlow Condensed', 'Inter', 'sans-serif'],
+          { letterSpacing: '0.025em' },
+        ],
+      },
+      letterSpacing: {
+        display: '0.025em',
+        'display-sub': '0.03em',
       },
       borderRadius: {
         card: '0.75rem',

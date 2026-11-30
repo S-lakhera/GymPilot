@@ -5,6 +5,7 @@
 @layer base {
   html {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0em;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     color-scheme: dark;
@@ -12,12 +13,21 @@
 
   body {
     @apply bg-[#0B0B0C] text-[#F4F4F5] antialiased;
+    letter-spacing: 0em;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Barlow Condensed', 'Inter', sans-serif;
-    @apply tracking-tight font-bold text-[#F4F4F5];
+    @apply font-bold text-[#F4F4F5];
+  }
+
+  h1, h2 {
+    letter-spacing: 0.025em;
+  }
+
+  h3, h4, h5, h6 {
+    letter-spacing: 0.03em;
   }
 }
 

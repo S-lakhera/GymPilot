@@ -70,7 +70,7 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
           </span>
           <h2
             id="movement-library-heading"
-            className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F4F4F5]"
+            className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.025em] text-[#F4F4F5]"
           >
             Exercise Technique Reference
           </h2>

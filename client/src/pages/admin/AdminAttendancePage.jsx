@@ -297,7 +297,7 @@ export function AdminAttendancePage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
               Attendance & Check-In Desk
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
@@ -335,7 +335,7 @@ export function AdminAttendancePage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-tight">
+            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-[0.025em]">
               {stats.currentlyInGym}
             </div>
             <p className="text-xs text-emerald-400/90 font-medium mt-1 flex items-center gap-1">
@@ -355,7 +355,7 @@ export function AdminAttendancePage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-tight">
+            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-[0.025em]">
               {stats.totalVisitsToday}
             </div>
             <p className="text-xs text-[#8A8D93] mt-1">
@@ -375,7 +375,7 @@ export function AdminAttendancePage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-tight">
+            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-[0.025em]">
               {stats.completedVisitsToday}
             </div>
             <p className="text-xs text-[#8A8D93] mt-1">

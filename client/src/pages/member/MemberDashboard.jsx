@@ -102,7 +102,7 @@ export function MemberDashboard() {
             <Sparkles className="w-3.5 h-3.5" />
             Member Pass Portal
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
             Welcome, {user?.firstName || "Member"}
           </h1>
           <p className="text-[#8A8D93] text-xs sm:text-sm mt-1 tabular-nums">

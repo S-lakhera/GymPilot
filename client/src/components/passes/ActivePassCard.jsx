@@ -29,7 +29,7 @@ export function ActivePassCard({ pass }) {
           </span>
         </div>
 
-        <h3 className="text-xl font-bold text-[#F4F4F5] font-display uppercase tracking-tight">
+        <h3 className="text-xl font-bold text-[#F4F4F5] font-display uppercase tracking-[0.03em]">
           {pass.plan_name}
         </h3>
 

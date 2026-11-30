@@ -149,7 +149,7 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
               <Sparkles className="w-3.5 h-3.5" />
               1-on-1 Personal Coaching
             </div>
-            <h2 id="request-coach-title" className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#F4F4F5]">
+            <h2 id="request-coach-title" className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.025em] text-[#F4F4F5]">
               Connect With a Personal Coach
             </h2>
             <p className="text-xs text-[#8A8D93] mt-0.5">

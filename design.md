@@ -49,11 +49,11 @@ Because `#C8102E` is the primary brand action color, data status badges **MUST**
 
 Load Google Fonts in `client/index.html`: **`Barlow Condensed`** (weights `600`, `700`, `800`) and **`Inter`** (weights `400`, `500`, `600`, `700`).
 
-* **Display & Section Headings (`font-display`):** `Barlow Condensed`, uppercase, tight tracking (`tracking-tight`), tight line-height (`leading-[0.95]`).
-  * Hero Headline: `text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase`
-  * Section Title: `text-3xl sm:text-5xl font-bold uppercase`
-  * KPI Numbers & Pricing Figures: `font-display text-3xl sm:text-4xl font-bold tracking-normal tabular-nums`
-* **UI Body, Tables & Forms (`font-sans`):** `Inter`, crisp legibility, `tabular-nums` on all currency (`₹`), dates, durations, and attendance counts.
+* **Display & Section Headings (`font-display`):** `Barlow Condensed`, uppercase, positive letter-spacing (`0.025em` for `h1`/`h2`, `0.03em` for `h3`–`h6`; never `tracking-tight` or negative letter-spacing so condensed glyphs remain clean and well-separated), tight line-height (`leading-[0.95]`).
+  * Hero Headline: `text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-[0.025em]`
+  * Section Title: `text-3xl sm:text-5xl font-bold uppercase tracking-[0.025em]`
+  * KPI Numbers & Pricing Figures: `font-display text-3xl sm:text-4xl font-bold tracking-[0.025em] tabular-nums`
+* **UI Body, Tables & Forms (`font-sans`):** `Inter`, crisp legibility at normal tracking (`letter-spacing: 0em`), uppercase eyebrow/badge labels using `tracking-wider` (`0.08em`) or `tracking-widest` (`0.12em`), and `tabular-nums` on all currency (`₹`), dates, durations, and attendance counts.
 
 ### 2.4 Geometry & Card Styling
 

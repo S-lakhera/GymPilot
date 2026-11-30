@@ -179,7 +179,7 @@ export function IssueRefundModal({
           <div>
             <h2
               id="refund-modal-title"
-              className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-tight"
+              className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-[0.025em]"
             >
               Issue Payment Refund
             </h2>

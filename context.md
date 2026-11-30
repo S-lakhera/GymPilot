@@ -739,7 +739,11 @@ Follows the architectural flow: **API → Hooks → State → UI**.
   - Added composite index `idx_tma_trainer_status_created (trainer_id, status, created_at)` for trainer athlete rosters.
   - All 222 backend Jest tests and 65 frontend Vitest tests pass with zero failures. Production build succeeds cleanly.
 
-### Phase 8: Deployment and Documentation [COMPLETED]
+### Phase 8: Deployment, Visual Overhaul & Documentation [COMPLETED]
+
+- **Phase 8 UI/UX & Typography Standard (`GymForge` Design System):**
+  - Reskinned the entire frontend UI to the Noir Iron (`#0B0B0C` / `#141416` / `#1E1E22`) & Cherry Crimson (`#C8102E` / `#E01536`) aesthetic and rebranded user-facing UI surfaces to **GymForge** (preserving backend APIs and DB contracts).
+  - Standardized `Barlow Condensed` display headings (`h1`/`h2` at `0.025em` and `h3`–`h6` at `0.03em` positive letter-spacing; prohibiting `tracking-tight` / negative tracking on condensed glyphs), while keeping `Inter` body text at `0em` and uppercase eyebrows/badges at `tracking-wider` / `tracking-widest`.
 
 - [x] **Production Cloud Deployment & Live Endpoints:**
   - Frontend: Deployed on Vercel at `https://gympilot-zeta.vercel.app` (auto-deploying from `main`, SPA rewrites in `vercel.json`).

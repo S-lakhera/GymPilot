@@ -26,7 +26,7 @@ export function CardHeader({ className, children, ...props }) {
 export function CardTitle({ className, children, ...props }) {
   return (
     <h3
-      className={cn('text-xl font-bold font-display text-[#F4F4F5] tracking-tight uppercase', className)}
+      className={cn('text-xl font-bold font-display text-[#F4F4F5] tracking-[0.03em] uppercase', className)}
       {...props}
     >
       {children}

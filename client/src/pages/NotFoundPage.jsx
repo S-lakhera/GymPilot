@@ -22,8 +22,8 @@ export function NotFoundPage() {
         </div>
 
         <div className="space-y-2">
-          <span className="text-5xl font-extrabold font-display text-[#E01536] tracking-tight">404</span>
-          <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-[#F4F4F5]">Page Not Found</h1>
+          <span className="text-5xl font-extrabold font-display text-[#E01536] tracking-[0.025em]">404</span>
+          <h1 className="font-display text-2xl font-bold uppercase tracking-[0.025em] text-[#F4F4F5]">Page Not Found</h1>
           <p className="text-xs text-[#8A8D93]">
             The page you requested could not be located or may have moved.
           </p>

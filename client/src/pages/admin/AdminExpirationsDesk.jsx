@@ -138,7 +138,7 @@ export function AdminExpirationsDesk() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase text-[#F4F4F5] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
             Expirations Desk & Renewal Queue
           </h1>
           <p className="text-sm text-[#8A8D93] mt-1">

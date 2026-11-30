@@ -183,7 +183,7 @@ export function AdminCoachingPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] text-xs font-semibold uppercase tracking-wider mb-2">
             <Award className="w-3.5 h-3.5" /> Coaching Operations
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase tracking-tight text-[#F4F4F5]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase tracking-[0.025em] text-[#F4F4F5]">
             Trainer-Member Assignments Hub
           </h1>
           <p className="text-sm text-[#8A8D93] mt-1">

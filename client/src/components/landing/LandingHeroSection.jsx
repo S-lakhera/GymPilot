@@ -36,7 +36,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
             PERFORMANCE CLUB &amp; OPERATING SYSTEM
           </p>
 
-          <h1 className="hero-stagger font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F4F4F5]">
+          <h1 className="hero-stagger font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase leading-[0.95] tracking-[0.025em] text-[#F4F4F5]">
             FORGE STRENGTH.{' '}
             <span className="text-[#C8102E]">MASTER</span> YOUR TRAINING.
           </h1>

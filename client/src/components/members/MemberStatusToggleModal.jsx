@@ -168,7 +168,7 @@ export function MemberStatusToggleModal({
 
         <h2
           id="status-toggle-title"
-          className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-tight"
+          className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-[0.025em]"
         >
           {nextState ? "Reactivate Member Account?" : "Deactivate Member Account?"}
         </h2>
