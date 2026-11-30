@@ -188,7 +188,8 @@ describe("MemberDashboard Component", () => {
     const heroVideo = screen.getByTestId("dashboard-hero-video");
     expect(heroVideo).toBeInTheDocument();
     expect(heroVideo).toHaveAttribute("src", "/media/dashboard-back.mp4");
-    expect(heroVideo.className).toContain("object-[70%_35%]");
+    expect(heroVideo.className).toContain("object-[55%_25%]");
+    expect(heroVideo.closest("section")?.className).toContain("lg:h-[85vh]");
 
     expect(screen.getByText(/MEMBER DASHBOARD & CHECK-IN/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Daily Activity Overview/i })).toBeInTheDocument();

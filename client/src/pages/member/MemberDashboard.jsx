@@ -4,7 +4,7 @@ import { useDashboard } from "../../hooks/useDashboard.js";
 import { USER_ROLES, ROUTES } from "../../utils/constants.js";
 import { formatDate } from "../../utils/formatters.js";
 import { createMotionContext } from "../../utils/gsapConfig.js";
-import { Sparkles, RefreshCw, Loader2, Ticket, ArrowRight, ArrowDown, Flame, Activity } from "lucide-react";
+import { RefreshCw, Loader2, Ticket, ArrowRight, ArrowDown, Flame, Activity } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HeroPassCard } from "../../components/dashboard/HeroPassCard.jsx";
 import { SecondaryPassGrid } from "../../components/dashboard/SecondaryPassGrid.jsx";
@@ -112,10 +112,10 @@ export function MemberDashboard() {
     <div
       ref={containerRef}
       data-testid="member-dashboard-container"
-      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+      className="w-full max-w-[1440px] mx-auto space-y-6"
     >
-      {/* Kinetic Welcome Hero Banner */}
-      <section className="member-dash-stagger min-h-[280px] lg:h-[320px] rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#141416] flex items-center">
+      {/* Kinetic Welcome Hero Banner (80–85vh first-viewport showcase, stuck far-left like landing hero) */}
+      <section className="member-dash-stagger min-h-[80vh] lg:h-[85vh] rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#0B0B0C] flex items-center">
         <video
           src="/media/dashboard-back.mp4"
           autoPlay
@@ -125,70 +125,75 @@ export function MemberDashboard() {
           preload="none"
           aria-hidden="true"
           data-testid="dashboard-hero-video"
-          className="w-full h-full object-cover object-[70%_35%] opacity-45 pointer-events-none absolute inset-y-0 right-0 z-0"
+          className="w-full lg:w-[74%] h-full object-cover object-[55%_25%] pointer-events-none absolute inset-y-0 right-0 z-0"
         />
         <div
           aria-hidden="true"
-          className="bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/50 to-transparent z-10 absolute inset-0 pointer-events-none"
+          className="bg-gradient-to-r from-[#0B0B0C] from-[26%] via-[#0B0B0C]/70 via-[45%] to-transparent z-10 absolute inset-0 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/40 z-10 absolute inset-0 pointer-events-none"
         />
 
-        <div className="relative z-20 p-6 sm:p-8 lg:p-10 w-full flex flex-col justify-center gap-4 max-w-2xl">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#C8102E] text-[11px] font-bold uppercase tracking-wider mb-2.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              MEMBER DASHBOARD &amp; CHECK-IN
+        <div className="relative z-20 w-full pl-5 sm:pl-8 pr-6 py-8">
+          <div className="max-w-sm lg:max-w-[400px] flex flex-col justify-center gap-4 select-none">
+            <div className="space-y-2.5">
+              <p className="text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
+                MEMBER DASHBOARD &amp; CHECK-IN
+              </p>
+              <h1 className="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold font-display uppercase text-[#F4F4F5] leading-[0.94] tracking-normal">
+                Welcome, {user?.firstName || "Member"}
+              </h1>
+              <p className="font-sans text-[#8A8D93] text-sm leading-relaxed tabular-nums">
+                Track your active gym passes, daily check-ins, and billing records • {formatDate(new Date())}
+              </p>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display uppercase text-[#F4F4F5] leading-[0.95] tracking-normal">
-              Welcome, {user?.firstName || "Member"}
-            </h1>
-            <p className="font-sans text-[#8A8D93] text-xs sm:text-sm mt-2 tabular-nums">
-              Track your active gym passes, daily check-ins, and billing records • {formatDate(new Date())}
-            </p>
-          </div>
 
-          {/* Streak & Check-In Status Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 text-xs tabular-nums">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#F4F4F5] font-semibold">
-              <Flame className="w-3.5 h-3.5 text-[#C8102E]" aria-hidden="true" />
-              <span>{currentStreak}-DAY STREAK</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#8A8D93] font-medium">
-              <Activity className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-              <span>
-                Floor Check-In: {activePasses.length > 0 ? "Pass Verified" : "No Active Pass"}
+            {/* Streak & Check-In Status Bar */}
+            <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-[#F4F4F5] font-semibold">
+                <Flame className="w-3.5 h-3.5 text-[#C8102E]" aria-hidden="true" />
+                <span>{currentStreak}-DAY STREAK</span>
               </span>
-            </span>
-          </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-[#8A8D93] font-medium">
+                <Activity className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                <span>
+                  Floor Check-In: {activePasses.length > 0 ? "Pass Verified" : "No Active Pass"}
+                </span>
+              </span>
+            </div>
 
-          {/* Interactive Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#daily-activity-overview"
-              className="px-4 py-2 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
-            >
-              <span>Daily Activity Overview</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
+            {/* Interactive Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#daily-activity-overview"
+                className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors shadow-[0_0_24px_rgba(200,16,46,0.28)]"
+              >
+                <span>Daily Activity Overview</span>
+                <ArrowDown className="w-4 h-4" />
+              </a>
 
-            <button
-              type="button"
-              onClick={handleRefreshAll}
-              disabled={isRefreshing}
-              className="px-3.5 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] text-xs font-semibold inline-flex items-center gap-1.5 hover:border-[#8A8D93] transition-colors disabled:opacity-60"
-              title="Refresh Data"
-            >
-              {isRefreshing ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
-                  Refreshing...
-                </>
-              ) : (
-                <>
-                  <RefreshCw className="w-3.5 h-3.5 text-[#C8102E]" />
-                  Refresh Data
-                </>
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={handleRefreshAll}
+                disabled={isRefreshing}
+                className="inline-flex items-center gap-2 bg-[#141416]/85 border border-[#27272A] hover:border-[#8A8D93] text-[#F4F4F5] font-semibold text-sm px-5 py-3 rounded-lg transition-colors backdrop-blur-sm disabled:opacity-60"
+                title="Refresh Data"
+              >
+                {isRefreshing ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-[#C8102E]" />
+                    Refreshing...
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw className="w-4 h-4 text-[#C8102E]" />
+                    Refresh Data
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </section>
