@@ -6,7 +6,11 @@ import { RefreshCw } from 'lucide-react';
 /**
  * Member Attendance & Consistency Heatmap Section for Member Dashboard.
  */
-export function MemberAttendanceSection({ weeksCount = 16 }) {
+export function MemberAttendanceSection({
+  weeksCount = 16,
+  refreshKey = 0,
+  onStatsLoaded = null,
+}) {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -22,6 +26,9 @@ export function MemberAttendanceSection({ weeksCount = 16 }) {
       if (currentSeq === requestSeqRef.current) {
         setData(res);
         setError(null);
+        if (onStatsLoaded && res?.stats) {
+          onStatsLoaded(res.stats);
+        }
       }
     } catch (err) {
       if (currentSeq === requestSeqRef.current) {
@@ -32,7 +39,7 @@ export function MemberAttendanceSection({ weeksCount = 16 }) {
         setIsLoading(false);
       }
     }
-  }, [weeksCount]);
+  }, [weeksCount, refreshKey, onStatsLoaded]);
 
   useEffect(() => {
     fetchHistory();

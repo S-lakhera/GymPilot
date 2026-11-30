@@ -190,38 +190,58 @@ export function AttendanceHeatmap({
       </div>
 
       {/* Footer Area */}
-      <div className="flex items-center justify-between pt-3 mt-1 border-t border-[#27272A] text-[11px] text-[#8A8D93] min-h-[1.75rem]">
-        <div className="flex items-center">
-          {hoveredDay && hoveredDay.count > 0 && (
-            <span className="text-[#F4F4F5] font-medium flex items-center gap-1.5 animate-fade-in text-xs tabular-nums">
-              <span className="font-semibold text-[#F4F4F5]">
-                {hoveredDay.dayName}, {formatDate(hoveredDay.date)}:
-              </span>{' '}
-              <span className="text-[#FF2A4B] font-semibold inline-flex items-center gap-1">
-                <CheckCircle className="w-3 h-3 text-[#C8102E]" />
-                {hoveredDay.count} {hoveredDay.count === 1 ? 'session' : 'sessions'} ({formatDuration(hoveredDay.durationMinutes)})
+      <div className="space-y-2 pt-3 mt-1 border-t border-[#27272A] text-[11px] text-[#8A8D93]">
+        <div className="flex items-center justify-between min-h-[1.5rem] gap-2">
+          <div className="flex items-center">
+            {hoveredDay && hoveredDay.count > 0 ? (
+              <span className="text-[#F4F4F5] font-medium flex items-center gap-1.5 animate-fade-in text-xs tabular-nums">
+                <span className="font-semibold text-[#F4F4F5]">
+                  {hoveredDay.dayName}, {formatDate(hoveredDay.date)}:
+                </span>{' '}
+                <span className="text-[#FF2A4B] font-semibold inline-flex items-center gap-1">
+                  <CheckCircle className="w-3 h-3 text-[#C8102E]" />
+                  {hoveredDay.count} {hoveredDay.count === 1 ? 'session' : 'sessions'} ({formatDuration(hoveredDay.durationMinutes)})
+                </span>
               </span>
-            </span>
-          )}
-          {hoveredDay && hoveredDay.count === 0 && !hoveredDay.isFuture && (
-            <span className="text-[#8A8D93] font-medium flex items-center gap-1.5 animate-fade-in text-xs">
-              <span className="text-[#F4F4F5]">
-                {hoveredDay.dayName}, {formatDate(hoveredDay.date)}:
-              </span>{' '}
-              No attendance
-            </span>
-          )}
-        </div>
+            ) : hoveredDay && hoveredDay.count === 0 && !hoveredDay.isFuture ? (
+              <span className="text-[#8A8D93] font-medium flex items-center gap-1.5 animate-fade-in text-xs">
+                <span className="text-[#F4F4F5]">
+                  {hoveredDay.dayName}, {formatDate(hoveredDay.date)}:
+                </span>{' '}
+                No attendance
+              </span>
+            ) : (
+              <span
+                data-testid="heatmap-status-footer"
+                className="inline-flex items-center gap-1.5 text-[11px] text-[#8A8D93] tabular-nums"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    stats.currentStreak > 0 ? 'bg-emerald-400 animate-pulse' : 'bg-[#C8102E]'
+                  }`}
+                />
+                <span>
+                  {new Date().toLocaleTimeString('en-IN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}{' '}
+                  IST • {stats.currentStreak > 0 ? 'Streak Active' : 'Ready to Check In'}
+                </span>
+              </span>
+            )}
+          </div>
 
-        {/* Cherry Crimson Color Legend */}
-        <div className="flex items-center gap-1.5 text-[10px] ml-auto">
-          <span>Less</span>
-          <div className="w-2.5 h-2.5 rounded-[2px] bg-[#1E1E22] border border-[#27272A]" />
-          <div className="w-2.5 h-2.5 rounded-[2px] bg-[#4C0519]" />
-          <div className="w-2.5 h-2.5 rounded-[2px] bg-[#9F1239]" />
-          <div className="w-2.5 h-2.5 rounded-[2px] bg-[#C8102E]" />
-          <div className="w-2.5 h-2.5 rounded-[2px] bg-[#FF2A4B]" />
-          <span>More</span>
+          {/* Cherry Crimson Color Legend */}
+          <div className="flex items-center gap-1.5 text-[10px] ml-auto shrink-0">
+            <span>Less</span>
+            <div className="w-2.5 h-2.5 rounded-[2px] bg-[#1E1E22] border border-[#27272A]" />
+            <div className="w-2.5 h-2.5 rounded-[2px] bg-[#4C0519]" />
+            <div className="w-2.5 h-2.5 rounded-[2px] bg-[#9F1239]" />
+            <div className="w-2.5 h-2.5 rounded-[2px] bg-[#C8102E]" />
+            <div className="w-2.5 h-2.5 rounded-[2px] bg-[#FF2A4B]" />
+            <span>More</span>
+          </div>
         </div>
       </div>
     </div>

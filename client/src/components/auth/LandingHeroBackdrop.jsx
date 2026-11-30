@@ -14,7 +14,7 @@ export function LandingHeroBackdrop() {
     >
       <div className="absolute inset-0 opacity-45 blur-sm">
         <video
-          src="/media/hero-deadlift.mp4"
+          src="/media/hero-deadlift-clean.mp4"
           autoPlay
           muted
           loop

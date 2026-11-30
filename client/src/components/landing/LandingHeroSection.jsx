@@ -18,7 +18,7 @@ export function LandingHeroSection({ isAuthenticated, role }) {
       {/* Full-Bleed Background Video (cropped bottom-right watermark via scale + origin-bottom-left) */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         <video
-          src="/media/hero-deadlift.mp4"
+          src="/media/hero-deadlift-clean.mp4"
           autoPlay
           muted
           loop

@@ -19,9 +19,17 @@ export function HeroPassCard({ pass, hasQueuedRenewal = false, queuedRenewal = n
       className="bg-[#141416] border border-[#27272A] rounded-xl relative overflow-hidden h-full flex flex-col justify-between p-5 sm:p-6"
       style={{
         backgroundImage:
-          "radial-gradient(circle at top right, rgba(200,16,46,0.14), transparent 60%)",
+          "radial-gradient(circle at top right, rgba(200,16,46,0.18), transparent 50%)",
       }}
     >
+      {/* Angular GymForge Watermark */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none font-display italic font-extrabold uppercase tracking-normal text-5xl sm:text-6xl text-[#F4F4F5]/[0.04] -rotate-12 absolute right-3 bottom-14 z-0 leading-none"
+      >
+        GYMFORGE
+      </span>
+
       {/* Card Content Distributed at Full Height */}
       <div className="relative z-10 flex flex-col justify-between h-full space-y-6">
         {/* Top: Category/Status Badges & Pass Name + Validity */}
