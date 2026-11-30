@@ -132,8 +132,9 @@ export function TrainerProfileForm() {
 
       showToast({
         type: 'success',
-        title: 'Profile Updated',
-        message: 'Your trainer workspace profile has been saved successfully.',
+        eyebrow: 'VERIFIED',
+        message: 'Athlete dossier updated.',
+        description: 'Trainer credentials synced across roster.',
       });
     } catch (err) {
       mapServerErrorsToForm(err, setError);

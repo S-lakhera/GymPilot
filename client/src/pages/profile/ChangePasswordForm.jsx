@@ -68,8 +68,8 @@ export function ChangePasswordForm() {
 
       showToast({
         type: 'success',
-        title: 'Password Changed',
-        message: 'Your password was updated successfully. Please sign in with your new password.',
+        eyebrow: 'SECURITY',
+        message: 'Credentials updated. Sign in with your new password.',
       });
 
       // Immediate graceful navigation to login page

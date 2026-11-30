@@ -35,7 +35,8 @@ export function useNetworkStatus() {
       if (previouslyOffline && toastRef.current?.showToast) {
         toastRef.current.showToast({
           type: 'success',
-          message: 'You are back online. Reconnecting to services...',
+          eyebrow: 'RECONNECTED',
+          message: 'You are back online. Syncing with GymForge servers...',
         });
       }
     };
@@ -44,6 +45,15 @@ export function useNetworkStatus() {
       wasOfflineRef.current = true;
       setIsOnline(false);
       setWasOffline(true);
+
+      if (toastRef.current?.showToast) {
+        toastRef.current.showToast({
+          type: 'warning',
+          offline: true,
+          eyebrow: 'OFFLINE QUEUE',
+          message: 'Offline mode — action queued and will auto-sync once reconnected.',
+        });
+      }
     };
 
     window.addEventListener('online', handleOnline);

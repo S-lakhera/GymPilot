@@ -101,8 +101,9 @@ export function AdminProfileForm() {
 
       showToast({
         type: 'success',
-        title: 'Profile Updated',
-        message: 'Administrator contact details saved successfully.',
+        eyebrow: 'VERIFIED',
+        message: 'Athlete dossier updated.',
+        description: 'Administrator contact details saved.',
       });
     } catch (err) {
       mapServerErrorsToForm(err, setError);
