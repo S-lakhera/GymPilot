@@ -1,108 +1,225 @@
-import React, { useRef, useLayoutEffect, useState } from 'react';
-import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Activity } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
+import { ArrowRight, Activity, Menu, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
+import { useDynamicIsland } from '../hooks/useDynamicIsland.js';
 import { ROUTES } from '../utils/constants.js';
 import { cn } from '../utils/cn.js';
 import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
-import { createMotionContext } from '../utils/gsapConfig.js';
+
+const PUBLIC_SECTIONS = [
+  { href: '/#disciplines', label: 'Disciplines' },
+  { href: '/#memberships', label: 'Memberships' },
+  { href: '/#workspaces', label: 'Workspaces' },
+];
 
 /**
  * Public layout shell for landing, plans catalog, and guest views.
- * Features a 3-zone floating glass header with GSAP ScrollTrigger depth transition
- * and a 4-column Noir Iron athletic footer.
+ * Desktop (`md+`): Scroll-morphing Dynamic Island centered floating pill.
+ * Mobile (`<768px`): Full-width sticky edge-to-edge glass header avoiding notch collisions.
  *
  * @returns {JSX.Element}
  */
 export function PublicLayout({ children }) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const layoutRef = useRef(null);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const islandRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useLayoutEffect(() => {
-    const cleanup = createMotionContext((_gsap, ScrollTrigger) => {
-      ScrollTrigger.create({
-        start: 80,
-        end: 'max',
-        onEnter: () => setIsScrolled(true),
-        onLeaveBack: () => setIsScrolled(false),
-      });
-    }, layoutRef);
+  const { isContracted, isManualExpanded, expand, contract } = useDynamicIsland({
+    islandRef,
+    pathname: location.pathname,
+  });
 
-    return cleanup;
-  }, []);
+  // Close mobile menu on route transition, outside click, or Escape
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    const handleOutside = (e) => {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [mobileMenuOpen]);
 
   return (
-    <div ref={layoutRef} className="min-h-screen bg-[#0B0B0C] text-[#F4F4F5] flex flex-col font-sans">
-      {/* 3-Zone Floating Glass Header */}
-      <header className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
-        <div
-          className={cn(
-            'max-w-7xl mx-auto h-16 rounded-2xl px-4 sm:px-6 flex items-center justify-between border backdrop-blur-md transition-all duration-300 pointer-events-auto',
-            isScrolled
-              ? 'bg-[#0B0B0C]/92 border-[#27272A] shadow-[0_12px_32px_rgba(0,0,0,0.65)]'
-              : 'bg-[#0B0B0C]/65 border-[#27272A]/80'
-          )}
-        >
-          {/* Left: Brand Emblem */}
-          <Link to={ROUTES.HOME} className="inline-flex items-center group focus:outline-none">
-            <BrandLogo size="md" />
+    <div className="min-h-screen bg-[#0B0B0C] text-[#F4F4F5] flex flex-col font-sans">
+      {/* Desktop & Tablet Dynamic Island Floating Pill (md+) */}
+      <header
+        ref={islandRef}
+        data-testid="public-dynamic-island"
+        className={cn(
+          'hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center transition-colors duration-300',
+          isContracted
+            ? 'w-auto h-11 px-5 rounded-full bg-[#0B0B0C]/92 backdrop-blur-xl border border-[#27272A] hover:border-[#C8102E]/70 shadow-[0_10px_30px_rgba(0,0,0,0.75)] cursor-pointer justify-center'
+            : cn(
+                'w-[92%] max-w-6xl h-16 px-6 rounded-full justify-between backdrop-blur-md border',
+                isManualExpanded
+                  ? 'bg-[#0B0B0C]/92 backdrop-blur-xl border-[#C8102E]/40 shadow-[0_12px_36px_rgba(0,0,0,0.75)]'
+                  : 'bg-[#0B0B0C]/80 border-[#27272A] shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
+              )
+        )}
+      >
+        {isContracted ? (
+          <button
+            type="button"
+            onClick={expand}
+            aria-expanded={false}
+            aria-label="Expand navigation"
+            className="flex items-center gap-3 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] rounded-full px-1 cursor-pointer"
+          >
+            <BrandLogo size="sm" />
+            <span aria-hidden="true" className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8102E] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8102E]" />
+            </span>
+          </button>
+        ) : (
+          <>
+            {/* Left: Brand Emblem */}
+            <Link
+              to={ROUTES.HOME}
+              className="island-nav-item inline-flex items-center group focus:outline-none"
+            >
+              <BrandLogo size="md" />
+            </Link>
+
+            {/* Center: 3 Anchor Links */}
+            <nav aria-label="Primary sections" className="island-nav-item flex items-center gap-8">
+              {PUBLIC_SECTIONS.map((sec) => (
+                <a
+                  key={sec.href}
+                  href={sec.href}
+                  onClick={() => isManualExpanded && contract()}
+                  className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
+                >
+                  {sec.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Right: PWA Install + Auth / Dashboard CTAs */}
+            <nav aria-label="Account actions" className="island-nav-item flex items-center gap-3">
+              <PwaInstallButton compact />
+              {isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={() => navigate(ROUTES.DASHBOARD)}
+                  className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                >
+                  <span>Dashboard</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <>
+                  <Link
+                    to={ROUTES.LOGIN}
+                    className="text-sm font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2.5 py-2 transition-colors"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to={ROUTES.REGISTER}
+                    className="bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                  >
+                    Join Now
+                  </Link>
+                </>
+              )}
+            </nav>
+          </>
+        )}
+      </header>
+
+      {/* Mobile Full-Width Sticky Glass Header (< 768px) */}
+      <header
+        ref={mobileMenuRef}
+        className="md:hidden sticky top-0 inset-x-0 z-50 w-full bg-[#0B0B0C]/92 backdrop-blur-lg border-b border-[#27272A] pt-[env(safe-area-inset-top)]"
+      >
+        <div className="px-4 h-14 flex items-center justify-between gap-2">
+          <Link to={ROUTES.HOME} className="inline-flex items-center shrink-0">
+            <BrandLogo size="sm" />
           </Link>
 
-          {/* Center: 3 Anchor Links on Desktop */}
-          <nav aria-label="Primary sections" className="hidden md:flex items-center gap-8">
-            <a
-              href="/#disciplines"
-              className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
-            >
-              Disciplines
-            </a>
-            <a
-              href="/#workspaces"
-              className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
-            >
-              Workspaces
-            </a>
-            <a
-              href="/#memberships"
-              className="text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
-            >
-              Memberships
-            </a>
-          </nav>
-
-          {/* Right: PWA Install + Auth / Dashboard CTAs */}
-          <nav aria-label="Account actions" className="flex items-center gap-2.5 sm:gap-3">
-            <PwaInstallButton compact />
+          <div className="flex items-center gap-2">
             {isAuthenticated ? (
               <button
                 type="button"
                 onClick={() => navigate(ROUTES.DASHBOARD)}
-                className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                className="inline-flex items-center gap-1 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors"
               >
                 <span>Dashboard</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             ) : (
               <>
                 <Link
                   to={ROUTES.LOGIN}
-                  className="text-xs sm:text-sm font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2.5 py-2 transition-colors"
+                  className="text-xs font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2 py-1.5 transition-colors whitespace-nowrap"
                 >
                   Sign In
                 </Link>
                 <Link
                   to={ROUTES.REGISTER}
-                  className="bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                  className="bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
                 >
-                  Join Now
+                  Join
                 </Link>
               </>
             )}
-          </nav>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle section navigation"
+              className="p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416] border border-[#27272A] transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
+
+        {/* Collapsible Section Links Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile sections"
+            className="px-4 pb-4 pt-2 border-t border-[#27272A]/80 bg-[#0B0B0C]/98 space-y-1.5 animate-fade-in"
+          >
+            {PUBLIC_SECTIONS.map((sec) => (
+              <a
+                key={sec.href}
+                href={sec.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416] transition-colors"
+              >
+                {sec.label}
+              </a>
+            ))}
+            <div className="pt-2 border-t border-[#27272A]/60 flex items-center justify-between">
+              <PwaInstallButton />
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Page Content */}
