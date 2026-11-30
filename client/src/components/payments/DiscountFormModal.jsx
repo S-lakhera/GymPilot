@@ -191,7 +191,7 @@ export function DiscountFormModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="discount-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
@@ -199,14 +199,14 @@ export function DiscountFormModal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl p-6 relative focus:outline-none"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#141416] border border-[#27272A] rounded-2xl shadow-2xl p-6 relative focus:outline-none"
       >
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
           <div>
-            <h2 id="discount-modal-title" className="text-lg font-bold text-zinc-100 font-heading">
+            <h2 id="discount-modal-title" className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-normal">
               {isEditing ? "Edit Promotional Coupon" : "Create Promotional Coupon"}
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-[#8A8D93]">
               Configure discount mechanics, ceiling caps, and validity duration.
             </p>
           </div>
@@ -214,7 +214,7 @@ export function DiscountFormModal({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="text-zinc-400 hover:text-zinc-200 text-lg leading-none p-1 rounded hover:bg-zinc-800"
+            className="text-[#8A8D93] hover:text-[#F4F4F5] text-lg leading-none p-1 rounded hover:bg-[#1E1E22]"
           >
             ×
           </button>
@@ -233,14 +233,14 @@ export function DiscountFormModal({
           {/* Code & Name Row */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-zinc-300 font-medium mb-1">Coupon Code *</label>
+              <label className="block text-[#F4F4F5] font-medium mb-1">Coupon Code *</label>
               <input
                 type="text"
                 disabled={isEditing}
                 {...register("code")}
                 placeholder="e.g. SUMMER25"
-                className={`w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 uppercase font-mono placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 ${
-                  isEditing ? "opacity-60 cursor-not-allowed bg-zinc-900" : ""
+                className={`w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] uppercase font-mono placeholder-[#8A8D93] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E] ${
+                  isEditing ? "opacity-60 cursor-not-allowed bg-[#0B0B0C]" : ""
                 }`}
               />
               {errors.code && (
@@ -249,12 +249,12 @@ export function DiscountFormModal({
             </div>
 
             <div>
-              <label className="block text-zinc-300 font-medium mb-1">Coupon Name *</label>
+              <label className="block text-[#F4F4F5] font-medium mb-1">Coupon Name *</label>
               <input
                 type="text"
                 {...register("name")}
                 placeholder="e.g. Summer Fitness Kickoff"
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] placeholder-[#8A8D93] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               />
               {errors.name && (
                 <p className="mt-1 text-rose-400 text-[11px]">{errors.name.message}</p>
@@ -265,10 +265,10 @@ export function DiscountFormModal({
           {/* Discount Type & Value Row */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-zinc-300 font-medium mb-1">Discount Type *</label>
+              <label className="block text-[#F4F4F5] font-medium mb-1">Discount Type *</label>
               <select
                 {...register("discountType")}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               >
                 <option value="PERCENTAGE">PERCENTAGE (%)</option>
                 <option value="FIXED">FIXED (₹ INR)</option>
@@ -279,7 +279,7 @@ export function DiscountFormModal({
             </div>
 
             <div>
-              <label className="block text-zinc-300 font-medium mb-1">
+              <label className="block text-[#F4F4F5] font-medium mb-1">
                 {selectedType === "PERCENTAGE" ? "Percentage Off (%) *" : "Fixed Amount Off (₹) *"}
               </label>
               <input
@@ -287,7 +287,7 @@ export function DiscountFormModal({
                 step="any"
                 {...register("discountValue")}
                 placeholder={selectedType === "PERCENTAGE" ? "20" : "500"}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               />
               {errors.discountValue && (
                 <p className="mt-1 text-rose-400 text-[11px]">{errors.discountValue.message}</p>
@@ -299,13 +299,13 @@ export function DiscountFormModal({
           <div className="grid grid-cols-2 gap-4">
             {selectedType === "PERCENTAGE" && (
               <div>
-                <label className="block text-zinc-300 font-medium mb-1">Max Discount Cap (₹)</label>
+                <label className="block text-[#F4F4F5] font-medium mb-1">Max Discount Cap (₹)</label>
                 <input
                   type="number"
                   step="any"
                   {...register("maxDiscountAmount")}
                   placeholder="e.g. 500 (blank for unlimited)"
-                  className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
                 />
                 {errors.maxDiscountAmount && (
                   <p className="mt-1 text-rose-400 text-[11px]">{errors.maxDiscountAmount.message}</p>
@@ -314,13 +314,13 @@ export function DiscountFormModal({
             )}
 
             <div className={selectedType !== "PERCENTAGE" ? "col-span-2" : ""}>
-              <label className="block text-zinc-300 font-medium mb-1">Min Purchase Amount (₹)</label>
+              <label className="block text-[#F4F4F5] font-medium mb-1">Min Purchase Amount (₹)</label>
               <input
                 type="number"
                 step="any"
                 {...register("minPurchaseAmount")}
                 placeholder="0"
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               />
               {errors.minPurchaseAmount && (
                 <p className="mt-1 text-rose-400 text-[11px]">{errors.minPurchaseAmount.message}</p>
@@ -331,11 +331,11 @@ export function DiscountFormModal({
           {/* Start Date & End Date Row */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-zinc-300 font-medium mb-1">Start Date *</label>
+              <label className="block text-[#F4F4F5] font-medium mb-1">Start Date *</label>
               <input
                 type="date"
                 {...register("startDate")}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               />
               {errors.startDate && (
                 <p className="mt-1 text-rose-400 text-[11px]">{errors.startDate.message}</p>
@@ -343,11 +343,11 @@ export function DiscountFormModal({
             </div>
 
             <div>
-              <label className="block text-zinc-300 font-medium mb-1">End Date *</label>
+              <label className="block text-[#F4F4F5] font-medium mb-1">End Date *</label>
               <input
                 type="date"
                 {...register("endDate")}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               />
               {errors.endDate && (
                 <p className="mt-1 text-rose-400 text-[11px]">{errors.endDate.message}</p>
@@ -357,12 +357,12 @@ export function DiscountFormModal({
 
           {/* Usage Limit */}
           <div>
-            <label className="block text-zinc-300 font-medium mb-1">Total Usage Limit (Claims)</label>
+            <label className="block text-[#F4F4F5] font-medium mb-1">Total Usage Limit (Claims)</label>
             <input
               type="number"
               {...register("usageLimit")}
               placeholder="e.g. 100 (leave blank for unlimited)"
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
             />
             {errors.usageLimit && (
               <p className="mt-1 text-rose-400 text-[11px]">{errors.usageLimit.message}</p>
@@ -375,9 +375,9 @@ export function DiscountFormModal({
               type="checkbox"
               id="discount-is-active"
               {...register("isActive")}
-              className="w-4 h-4 rounded bg-zinc-950 border-zinc-700 text-emerald-500 focus:ring-emerald-500"
+              className="w-4 h-4 rounded bg-[#1E1E22] border-[#27272A] text-[#C8102E] focus:ring-[#C8102E]"
             />
-            <label htmlFor="discount-is-active" className="text-zinc-300 font-medium cursor-pointer">
+            <label htmlFor="discount-is-active" className="text-[#F4F4F5] font-medium cursor-pointer">
               Active and redeemable at checkout
             </label>
           </div>
@@ -389,12 +389,12 @@ export function DiscountFormModal({
           )}
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#27272A]">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1E1E22] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors disabled:opacity-50"
             >
               Cancel
             </button>
@@ -402,11 +402,11 @@ export function DiscountFormModal({
               type="submit"
               disabled={submitting || !isOnline}
               title={!isOnline ? "Network offline - coupon updates require an internet connection" : undefined}
-              className="px-5 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-5 py-2 rounded-lg text-xs font-semibold bg-[#C8102E] hover:bg-[#E01536] text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-lg shadow-[#C8102E]/25"
             >
               {submitting ? (
                 <>
-                  <span className="w-3.5 h-3.5 border-2 border-zinc-950/20 border-t-zinc-950 rounded-full animate-spin" />
+                  <span className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
                   <span>Saving...</span>
                 </>
               ) : (

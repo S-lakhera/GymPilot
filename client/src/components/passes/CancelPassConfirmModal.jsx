@@ -3,14 +3,6 @@ import { formatDate, formatCurrency } from "../../utils/formatters.js";
 
 /**
  * Accessible confirmation dialog for cancelling a queued gym pass.
- *
- * @param {{
- *   pass: Object|null,
- *   isOpen: boolean,
- *   onClose: () => void,
- *   onConfirm: (passId: number|string) => void,
- *   cancelling?: boolean
- * }} props
  */
 export function CancelPassConfirmModal({
   pass,
@@ -25,7 +17,6 @@ export function CancelPassConfirmModal({
   const dialogRef = useRef(null);
   const wasOpenRef = useRef(false);
 
-  // Focus lifecycle: save on open, restore on close
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
       previouslyFocusedElementRef.current = document.activeElement;
@@ -41,7 +32,6 @@ export function CancelPassConfirmModal({
     }
   }, [isOpen]);
 
-  // Unmount cleanup
   useEffect(() => {
     return () => {
       if (previouslyFocusedElementRef.current) {
@@ -53,7 +43,6 @@ export function CancelPassConfirmModal({
     };
   }, []);
 
-  // When cancelling state changes, maintain focus containment
   useEffect(() => {
     if (isOpen) {
       if (cancelling) {
@@ -64,7 +53,6 @@ export function CancelPassConfirmModal({
     }
   }, [isOpen, cancelling]);
 
-  // Keydown listener
   useEffect(() => {
     if (!isOpen) return;
 
@@ -116,7 +104,7 @@ export function CancelPassConfirmModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="cancel-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget && !cancelling) onClose();
       }}
@@ -124,62 +112,60 @@ export function CancelPassConfirmModal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl p-6 relative focus:outline-none"
+        className="w-full max-w-md bg-[#141416] border border-[#27272A] rounded-xl shadow-2xl p-6 relative focus:outline-none"
       >
-        <div className="flex items-center gap-3 text-rose-400 mb-4">
-          <div className="w-10 h-10 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-lg font-bold">
+        <div className="flex items-center gap-3 text-rose-300 mb-4">
+          <div className="w-10 h-10 rounded-lg bg-rose-950/60 border border-rose-500/30 flex items-center justify-center text-lg font-bold">
             !
           </div>
           <div>
-            <h2 id="cancel-dialog-title" className="text-lg font-bold text-zinc-100 font-heading">
+            <h2 id="cancel-dialog-title" className="text-lg font-bold text-[#F4F4F5] font-display uppercase">
               Cancel Queued Pass?
             </h2>
-            <p className="text-xs text-zinc-400">This action will cancel your upcoming renewal.</p>
+            <p className="text-xs text-[#8A8D93]">This action will cancel your upcoming renewal.</p>
           </div>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="p-3 mb-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium"
+            className="p-3 mb-4 rounded-lg bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs font-medium"
           >
             {typeof error === "string" ? error : error.message || "Failed to cancel pass. Please try again."}
           </div>
         )}
 
-        {/* Pass summary info box */}
-        <div className="bg-zinc-800/50 rounded-xl p-4 border border-zinc-700/50 mb-4 text-xs space-y-2">
+        <div className="bg-[#1E1E22] rounded-xl p-4 border border-[#27272A] mb-4 text-xs space-y-2 tabular-nums">
           <div className="flex justify-between">
-            <span className="text-zinc-400">Membership:</span>
-            <span className="font-semibold text-zinc-200">{pass.plan_name}</span>
+            <span className="text-[#8A8D93]">Membership:</span>
+            <span className="font-semibold text-[#F4F4F5]">{pass.plan_name}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-zinc-400">Category:</span>
-            <span className="text-zinc-300">{pass.category_name || "General"}</span>
+            <span className="text-[#8A8D93]">Category:</span>
+            <span className="text-[#F4F4F5]">{pass.category_name || "General"}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-zinc-400">Scheduled Activation:</span>
-            <span className="text-zinc-300">{formatDate(pass.start_date)}</span>
+            <span className="text-[#8A8D93]">Scheduled Activation:</span>
+            <span className="text-[#F4F4F5]">{formatDate(pass.start_date)}</span>
           </div>
-          <div className="flex justify-between border-t border-zinc-700/50 pt-2">
-            <span className="text-zinc-400">Amount Paid:</span>
-            <span className="font-semibold text-zinc-100">
+          <div className="flex justify-between border-t border-[#27272A] pt-2">
+            <span className="text-[#8A8D93]">Amount Paid:</span>
+            <span className="font-bold text-[#F4F4F5]">
               {formatCurrency(pass.price_paid ?? pass.final_amount)}
             </span>
           </div>
         </div>
 
-        <p className="text-xs text-zinc-400 leading-relaxed mb-6">
+        <p className="text-xs text-[#8A8D93] leading-relaxed mb-6">
           Are you sure you want to cancel this queued pass? It will not activate when your current pass expires.
         </p>
 
-        {/* Dialog Actions */}
         <div className="flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
             disabled={cancelling}
-            className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-xs font-medium text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] border border-[#27272A] transition-colors disabled:opacity-50"
           >
             Keep Pass
           </button>
@@ -188,7 +174,7 @@ export function CancelPassConfirmModal({
             type="button"
             onClick={() => onConfirm(pass.id)}
             disabled={cancelling}
-            className="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors disabled:opacity-50 flex items-center gap-2"
+            className="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-200 transition-colors disabled:opacity-50 flex items-center gap-2"
           >
             {cancelling ? (
               <>
@@ -204,5 +190,3 @@ export function CancelPassConfirmModal({
     </div>
   );
 }
-
-

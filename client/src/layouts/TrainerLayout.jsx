@@ -1,7 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Outlet, NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import {
-  Dumbbell,
   LayoutDashboard,
   Users,
   ClipboardList,
@@ -14,6 +13,7 @@ import {
 import { useAuth } from "../hooks/useAuth.js";
 import { ROUTES } from "../utils/constants.js";
 import { cn } from "../utils/cn.js";
+import { BrandLogo } from "../components/common/BrandLogo.jsx";
 import { PwaInstallButton } from "../components/pwa/PwaInstallButton.jsx";
 import { NotificationBell } from "../components/notifications/NotificationBell.jsx";
 import { ErrorBoundary } from "../components/ui/ErrorBoundary.jsx";
@@ -28,8 +28,17 @@ const TRAINER_NAV_ITEMS = [
   { to: ROUTES.SCHEDULE, icon: CalendarDays, label: "Schedule" },
 ];
 
+function getTrainerBreadcrumb(pathname) {
+  if (pathname.startsWith(ROUTES.PROFILE)) return "Profile";
+  const match = TRAINER_NAV_ITEMS.find((item) =>
+    item.to === ROUTES.DASHBOARD ? pathname === item.to : pathname.startsWith(item.to)
+  );
+  return match?.label || "Overview";
+}
+
 /**
- * Trainer layout shell with sidebar navigation, top header, and content outlet.
+ * Trainer layout shell with Noir Iron left sidebar, top utility strip,
+ * off-canvas mobile drawer, and content outlet.
  *
  * @returns {JSX.Element}
  */
@@ -40,28 +49,16 @@ export function TrainerLayout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
 
-  /**
-   * Closes mobile drawer and restores keyboard focus to the menu button.
-   */
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
     menuButtonRef.current?.focus();
   };
 
-  /**
-   * Handles user logout and navigates to home.
-   */
   const handleLogout = async () => {
     await logout();
     navigate(ROUTES.HOME, { replace: true });
   };
 
-  /**
-   * Renders a single navigation link styled for the sidebar.
-   *
-   * @param {{ to: string, icon: React.ElementType, label: string }} item
-   * @returns {JSX.Element}
-   */
   const renderNavItem = (item) => {
     const Icon = item.icon;
     return (
@@ -76,52 +73,60 @@ export function TrainerLayout({ children }) {
           cn(
             "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150",
             isActive
-              ? "bg-emerald-accent/10 text-emerald-accent border-l-2 border-emerald-accent -ml-px"
-              : "text-text-muted hover:text-text-inverted hover:bg-brand-surface",
+              ? "bg-[#141416] text-[#F4F4F5] border-l-[3px] border-[#C8102E] -ml-px"
+              : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416]/60",
           )
         }
       >
-        <Icon className="w-4.5 h-4.5 flex-shrink-0" />
-        <span>{item.label}</span>
+        {({ isActive }) => (
+          <>
+            <Icon className={cn("w-4.5 h-4.5 flex-shrink-0", isActive ? "text-[#C8102E]" : "text-current")} />
+            <span>{item.label}</span>
+          </>
+        )}
       </NavLink>
     );
   };
 
+  const breadcrumb = getTrainerBreadcrumb(location.pathname);
+
   return (
-    <div className="min-h-screen bg-workspace flex">
+    <div className="min-h-screen bg-[#0B0B0C] text-[#F4F4F5] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-60 bg-brand-dark border-r border-brand-border sticky top-0 h-screen">
-        <div className="h-16 flex items-center px-4 border-b border-brand-border">
-          <Link to={ROUTES.HOME} className="flex items-center gap-2.5">
-            <Dumbbell className="w-5 h-5 text-emerald-accent" />
-            <span className="text-lg font-bold font-display text-text-inverted tracking-tight">
-              GYM<span className="text-emerald-accent">PILOT</span>
-            </span>
+      <aside className="hidden lg:flex flex-col w-64 bg-[#0B0B0C] border-r border-[#27272A] sticky top-0 h-screen">
+        <div className="h-16 flex items-center px-4 border-b border-[#27272A]">
+          <Link to={ROUTES.HOME} className="inline-flex items-center group focus:outline-none">
+            <BrandLogo size="md" />
           </Link>
         </div>
 
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+        <nav aria-label="Trainer sidebar navigation" className="flex-1 p-3 space-y-1 overflow-y-auto">
           {TRAINER_NAV_ITEMS.map(renderNavItem)}
         </nav>
 
-        <div className="p-3 border-t border-brand-border space-y-1">
+        <div className="p-3 border-t border-[#27272A] space-y-1">
           <NavLink
             to={ROUTES.PROFILE}
             className={({ isActive }) =>
               cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-emerald-accent/10 text-emerald-accent"
-                  : "text-text-muted hover:text-text-inverted hover:bg-brand-surface",
+                  ? "bg-[#141416] text-[#F4F4F5] border-l-[3px] border-[#C8102E] -ml-px"
+                  : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416]/60",
               )
             }
           >
-            <User className="w-4.5 h-4.5" />
-            <span>Profile</span>
+            {({ isActive }) => (
+              <>
+                <User className={cn("w-4.5 h-4.5", isActive ? "text-[#C8102E]" : "text-current")} />
+                <span>Profile</span>
+              </>
+            )}
           </NavLink>
           <button
+            type="button"
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-status-danger hover:bg-status-danger/10 transition-colors w-full text-left"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-rose-400 hover:bg-rose-950/30 transition-colors w-full text-left"
           >
             <LogOut className="w-4.5 h-4.5" />
             <span>Logout</span>
@@ -132,7 +137,7 @@ export function TrainerLayout({ children }) {
       {/* Mobile Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 lg:hidden"
           onClick={closeMobileMenu}
         />
       )}
@@ -143,24 +148,22 @@ export function TrainerLayout({ children }) {
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen ? "" : undefined}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-64 bg-brand-dark border-r border-brand-border flex flex-col transform transition-all duration-200 lg:hidden",
+          "fixed inset-y-0 left-0 z-50 w-64 bg-[#0B0B0C] border-r border-[#27272A] flex flex-col transform transition-all duration-200 lg:hidden",
           mobileMenuOpen ? "translate-x-0 visible" : "-translate-x-full invisible",
         )}
       >
-        <div className="h-16 flex items-center justify-between px-4 border-b border-brand-border">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-[#27272A]">
           <Link
             to={ROUTES.HOME}
-            className="flex items-center gap-2.5"
+            className="inline-flex items-center"
             onClick={closeMobileMenu}
           >
-            <Dumbbell className="w-5 h-5 text-emerald-accent" />
-            <span className="text-lg font-bold font-display text-text-inverted tracking-tight">
-              GYM<span className="text-emerald-accent">PILOT</span>
-            </span>
+            <BrandLogo size="md" />
           </Link>
           <button
+            type="button"
             onClick={closeMobileMenu}
-            className="text-text-muted hover:text-text-inverted p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-accent"
+            className="text-[#8A8D93] hover:text-[#F4F4F5] p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />
@@ -169,7 +172,7 @@ export function TrainerLayout({ children }) {
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {TRAINER_NAV_ITEMS.map(renderNavItem)}
         </nav>
-        <div className="p-3 border-t border-brand-border space-y-1">
+        <div className="p-3 border-t border-[#27272A] space-y-1">
           <NavLink
             to={ROUTES.PROFILE}
             onClick={closeMobileMenu}
@@ -177,8 +180,8 @@ export function TrainerLayout({ children }) {
               cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-emerald-accent/10 text-emerald-accent"
-                  : "text-text-muted hover:text-text-inverted hover:bg-brand-surface",
+                  ? "bg-[#141416] text-[#F4F4F5] border-l-[3px] border-[#C8102E] -ml-px"
+                  : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416]/60",
               )
             }
           >
@@ -186,8 +189,9 @@ export function TrainerLayout({ children }) {
             <span>Profile</span>
           </NavLink>
           <button
+            type="button"
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-status-danger hover:bg-status-danger/10 transition-colors w-full text-left"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-rose-400 hover:bg-rose-950/30 transition-colors w-full text-left"
           >
             <LogOut className="w-4.5 h-4.5" />
             <span>Logout</span>
@@ -197,31 +201,40 @@ export function TrainerLayout({ children }) {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-workspace-card border-b border-workspace-border flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
-          <div className="flex items-center gap-3">
+        <header className="h-16 bg-[#0B0B0C] border-b border-[#27272A] flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               ref={menuButtonRef}
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden text-text-secondary hover:text-text-primary p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-accent"
+              className="lg:hidden text-[#8A8D93] hover:text-[#F4F4F5] p-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
               aria-label="Open menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="trainer-mobile-drawer"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-              Trainer Workspace
+            <span className="font-display text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-[#141416] border border-[#27272A] text-[#C8102E] shrink-0">
+              Trainer Desk
+            </span>
+            <span className="hidden sm:inline text-xs text-[#8A8D93] truncate">
+              / <span className="text-[#F4F4F5] font-medium">{breadcrumb}</span>
             </span>
           </div>
-          <div className="flex items-center gap-3">
-            <PwaInstallButton />
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <PwaInstallButton compact />
             <NotificationBell />
-            <div className="w-8 h-8 rounded-full bg-brand-dark text-emerald-accent flex items-center justify-center font-bold text-xs">
-              {user?.firstName?.[0] || "T"}
-            </div>
-            <span className="hidden sm:block text-sm font-medium text-text-primary">
-              {user?.firstName || "Trainer"}
-            </span>
+            <Link
+              to={ROUTES.PROFILE}
+              className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#141416] border border-[#27272A] hover:border-[#3F3F46] transition-colors"
+            >
+              <span className="w-7 h-7 rounded-full bg-[#C8102E]/20 border border-[#C8102E]/40 text-[#F4F4F5] flex items-center justify-center font-bold text-xs uppercase">
+                {user?.firstName?.[0] || "T"}
+              </span>
+              <span className="hidden sm:block text-xs font-medium text-[#F4F4F5]">
+                {user?.firstName || "Trainer"}
+              </span>
+            </Link>
           </div>
         </header>
 

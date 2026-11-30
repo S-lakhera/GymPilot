@@ -1,95 +1,170 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  Dumbbell,
-  Shield,
-  Sparkles,
-  Activity,
-  CheckCircle2,
-  ArrowRight,
-  Flame,
-  Check,
-  Calendar,
-  Layers,
-} from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
+import { usePlans } from '../hooks/usePlans.js';
 import { ROUTES } from '../utils/constants.js';
-import { planApi } from '../api/planApi.js';
 import { axiosClient } from '../api/axiosClient.js';
-import { formatCurrency } from '../utils/formatters.js';
+import { createMotionContext } from '../utils/gsapConfig.js';
+import { LandingHeroSection } from '../components/landing/LandingHeroSection.jsx';
+import { DisciplineMarquee } from '../components/landing/DisciplineMarquee.jsx';
+import { DisciplinesEditorial } from '../components/landing/DisciplinesEditorial.jsx';
+import { EcosystemShowcase } from '../components/landing/EcosystemShowcase.jsx';
+import { PlatformMetricsStrip } from '../components/landing/PlatformMetricsStrip.jsx';
+import { LandingMembershipsSection } from '../components/landing/LandingMembershipsSection.jsx';
 
 /**
- * Pre-configured static plans rendered immediately on landing to eliminate
- * any delay or skeleton waiting while cloud backend instances warm up.
- * Synchronized with live database once the backend responds.
- */
-const STATIC_FEATURED_PLANS = [
-  {
-    id: 1,
-    name: 'Strength Monthly Pass',
-    category_name: 'Strength Training',
-    description: '30-day full access to free weights, racks, and resistance machines.',
-    duration_days: 30,
-    price: 899.0,
-    is_active: 1,
-  },
-  {
-    id: 2,
-    name: 'Strength Quarterly Pass',
-    category_name: 'Strength Training',
-    description: '90-day comprehensive strength training with discounted quarterly rate.',
-    duration_days: 90,
-    price: 2299.0,
-    is_active: 1,
-  },
-  {
-    id: 8,
-    name: 'CrossFit Quarterly Warrior',
-    category_name: 'CrossFit & Functional',
-    description: '90-day intense functional fitness, rigs, and high-intensity workout circuits.',
-    duration_days: 90,
-    price: 2499.0,
-    is_active: 1,
-  },
-];
-
-/**
- * Public Landing Page.
- * Showcases GymPilot branding, core features, featured subscription plans, and entry CTAs.
- * Triggers non-blocking background server warm-up to mitigate free-tier cold starts.
+ * Public Landing Page (7-section Noir Iron & Cherry Crimson narrative arc).
+ * Orchestrates GSAP + ScrollTrigger entrance, marquee, parallax, count-up, and card animations,
+ * and triggers a non-blocking /health warm-up ping to mitigate free-tier backend cold starts.
  *
  * @returns {JSX.Element}
  */
 export function PublicLandingPage() {
-  const { isAuthenticated, user, role } = useAuth();
+  const { isAuthenticated, role } = useAuth();
   const navigate = useNavigate();
+  const pageRef = useRef(null);
+  const marqueeTweenRef = useRef(null);
 
-  // Instant render with static featured plans (0ms delay)
-  const [featuredPlans, setFeaturedPlans] = useState(STATIC_FEATURED_PLANS);
+  const {
+    categories,
+    filteredPlans,
+    selectedCategoryId,
+    setSelectedCategoryId,
+    isLoading,
+    error,
+  } = usePlans('all');
 
   useEffect(() => {
-    let isMounted = true;
-
-    // 1. Proactive background server warm-up ping (non-blocking)
+    // Non-blocking warm-up ping for Render free-tier backend
     axiosClient.get('/health', { timeout: 60000 }).catch(() => {});
+  }, []);
 
-    // 2. Verify and sync with live database once server is ready
-    planApi
-      .listPlans({ isActive: true })
-      .then((data) => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          // Sync with the latest active plans from the database
-          setFeaturedPlans(data.slice(0, 3));
-        }
-      })
-      .catch(() => {
-        // Fallback to preloaded static data remains active seamlessly
+  useLayoutEffect(() => {
+    const cleanup = createMotionContext((gsap) => {
+      // 1. Hero Entrance Stagger
+      gsap.from('.hero-stagger', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        stagger: 0.1,
       });
 
+      // 2. Kinetic Discipline Marquee
+      const marqueeEl = pageRef.current?.querySelector('.marquee-track');
+      if (marqueeEl) {
+        marqueeTweenRef.current = gsap.to(marqueeEl, {
+          xPercent: -50,
+          repeat: -1,
+          ease: 'none',
+          duration: 24,
+        });
+      }
+
+      // 3. Editorial Discipline Row Reveals & Watermark/Media Parallax
+      const rows = gsap.utils.toArray('.discipline-row');
+      rows.forEach((row) => {
+        gsap.from(row, {
+          y: 36,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: row,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+
+        const watermark = row.querySelector('.discipline-watermark');
+        if (watermark) {
+          gsap.fromTo(
+            watermark,
+            { yPercent: -15 },
+            {
+              yPercent: 15,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            }
+          );
+        }
+
+        const parallaxMedia = row.querySelector('.discipline-parallax');
+        if (parallaxMedia) {
+          gsap.fromTo(
+            parallaxMedia,
+            { yPercent: -8 },
+            {
+              yPercent: 8,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            }
+          );
+        }
+      });
+
+      // 4. Platform Metrics Count-Up
+      const counters = gsap.utils.toArray('.metric-countup');
+      counters.forEach((counter) => {
+        const targetVal = Number(counter.getAttribute('data-target') || 0);
+        const state = { val: 0 };
+        gsap.to(state, {
+          val: targetVal,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: counter,
+            start: 'top 88%',
+            once: true,
+          },
+          onUpdate: () => {
+            counter.textContent = String(Math.round(state.val));
+          },
+        });
+      });
+
+      // 5. Membership Cards Stagger
+      const pricingGrid = pageRef.current?.querySelector('.pricing-grid');
+      if (pricingGrid) {
+        gsap.from('.pricing-card', {
+          y: 24,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.12,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: pricingGrid,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      }
+    }, pageRef);
+
     return () => {
-      isMounted = false;
+      marqueeTweenRef.current = null;
+      cleanup();
     };
   }, []);
+
+  const handleMarqueeHover = (paused) => {
+    if (!marqueeTweenRef.current) return;
+    if (paused) {
+      marqueeTweenRef.current.pause();
+    } else {
+      marqueeTweenRef.current.play();
+    }
+  };
 
   const handleSelectPlan = (plan) => {
     if (isAuthenticated) {
@@ -102,219 +177,23 @@ export function PublicLandingPage() {
   };
 
   return (
-    <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Hero Section */}
-      <section className="bg-brand-dark text-text-inverted rounded-3xl p-8 sm:p-14 border border-brand-border shadow-2xl relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-pill bg-emerald-accent/10 border border-emerald-accent/30 text-emerald-accent text-xs font-semibold tracking-wide uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            Next-Gen Athletic Management
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight text-white leading-tight">
-            Elevate Your Gym Experience with <span className="text-emerald-accent">GymPilot</span>
-          </h1>
-
-          <p className="text-text-muted text-base sm:text-lg leading-relaxed">
-            Role-tailored interfaces for administrators, coaches, and members. Seamless pass management, automated subscription tracking, and instant mobile check-ins.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            {isAuthenticated ? (
-              <Link to={ROUTES.DASHBOARD} className="btn-primary py-3 px-6 text-sm">
-                Open {role ? role.charAt(0).toUpperCase() + role.slice(1) : ''} Dashboard{' '}
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-            ) : (
-              <>
-                <Link to={ROUTES.REGISTER} className="btn-primary py-3 px-6 text-sm">
-                  Get Started Free <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-                <Link
-                  to={ROUTES.LOGIN}
-                  className="btn-secondary py-3 px-6 text-sm bg-brand-surface border-brand-border text-text-inverted hover:bg-brand-muted"
-                >
-                  Member Sign In
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* Ambient Glow */}
-        <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-emerald-accent/10 blur-3xl pointer-events-none" />
-      </section>
-
-      {/* Feature Highlights Grid */}
-      <section className="space-y-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-bold font-display text-text-primary">
-            Unified System, Specialized Workspaces
-          </h2>
-          <p className="text-sm text-text-secondary">
-            Built from the ground up for gym owners, personal trainers, and active members.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="gym-card space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-accent/10 flex items-center justify-center text-emerald-accent">
-              <Shield className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-text-primary">Executive Administration</h3>
-            <p className="text-xs text-text-secondary leading-relaxed">
-              Real-time revenue ledgers, member status toggles, trainer allocations, and discount coupon management.
-            </p>
-            <ul className="text-xs text-text-secondary space-y-1.5 pt-2 border-t border-workspace-border">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-accent" /> Revenue & refund tracking
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-accent" /> Self-healing subscription sync
-              </li>
-            </ul>
-          </div>
-
-          <div className="gym-card space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-accent/10 flex items-center justify-center text-emerald-accent">
-              <Dumbbell className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-text-primary">Trainer Coaching Hub</h3>
-            <p className="text-xs text-text-secondary leading-relaxed">
-              Assigned client rosters, personal training schedules, and workout plan distribution.
-            </p>
-            <ul className="text-xs text-text-secondary space-y-1.5 pt-2 border-t border-workspace-border">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-accent" /> Daily schedule overview
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-accent" /> Client attendance logs
-              </li>
-            </ul>
-          </div>
-
-          <div className="gym-card space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-accent/10 flex items-center justify-center text-emerald-accent">
-              <Activity className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-text-primary">Member Mobile PWA</h3>
-            <p className="text-xs text-text-secondary leading-relaxed">
-              Mobile bottom-tab navigation for quick check-ins, active gym passes, and automatic session restoration.
-            </p>
-            <ul className="text-xs text-text-secondary space-y-1.5 pt-2 border-t border-workspace-border">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-accent" /> Instant pass verification
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-accent" /> 7-day silent refresh session
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured & Popular Plans Section */}
-      <section className="space-y-8 pt-4">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-accent text-xs font-bold uppercase tracking-wider">
-            <Flame className="w-3.5 h-3.5" /> Popular Memberships
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold font-display text-text-primary">
-            Flexible Passes for Every Fitness Goal
-          </h2>
-          <p className="text-sm text-text-secondary">
-            Multi-discipline workout tiers with zero hidden fees. Pick your tier or explore all passes.
-          </p>
-        </div>
-
-        {/* Plan Cards Grid (Rendered instantly from static config, synced live from backend) */}
-        {featuredPlans.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredPlans.map((plan, idx) => {
-              const badges = [
-                { label: '🔥 Best-Selling', bg: 'bg-emerald-500/10 text-emerald-accent border-emerald-500/30' },
-                { label: '⭐ Most Popular', bg: 'bg-amber-500/10 text-amber-400 border-amber-500/30' },
-                { label: '✨ Best Value', bg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30' },
-              ];
-              const badge = badges[idx % badges.length];
-
-              return (
-                <div
-                  key={plan.id}
-                  className="gym-card p-6 flex flex-col justify-between space-y-6 border border-brand-border/60 hover:border-emerald-accent/40 transition-all duration-200 relative group"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badge.bg}`}>
-                        {badge.label}
-                      </span>
-                      <span className="text-[11px] font-medium text-text-secondary flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> {plan.duration_days || plan.durationDays} Days
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-bold font-display text-text-primary group-hover:text-emerald-accent transition-colors">
-                        {plan.name}
-                      </h3>
-                      <p className="text-xs text-text-secondary mt-1 line-clamp-2">
-                        {plan.description || 'Full floor access with complimentary locker and coach guidance.'}
-                      </p>
-                    </div>
-
-                    <div className="pt-2">
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-extrabold font-display text-text-primary">
-                          {formatCurrency(plan.price)}
-                        </span>
-                        <span className="text-xs text-text-secondary">/ pass</span>
-                      </div>
-                    </div>
-
-                    <ul className="text-xs text-text-secondary space-y-2 pt-2 border-t border-workspace-border">
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-accent flex-shrink-0" />
-                        <span>{plan.category_name || plan.categoryName || 'Multi-Discipline'} access</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-accent flex-shrink-0" />
-                        <span>Full gym equipment & recovery zone</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-accent flex-shrink-0" />
-                        <span>Instant digital pass on mobile</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <button
-                    onClick={() => handleSelectPlan(plan)}
-                    className="w-full btn-primary py-2.5 text-xs font-semibold flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <span>{isAuthenticated ? 'Select Plan' : 'Join Now'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Explore All Plans CTA */}
-        <div className="text-center pt-2">
-          <Link
-            to={ROUTES.PLANS}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-surface border border-brand-border text-sm font-semibold text-text-inverted hover:bg-brand-muted hover:border-emerald-accent/40 transition-all shadow-sm"
-          >
-            <Layers className="w-4 h-4 text-emerald-accent" />
-            <span>Explore All Plans & Disciplines</span>
-            <ArrowRight className="w-4 h-4 ml-1" />
-          </Link>
-        </div>
-      </section>
+    <div ref={pageRef} className="bg-[#0B0B0C] text-[#F4F4F5]">
+      <LandingHeroSection isAuthenticated={isAuthenticated} role={role} />
+      <DisciplineMarquee onHoverChange={handleMarqueeHover} />
+      <DisciplinesEditorial />
+      <EcosystemShowcase />
+      <PlatformMetricsStrip />
+      <LandingMembershipsSection
+        categories={categories}
+        filteredPlans={filteredPlans}
+        selectedCategoryId={selectedCategoryId}
+        onSelectCategory={setSelectedCategoryId}
+        isLoading={isLoading}
+        error={error}
+        onSelectPlan={handleSelectPlan}
+      />
     </div>
   );
 }
 
 export default PublicLandingPage;
-

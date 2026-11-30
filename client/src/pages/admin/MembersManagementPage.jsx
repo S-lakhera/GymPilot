@@ -54,14 +54,14 @@ export function MembersManagementPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#27272A]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-100 font-heading tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-normal">
             Member Directory & Accounts
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#8A8D93]">
             View all registered gym members, inspect pass histories, and manage
             account statuses.
           </p>
@@ -114,8 +114,8 @@ export function MembersManagementPage() {
 
       {/* Members Table */}
       {loading ? (
-        <div className="py-16 text-center text-zinc-500 text-sm">
-          <div className="w-8 h-8 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin mx-auto mb-3" />
+        <div className="py-16 text-center text-[#8A8D93] text-sm">
+          <div className="w-8 h-8 border-2 border-[#C8102E]/20 border-t-[#C8102E] rounded-full animate-spin mx-auto mb-3" />
           Loading member directory...
         </div>
       ) : (
@@ -129,14 +129,14 @@ export function MembersManagementPage() {
 
           {/* Pagination Bar */}
           {pagination.totalPages > 1 && (
-            <div className="flex items-center justify-between pt-2 text-xs text-zinc-400">
+            <div className="flex items-center justify-between pt-2 text-xs text-[#8A8D93]">
               <div>
                 Showing page{" "}
-                <span className="font-semibold text-zinc-200">
+                <span className="font-semibold text-[#F4F4F5]">
                   {pagination.page}
                 </span>{" "}
                 of{" "}
-                <span className="font-semibold text-zinc-200">
+                <span className="font-semibold text-[#F4F4F5]">
                   {pagination.totalPages}
                 </span>
               </div>
@@ -146,7 +146,7 @@ export function MembersManagementPage() {
                   type="button"
                   onClick={() => setPage(page - 1)}
                   disabled={!pagination.hasPrev && page <= 1}
-                  className="px-3 py-1.5 rounded-lg border border-zinc-700/80 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-200 disabled:opacity-40 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-[#27272A] bg-[#1E1E22] hover:bg-[#27272A] text-[#F4F4F5] disabled:opacity-40 transition-colors"
                 >
                   Previous
                 </button>
@@ -157,7 +157,7 @@ export function MembersManagementPage() {
                   disabled={
                     !pagination.hasNext && page >= pagination.totalPages
                   }
-                  className="px-3 py-1.5 rounded-lg border border-zinc-700/80 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-200 disabled:opacity-40 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-[#27272A] bg-[#1E1E22] hover:bg-[#27272A] text-[#F4F4F5] disabled:opacity-40 transition-colors"
                 >
                   Next
                 </button>

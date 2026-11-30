@@ -1,13 +1,13 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useDashboard } from "../../hooks/useDashboard.js";
 import { formatCurrency, formatDate } from "../../utils/formatters.js";
 import { USER_ROLES, ROUTES } from "../../utils/constants.js";
+import { createMotionContext } from "../../utils/gsapConfig.js";
 import {
   Shield,
   CreditCard,
   Users,
-  Activity,
   RotateCcw,
   RefreshCw,
   Loader2,
@@ -26,13 +26,33 @@ import { DashboardSkeleton } from "../../components/dashboard/DashboardSkeleton.
 /**
  * Admin Executive Dashboard.
  * Displays financial metrics, membership distributions, recent audit feeds,
- * and explicit lifecycle maintenance.
+ * and explicit lifecycle maintenance in Noir Iron & Cherry Crimson styling.
  *
  * @returns {JSX.Element}
  */
 export function AdminDashboard() {
   const { user } = useAuth();
   const { data, isLoading, isRefreshing, error, refresh } = useDashboard(USER_ROLES.ADMIN);
+  const containerRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (isLoading || error || !data) return;
+
+    const cleanup = createMotionContext((gsap) => {
+      const kpiCards = containerRef.current?.querySelectorAll(".kpi-stagger");
+      if (kpiCards && kpiCards.length > 0) {
+        gsap.from(kpiCards, {
+          y: 12,
+          opacity: 0,
+          duration: 0.35,
+          stagger: 0.05,
+          ease: "power2.out",
+        });
+      }
+    }, containerRef);
+
+    return cleanup;
+  }, [isLoading, error, data]);
 
   if (isLoading) {
     return <DashboardSkeleton role="admin" />;
@@ -40,12 +60,14 @@ export function AdminDashboard() {
 
   if (error) {
     return (
-      <div className="max-w-4xl mx-auto my-12 p-8 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-4">
-        <div className="w-12 h-12 rounded-full bg-rose-100 text-status-danger mx-auto flex items-center justify-center">
+      <div className="max-w-4xl mx-auto my-12 p-8 rounded-xl bg-[#141416] border border-rose-500/30 text-center space-y-4">
+        <div className="w-12 h-12 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-300 mx-auto flex items-center justify-center">
           <Shield className="w-6 h-6" />
         </div>
-        <h2 className="text-xl font-bold text-text-primary">Failed to load admin metrics</h2>
-        <p className="text-xs text-text-secondary max-w-md mx-auto">
+        <h2 className="text-xl font-bold font-display uppercase text-[#F4F4F5]">
+          Failed to load admin metrics
+        </h2>
+        <p className="text-xs text-[#8A8D93] max-w-md mx-auto">
           {error.message || "An unexpected error occurred while fetching dashboard data."}
         </p>
         <button
@@ -63,18 +85,18 @@ export function AdminDashboard() {
     data || {};
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div ref={containerRef} className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Executive Welcome Banner */}
-      <div className="gym-dark-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="bg-[#141416] border border-[#27272A] border-l-4 border-l-[#C8102E] rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-accent/15 text-emerald-accent text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#C8102E] text-[11px] font-bold uppercase tracking-wider mb-2">
             <Shield className="w-3.5 h-3.5" />
             Executive Management Console
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-text-inverted tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-normal">
             Welcome back, {user?.firstName || "Admin"}
           </h1>
-          <p className="text-text-muted text-xs sm:text-sm mt-1">
+          <p className="text-[#8A8D93] text-xs sm:text-sm mt-1 tabular-nums">
             System overview and gym operational status • {formatDate(new Date())}
           </p>
         </div>
@@ -84,17 +106,17 @@ export function AdminDashboard() {
             type="button"
             onClick={() => refresh()}
             disabled={isRefreshing}
-            className="px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border text-text-inverted text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-brand-surface/80 transition-colors disabled:opacity-60"
+            className="px-3.5 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] text-xs font-semibold inline-flex items-center gap-1.5 hover:border-[#8A8D93] transition-colors disabled:opacity-60"
             title="Refresh Data"
           >
             {isRefreshing ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
                 Refreshing...
               </>
             ) : (
               <>
-                <RefreshCw className="w-3.5 h-3.5" />
+                <RefreshCw className="w-3.5 h-3.5 text-[#C8102E]" />
                 Refresh Data
               </>
             )}
@@ -112,6 +134,7 @@ export function AdminDashboard() {
       {/* Primary KPI Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
+          className="kpi-stagger"
           title="Net Revenue (All-Time)"
           value={formatCurrency(financials?.netRevenue || 0)}
           subtitle={`MTD: ${formatCurrency(financials?.netRevenueMtd || 0)} | Today: ${formatCurrency(
@@ -119,13 +142,14 @@ export function AdminDashboard() {
           )}`}
           icon={TrendingUp}
           badge={
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-status-success">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
               Net Total
             </span>
           }
         />
 
         <StatCard
+          className="kpi-stagger"
           title="Gross Collections"
           value={formatCurrency(financials?.grossRevenue || 0)}
           subtitle={`MTD: ${formatCurrency(financials?.grossRevenueMtd || 0)} • ${
@@ -135,6 +159,7 @@ export function AdminDashboard() {
         />
 
         <StatCard
+          className="kpi-stagger"
           title="Completed Refunds"
           value={formatCurrency(financials?.totalRefunded || 0)}
           subtitle={`MTD: ${formatCurrency(financials?.refundedMtd || 0)} refunded`}
@@ -142,6 +167,7 @@ export function AdminDashboard() {
         />
 
         <StatCard
+          className="kpi-stagger"
           title="Active Members"
           value={membership?.activeMembers || 0}
           subtitle={`Total Roster: ${membership?.totalMembers || 0} • Trainers: ${
@@ -153,38 +179,38 @@ export function AdminDashboard() {
 
       {/* Subscription Status Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-xl bg-workspace-card border border-workspace-border shadow-sm">
-          <div className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-[#141416] border border-[#27272A]">
+          <div className="text-xs font-semibold text-[#8A8D93] uppercase tracking-wider">
             Active Passes
           </div>
-          <div className="text-xl font-bold text-status-success mt-1">
+          <div className="font-display text-2xl font-bold text-emerald-400 mt-1 tabular-nums">
             {subscriptions?.activeSubscriptions || 0}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-workspace-card border border-workspace-border shadow-sm">
-          <div className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-[#141416] border border-[#27272A]">
+          <div className="text-xs font-semibold text-[#8A8D93] uppercase tracking-wider">
             Queued Renewals
           </div>
-          <div className="text-xl font-bold text-sky-600 mt-1">
+          <div className="font-display text-2xl font-bold text-amber-400 mt-1 tabular-nums">
             {subscriptions?.queuedSubscriptions || 0}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-workspace-card border border-workspace-border shadow-sm">
-          <div className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-[#141416] border border-[#27272A]">
+          <div className="text-xs font-semibold text-[#8A8D93] uppercase tracking-wider">
             Expiring Soon (≤7d)
           </div>
-          <div className="text-xl font-bold text-amber-600 mt-1">
+          <div className="font-display text-2xl font-bold text-orange-400 mt-1 tabular-nums">
             {subscriptions?.expiringSoon || 0}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-workspace-card border border-workspace-border shadow-sm">
-          <div className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-[#141416] border border-[#27272A]">
+          <div className="text-xs font-semibold text-[#8A8D93] uppercase tracking-wider">
             Expired Passes
           </div>
-          <div className="text-xl font-bold text-slate-500 mt-1">
+          <div className="font-display text-2xl font-bold text-rose-300 mt-1 tabular-nums">
             {subscriptions?.expiredSubscriptions || 0}
           </div>
         </div>
@@ -209,4 +235,3 @@ export function AdminDashboard() {
 }
 
 export default AdminDashboard;
-

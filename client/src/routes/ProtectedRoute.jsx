@@ -17,7 +17,7 @@ export function ProtectedRoute() {
   const location = useLocation();
 
   if (isRestoring) {
-    return <SplashLoader message="Restoring GymPilot session..." />;
+    return <SplashLoader message="Restoring GymForge session..." />;
   }
 
   if (!isAuthenticated) {

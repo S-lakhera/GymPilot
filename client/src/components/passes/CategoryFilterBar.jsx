@@ -2,13 +2,6 @@ import React from "react";
 
 /**
  * Filter bar displaying category chips with pass counts.
- *
- * @param {{
- *   categories: Array<{ id: string|number, name: string, count: number }>,
- *   selectedCategory: string|number,
- *   onSelectCategory: (catId: string|number) => void,
- *   totalPassesCount: number
- * }} props
  */
 export function CategoryFilterBar({
   categories,
@@ -17,22 +10,22 @@ export function CategoryFilterBar({
   totalPassesCount,
 }) {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+    <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
       <button
         type="button"
         onClick={() => onSelectCategory("all")}
-        className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap flex items-center gap-1.5 ${
+        className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap flex items-center gap-1.5 border ${
           selectedCategory === "all"
-            ? "bg-emerald-500 text-zinc-950 shadow-sm shadow-emerald-500/20"
-            : "bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700/80 border border-zinc-700/50"
+            ? "bg-[#C8102E] text-white border-[#C8102E]"
+            : "bg-[#141416] text-[#8A8D93] hover:text-[#F4F4F5] border-[#27272A]"
         }`}
       >
         <span>All Categories</span>
         <span
-          className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
+          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums ${
             selectedCategory === "all"
-              ? "bg-zinc-950/20 text-zinc-950"
-              : "bg-zinc-700 text-zinc-400"
+              ? "bg-black/25 text-white"
+              : "bg-[#1E1E22] text-[#8A8D93]"
           }`}
         >
           {totalPassesCount}
@@ -46,18 +39,18 @@ export function CategoryFilterBar({
             key={cat.id ?? cat.name ?? idx}
             type="button"
             onClick={() => onSelectCategory(cat.id)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap flex items-center gap-1.5 border ${
               isSelected
-                ? "bg-emerald-500 text-zinc-950 shadow-sm shadow-emerald-500/20"
-                : "bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700/80 border border-zinc-700/50"
+                ? "bg-[#C8102E] text-white border-[#C8102E]"
+                : "bg-[#141416] text-[#8A8D93] hover:text-[#F4F4F5] border-[#27272A]"
             }`}
           >
             <span>{cat.name}</span>
             <span
-              className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
+              className={`px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums ${
                 isSelected
-                  ? "bg-zinc-950/20 text-zinc-950"
-                  : "bg-zinc-700 text-zinc-400"
+                  ? "bg-black/25 text-white"
+                  : "bg-[#1E1E22] text-[#8A8D93]"
               }`}
             >
               {cat.count}
@@ -68,5 +61,3 @@ export function CategoryFilterBar({
     </div>
   );
 }
-
-

@@ -87,4 +87,36 @@ describe('RegisterPage Component', () => {
       expect(mockShowToast).toHaveBeenCalled();
     });
   });
+
+  it('cancels pending completion and navigation if modal is dismissed before registration resolves', async () => {
+    let resolveRegister;
+    mockRegister.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveRegister = resolve;
+        })
+    );
+
+    render(
+      <BrowserRouter>
+        <RegisterPage />
+      </BrowserRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText(/First Name/i), { target: { value: 'John' } });
+    fireEvent.change(screen.getByLabelText(/Last Name/i), { target: { value: 'Doe' } });
+    fireEvent.change(screen.getByLabelText(/Email Address/i), { target: { value: 'john@example.com' } });
+    fireEvent.change(screen.getByLabelText(/^Password/i), { target: { value: 'Password@123' } });
+    fireEvent.click(screen.getByRole('button', { name: /Complete Registration/i }));
+
+    await waitFor(() => {
+      expect(mockRegister).toHaveBeenCalledTimes(1);
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Close authentication modal/i }));
+    resolveRegister({ firstName: 'John', role: 'member' });
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(mockShowToast).not.toHaveBeenCalled();
+  });
 });

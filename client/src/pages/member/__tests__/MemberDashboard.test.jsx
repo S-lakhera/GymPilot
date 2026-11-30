@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BrowserRouter } from "react-router-dom";
 import { MemberDashboard } from "../MemberDashboard.jsx";
 import { dashboardApi } from "../../../api/dashboardApi.js";
+import { attendanceApi } from "../../../api/attendanceApi.js";
 
 vi.mock("../../../hooks/useAuth.js", () => ({
   useAuth: () => ({
@@ -21,6 +22,12 @@ vi.mock("../../../hooks/useToast.js", () => ({
 vi.mock("../../../api/dashboardApi.js", () => ({
   dashboardApi: {
     getMemberDashboard: vi.fn(),
+  },
+}));
+
+vi.mock("../../../api/attendanceApi.js", () => ({
+  attendanceApi: {
+    getMyHistory: vi.fn(),
   },
 }));
 
@@ -101,6 +108,10 @@ const mockMultiPassData = {
 describe("MemberDashboard Component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    attendanceApi.getMyHistory.mockResolvedValue({
+      heatmap: [],
+      stats: { totalVisits: 0, visitsThisMonth: 0, currentStreak: 0 },
+    });
   });
 
   it("renders multiple active passes with nearest expiry as Hero card and independent category renewal logic", async () => {
@@ -113,7 +124,9 @@ describe("MemberDashboard Component", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Welcome, Sneha/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 1, name: /OWN THE FLOOR,\s*Sneha\./i })
+      ).toBeInTheDocument();
     });
 
     // Primary Pass in Hero Card
@@ -167,5 +180,71 @@ describe("MemberDashboard Component", () => {
 
     // Profile completeness is 100%, so banner should not be in document
     expect(screen.queryByText(/Profile Incomplete/i)).not.toBeInTheDocument();
+  });
+
+  it("renders kinetic welcome hero video, 3-column bento layout, GymForge watermark, and Forging Progress PR card", async () => {
+    dashboardApi.getMemberDashboard.mockResolvedValueOnce(mockMultiPassData);
+
+    render(
+      <BrowserRouter>
+        <MemberDashboard />
+      </BrowserRouter>
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { level: 1, name: /OWN THE FLOOR,\s*Sneha\./i })
+      ).toBeInTheDocument();
+    });
+
+    const container = screen.getByTestId("member-dashboard-container");
+    expect(container.className).toContain("max-w-[1440px]");
+
+    const heroVideo = screen.getByTestId("dashboard-hero-video");
+    expect(heroVideo).toBeInTheDocument();
+    expect(heroVideo).toHaveAttribute("src", "/media/dashboard-back.mp4");
+    expect(heroVideo.className).toContain("object-[55%_25%]");
+    expect(heroVideo.closest("section")?.className).toContain("lg:h-[85vh]");
+
+    expect(screen.getByText(/ATHLETE COMMAND CENTER/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/START YOUR STREAK/i)).toBeInTheDocument();
+    });
+    expect(
+      screen.getByText(/Your active pass is live, your streak is on the clock/i)
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Daily Activity Overview/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Refresh Data/i })).toBeInTheDocument();
+
+    // Card 1 watermark
+    expect(screen.getByText("GYMFORGE")).toBeInTheDocument();
+
+    // Card 3 Forging Progress visual & PR ticker
+    expect(screen.getByText("FORGING PROGRESS")).toBeInTheDocument();
+    expect(screen.getByText(/OVERLOAD: Progress isn’t given/i)).toBeInTheDocument();
+    expect(screen.getByText("160kg")).toBeInTheDocument();
+    expect(screen.getByText("110kg")).toBeInTheDocument();
+    expect(screen.getByText("145kg")).toBeInTheDocument();
+    expect(screen.getByAltText(/heavy barbell/i)).toHaveAttribute(
+      "src",
+      "/media/motivation-lift.jpg"
+    );
+  });
+
+  it("does not display START YOUR STREAK when attendance history fails to load", async () => {
+    dashboardApi.getMemberDashboard.mockResolvedValueOnce(mockMultiPassData);
+    attendanceApi.getMyHistory.mockRejectedValueOnce(new Error("Attendance service offline"));
+
+    render(
+      <BrowserRouter>
+        <MemberDashboard />
+      </BrowserRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/STREAK UNAVAILABLE/i)).toBeInTheDocument();
+    });
+
+    expect(screen.queryByText(/START YOUR STREAK/i)).not.toBeInTheDocument();
   });
 });

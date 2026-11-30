@@ -9,7 +9,6 @@ import { CategoryFormModal } from "../../components/plans/CategoryFormModal.jsx"
 
 /**
  * Admin Plans & Categories Workspace.
- * Dispatched under /plans for Administrators.
  */
 export function AdminPlanManagement() {
   const [activeTab, setActiveTab] = useState("plans");
@@ -40,12 +39,10 @@ export function AdminPlanManagement() {
 
   const [feedback, setFeedback] = useState(null);
 
-  // Plan modal
   const [isPlanModalOpen, setIsPlanModalOpen] = useState(false);
   const [planToEdit, setPlanToEdit] = useState(null);
   const [planModalError, setPlanModalError] = useState(null);
 
-  // Category modal
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [categoryToEdit, setCategoryToEdit] = useState(null);
   const [categoryModalError, setCategoryModalError] = useState(null);
@@ -130,18 +127,18 @@ export function AdminPlanManagement() {
   const currentError = activeTab === "plans" ? plansError : categoriesError;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="bg-[#141416] border border-[#27272A] border-l-4 border-l-[#C8102E] rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-accent/15 text-emerald-accent text-xs font-semibold uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#C8102E] text-[11px] font-bold uppercase tracking-wider mb-2">
             <Shield className="w-3.5 h-3.5" />
             Admin Operations
           </div>
-          <h1 className="text-2xl font-bold font-display text-text-primary">
-            Plan & Category Management
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5]">
+            Plan &amp; Category Management
           </h1>
-          <p className="text-xs text-text-secondary mt-1">
+          <p className="text-xs sm:text-sm text-[#8A8D93] mt-1">
             Configure workout categories, membership pricing tiers, and active status toggles.
           </p>
         </div>
@@ -155,7 +152,7 @@ export function AdminPlanManagement() {
                 setPlanToEdit(null);
                 setIsPlanModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-accent text-brand-dark hover:bg-emerald-dark transition-colors shadow-sm"
+              className="btn-primary text-xs px-4 py-2.5 gap-2"
             >
               <Plus className="w-4 h-4" />
               + Create Membership Plan
@@ -168,7 +165,7 @@ export function AdminPlanManagement() {
                 setCategoryToEdit(null);
                 setIsCategoryModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-accent text-brand-dark hover:bg-emerald-dark transition-colors shadow-sm"
+              className="btn-primary text-xs px-4 py-2.5 gap-2"
             >
               <Plus className="w-4 h-4" />
               + Create Workout Category
@@ -179,12 +176,18 @@ export function AdminPlanManagement() {
 
       {/* Feedback Alert */}
       {feedback && (
-        <div className="p-3.5 rounded-xl text-xs flex items-center justify-between border bg-emerald-500/10 border-emerald-500/20 text-emerald-300">
+        <div
+          className={`p-3.5 rounded-xl text-xs flex items-center justify-between border ${
+            feedback.type === "error"
+              ? "bg-rose-950/60 border-rose-500/30 text-rose-300"
+              : "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
+          }`}
+        >
           <span>{feedback.message}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-emerald-400 hover:text-emerald-200 font-bold ml-2"
+            className="font-bold ml-2 hover:opacity-75"
           >
             ×
           </button>
@@ -192,39 +195,41 @@ export function AdminPlanManagement() {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-workspace-border flex gap-4 text-xs font-semibold">
+      <div className="border-b border-[#27272A] flex gap-6 text-xs font-semibold">
         <button
           type="button"
           onClick={() => setActiveTab("plans")}
-          className={`pb-3 px-1 border-b-2 transition-all flex items-center gap-1.5 ${
+          className={`pb-3 px-1 border-b-2 transition-colors flex items-center gap-1.5 ${
             activeTab === "plans"
-              ? "border-emerald-accent text-emerald-accent"
-              : "border-transparent text-text-secondary hover:text-text-primary"
+              ? "border-[#C8102E] text-[#F4F4F5]"
+              : "border-transparent text-[#8A8D93] hover:text-[#F4F4F5]"
           }`}
         >
-          <Dumbbell className="w-4 h-4" /> Membership Plans ({plans.length})
+          <Dumbbell className={`w-4 h-4 ${activeTab === "plans" ? "text-[#C8102E]" : ""}`} />
+          Membership Plans ({plans.length})
         </button>
         <button
           type="button"
           onClick={() => setActiveTab("categories")}
-          className={`pb-3 px-1 border-b-2 transition-all flex items-center gap-1.5 ${
+          className={`pb-3 px-1 border-b-2 transition-colors flex items-center gap-1.5 ${
             activeTab === "categories"
-              ? "border-emerald-accent text-emerald-accent"
-              : "border-transparent text-text-secondary hover:text-text-primary"
+              ? "border-[#C8102E] text-[#F4F4F5]"
+              : "border-transparent text-[#8A8D93] hover:text-[#F4F4F5]"
           }`}
         >
-          <Layers className="w-4 h-4" /> Plan Categories ({categories.length})
+          <Layers className={`w-4 h-4 ${activeTab === "categories" ? "text-[#C8102E]" : ""}`} />
+          Plan Categories ({categories.length})
         </button>
       </div>
 
       {/* Error state with retry */}
       {currentError && !isLoading && (
-        <div className="p-4 rounded-xl border border-rose-500/20 bg-rose-500/10 text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-950/60 text-rose-300 text-xs flex items-center justify-between">
           <span>{currentError}</span>
           <button
             type="button"
             onClick={() => (activeTab === "plans" ? refetchPlans() : refetchCategories())}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E1E22] hover:bg-[#27272A] text-[#F4F4F5] border border-[#27272A] transition-colors"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Retry
@@ -234,8 +239,8 @@ export function AdminPlanManagement() {
 
       {/* Content */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center p-16 text-center text-text-secondary">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-accent mb-3" />
+        <div className="flex flex-col items-center justify-center p-16 text-center text-[#8A8D93]">
+          <Loader2 className="w-8 h-8 animate-spin text-[#C8102E] mb-3" />
           <p className="text-sm font-semibold">
             Loading membership plans...
           </p>

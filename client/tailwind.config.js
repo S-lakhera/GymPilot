@@ -7,56 +7,73 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand & Dark surfaces
-        brand: {
-          dark: '#0F172A',      // Primary dark (Slate 900)
-          surface: '#1E293B',   // Secondary dark (Slate 800)
-          border: '#334155',    // Dark border (Slate 700)
-          muted: '#475569',     // Muted dark (Slate 600)
+        // Noir Iron surface ladder
+        noir: {
+          950: '#0B0B0C', // Canvas Black
+          900: '#141416', // Elevated Surface (cards, modals, drawers)
+          800: '#1E1E22', // Interactive Surface (inputs, secondary buttons, row hovers)
+          700: '#27272A', // Crisp Hairline Border
         },
-        // Accents
+        // Cherry Crimson primary brand action color
+        cherry: {
+          DEFAULT: '#C8102E',
+          hover: '#E01536',
+        },
+        smoke: '#8A8D93',
+
+        // Unified dark semantic aliases (backwards-compatible with existing class names)
+        brand: {
+          dark: '#0B0B0C',
+          card: '#141416',
+          surface: '#1E1E22',
+          border: '#27272A',
+          muted: '#8A8D93',
+        },
+        // Accents (cherry + semantic emerald/lime preserved where needed)
         emerald: {
-          accent: '#34D399',    // Emerald accent for primary CTAs & badges
-          dark: '#10B981',      // Deep emerald hover
-          light: '#6EE7B7',     // Soft emerald highlight
+          accent: '#34D399',
+          dark: '#10B981',
+          light: '#6EE7B7',
         },
         lime: {
-          accent: '#A3E635',    // Lime accent for highlights & discounts
+          accent: '#A3E635',
           dark: '#84CC16',
         },
-        // Clean Workspace surfaces
+        // Unified Noir Iron workspace surfaces
         workspace: {
-          DEFAULT: '#F8FAFC',   // Light canvas background
-          card: '#FFFFFF',      // Card surface
-          border: '#E2E8F0',    // Card border
-          hover: '#F1F5F9',     // Hover background
+          DEFAULT: '#0B0B0C',
+          card: '#141416',
+          surface: '#1E1E22',
+          border: '#27272A',
+          hover: '#1E1E22',
         },
         // Typography tokens
         text: {
-          primary: '#0F172A',   // Slate 900
-          secondary: '#64748B', // Slate 500
-          muted: '#94A3B8',     // Slate 400
-          inverted: '#F8FAFC',  // Text on dark brand surfaces
+          primary: '#F4F4F5',
+          secondary: '#8A8D93',
+          muted: '#8A8D93',
+          inverted: '#F4F4F5',
         },
-        // Semantic statuses
+        // Semantic statuses (strictly separated from #C8102E)
         status: {
           success: '#10B981',
           warning: '#F59E0B',
-          danger: '#EF4444',
-          info: '#3B82F6',
+          danger: '#FB7185',
+          info: '#38BDF8',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        display: ['Barlow Condensed', 'Inter', 'sans-serif'],
       },
       borderRadius: {
-        'card': '0.75rem',     // 12px for cards
-        'pill': '9999px',      // Pills and tags
+        card: '0.75rem',
+        pill: '9999px',
       },
       boxShadow: {
-        'card': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05)',
-        'card-hover': '0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04)',
+        card: '0 0 0 1px rgba(39, 39, 42, 0.9)',
+        'card-hover': '0 0 0 1px rgba(63, 63, 70, 1)',
+        'cherry-glow': '0 0 24px rgba(200, 16, 46, 0.25)',
       },
     },
   },

@@ -106,4 +106,38 @@ describe('LoginPage Component', () => {
       expect(mockShowToast).toHaveBeenCalled();
     });
   });
+
+  it('cancels pending completion and navigation if modal is dismissed before login resolves', async () => {
+    let resolveLogin;
+    mockLogin.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveLogin = resolve;
+        })
+    );
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText(/Email Address/i), {
+      target: { value: 'admin@gympilot.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Password/i), {
+      target: { value: 'Password@123' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Sign In/i }));
+
+    await waitFor(() => {
+      expect(mockLogin).toHaveBeenCalledTimes(1);
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Close authentication modal/i }));
+    resolveLogin({ firstName: 'TestAdmin', role: 'admin' });
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(mockShowToast).not.toHaveBeenCalled();
+  });
 });

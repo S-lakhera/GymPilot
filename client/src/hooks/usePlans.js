@@ -50,20 +50,31 @@ export function usePlans(initialCategoryId = "all") {
 
     try {
       const config = { signal: controller.signal };
-      const [plansData, categoriesData] = await Promise.all([
+      const [plansResult, categoriesResult] = await Promise.allSettled([
         planApi.listPlans({ isActive: true }, config),
         categoryApi.listCategories({ includeInactive: false }, config),
       ]);
 
       if (
-        isMountedRef.current &&
-        sequence === requestSequenceRef.current &&
-        !controller.signal.aborted
+        !isMountedRef.current ||
+        sequence !== requestSequenceRef.current ||
+        controller.signal.aborted
       ) {
-        setPlans(plansData);
-        setCategories(categoriesData);
+        return;
+      }
+
+      if (plansResult.status === "fulfilled") {
+        setPlans(plansResult.value);
         hasLoadedRef.current = true;
         setError(null);
+      } else {
+        setError(plansResult.reason);
+      }
+
+      if (categoriesResult.status === "fulfilled") {
+        setCategories(categoriesResult.value);
+      } else {
+        setCategories([]);
       }
     } catch (err) {
       if (
@@ -104,7 +115,10 @@ export function usePlans(initialCategoryId = "all") {
       return plans;
     }
     return plans.filter(
-      (p) => String(p.category_id) === String(selectedCategoryId),
+      // API normalises DB snake_case → camelCase (categoryId); also guard
+      // against raw snake_case shapes so the hook is robust either way.
+      (p) =>
+        String(p.categoryId ?? p.category_id) === String(selectedCategoryId),
     );
   }, [plans, selectedCategoryId]);
 

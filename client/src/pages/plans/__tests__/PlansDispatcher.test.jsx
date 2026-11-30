@@ -68,7 +68,11 @@ describe("PlansDispatcher Component", () => {
     );
 
     expect(
-      await screen.findByText(/Plan Catalog & Renewals/i, {}, { timeout: 10000 }),
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: /Plan Catalog & Renewals/i },
+        { timeout: 10000 },
+      ),
     ).toBeInTheDocument();
   });
 

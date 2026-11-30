@@ -164,7 +164,7 @@ export function MemberDetailDrawer({
     >
       {/* 1. Backdrop: only covers below the navbar (top-16), doesn't blur navbar */}
       <div
-        className="fixed top-16 inset-x-0 bottom-0 bg-zinc-950/60 backdrop-blur-[2px] animate-fade-in pointer-events-auto"
+        className="fixed top-16 inset-x-0 bottom-0 bg-black/70 backdrop-blur-[2px] animate-fade-in pointer-events-auto"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -173,13 +173,13 @@ export function MemberDetailDrawer({
       <aside
         ref={drawerRef}
         tabIndex={-1}
-        className="fixed top-16 bottom-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 shadow-2xl flex flex-col justify-between focus:outline-none animate-drawer-slide-right pointer-events-auto z-50"
+        className="fixed top-16 bottom-0 right-0 w-full max-w-md bg-[#141416] border-l border-[#27272A] shadow-2xl flex flex-col justify-between focus:outline-none animate-drawer-slide-right pointer-events-auto z-50"
       >
         {/* Header */}
-        <div className="p-6 border-b border-zinc-800 flex items-start justify-between flex-shrink-0">
+        <div className="p-6 border-b border-[#27272A] flex items-start justify-between flex-shrink-0">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5]">
                   Member Profile
                 </span>
                 <span
@@ -199,11 +199,11 @@ export function MemberDetailDrawer({
               </div>
               <h2
                 id="member-drawer-title"
-                className="text-xl font-bold text-zinc-100 font-heading"
+                className="text-xl font-bold text-[#F4F4F5] font-display uppercase tracking-normal"
               >
                 {member.firstName || member.first_name} {member.lastName || member.last_name}
               </h2>
-              <p className="text-xs text-zinc-400 font-mono mt-0.5">
+              <p className="text-xs text-[#8A8D93] font-mono mt-0.5">
                 ID #{member.id} • {member.email}
               </p>
             </div>
@@ -211,7 +211,7 @@ export function MemberDetailDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="text-zinc-400 hover:text-zinc-200 p-2 rounded-lg hover:bg-zinc-800 text-lg leading-none"
+              className="text-[#8A8D93] hover:text-[#F4F4F5] p-2 rounded-lg hover:bg-[#1E1E22] text-lg leading-none"
               aria-label="Close drawer"
             >
               ×
@@ -221,8 +221,8 @@ export function MemberDetailDrawer({
           {/* Drawer Body */}
           <div className="p-6 overflow-y-auto space-y-6 flex-1 text-xs no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {loading && (
-              <div className="text-center py-6 text-zinc-500">
-                <div className="w-6 h-6 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin mx-auto mb-2" />
+              <div className="text-center py-6 text-[#8A8D93]">
+                <div className="w-6 h-6 border-2 border-[#C8102E]/20 border-t-[#C8102E] rounded-full animate-spin mx-auto mb-2" />
                 Updating details...
               </div>
             )}
@@ -234,20 +234,20 @@ export function MemberDetailDrawer({
             )}
 
             {/* Contact Details Card */}
-            <div className="space-y-3 bg-zinc-950/60 p-4 rounded-xl border border-zinc-800">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <div className="space-y-3 bg-[#1E1E22] p-4 rounded-xl border border-[#27272A]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8A8D93]">
                 Contact & Account Details
               </h3>
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <span className="text-zinc-500 block">Phone</span>
-                  <span className="text-zinc-200 font-medium font-mono">
+                  <span className="text-[#8A8D93] block">Phone</span>
+                  <span className="text-[#F4F4F5] font-medium font-mono">
                     {member.phone || "—"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500 block">Registered On</span>
-                  <span className="text-zinc-200 font-medium">
+                  <span className="text-[#8A8D93] block">Registered On</span>
+                  <span className="text-[#F4F4F5] font-medium">
                     {formatDate(member.createdAt || member.created_at)}
                   </span>
                 </div>
@@ -255,32 +255,32 @@ export function MemberDetailDrawer({
             </div>
 
             {/* Profile & Health Information */}
-            <div className="space-y-3 bg-zinc-950/60 p-4 rounded-xl border border-zinc-800">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <div className="space-y-3 bg-[#1E1E22] p-4 rounded-xl border border-[#27272A]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8A8D93]">
                 Personal & Medical Info
               </h3>
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <span className="text-zinc-500 block">Date of Birth</span>
-                  <span className="text-zinc-200 font-medium">
+                  <span className="text-[#8A8D93] block">Date of Birth</span>
+                  <span className="text-[#F4F4F5] font-medium">
                     {dob ? formatDate(dob) : "—"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500 block">Gender</span>
-                  <span className="text-zinc-200 font-medium capitalize">
+                  <span className="text-[#8A8D93] block">Gender</span>
+                  <span className="text-[#F4F4F5] font-medium capitalize">
                     {gender || "—"}
                   </span>
                 </div>
-                <div className="col-span-2 border-t border-zinc-800 pt-2">
-                  <span className="text-zinc-500 block">Emergency Contact</span>
-                  <span className="text-zinc-200 font-medium">
+                <div className="col-span-2 border-t border-[#27272A] pt-2">
+                  <span className="text-[#8A8D93] block">Emergency Contact</span>
+                  <span className="text-[#F4F4F5] font-medium">
                     {emergencyName ? `${emergencyName} (${emergencyPhone || "No phone"})` : "Not provided"}
                   </span>
                 </div>
-                <div className="col-span-2 border-t border-zinc-800 pt-2">
-                  <span className="text-zinc-500 block">Medical & Health Notes</span>
-                  <span className="text-zinc-300 italic">
+                <div className="col-span-2 border-t border-[#27272A] pt-2">
+                  <span className="text-[#8A8D93] block">Medical & Health Notes</span>
+                  <span className="text-[#A1A1AA] italic">
                     {health || "No health conditions reported."}
                   </span>
                 </div>
@@ -290,17 +290,17 @@ export function MemberDetailDrawer({
             {/* Membership Passes History */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8A8D93]">
                   Membership Passes ({memberPasses.length})
                 </h3>
               </div>
 
               {loadingPasses ? (
-                <div className="py-4 text-center text-zinc-500 text-xs">
+                <div className="py-4 text-center text-[#8A8D93] text-xs">
                   Loading member passes...
                 </div>
               ) : memberPasses.length === 0 ? (
-                <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/40 text-center text-zinc-500 text-xs">
+                <div className="p-4 rounded-xl border border-[#27272A] bg-[#1E1E22] text-center text-[#8A8D93] text-xs">
                   No subscriptions or passes found for this member.
                 </div>
               ) : (
@@ -308,13 +308,13 @@ export function MemberDetailDrawer({
                   {memberPasses.map((pass) => (
                     <div
                       key={pass.id}
-                      className="p-3 rounded-lg border border-zinc-800 bg-zinc-950/50 flex items-center justify-between"
+                      className="p-3 rounded-lg border border-[#27272A] bg-[#1E1E22] flex items-center justify-between"
                     >
                       <div>
-                        <div className="font-semibold text-zinc-200">
+                        <div className="font-semibold text-[#F4F4F5]">
                           {pass.plan_name}
                         </div>
-                        <div className="text-[10px] text-zinc-400">
+                        <div className="text-[10px] text-[#8A8D93]">
                           {formatDate(pass.start_date)} – {formatDate(pass.end_date)}
                         </div>
                       </div>
@@ -325,12 +325,12 @@ export function MemberDetailDrawer({
                               ? "bg-emerald-500/10 text-emerald-400"
                               : pass.status === "queued"
                               ? "bg-amber-500/10 text-amber-400"
-                              : "bg-zinc-800 text-zinc-400"
+                              : "bg-[#141416] text-[#8A8D93]"
                           }`}
                         >
                           {pass.status}
                         </span>
-                        <div className="text-[11px] font-medium text-zinc-300 mt-0.5">
+                        <div className="text-[11px] font-medium text-[#F4F4F5] mt-0.5">
                           {formatCurrency(pass.price_paid ?? pass.final_amount)}
                         </div>
                       </div>
@@ -342,11 +342,11 @@ export function MemberDetailDrawer({
           </div>
 
         {/* Footer Action */}
-        <div className="p-6 border-t border-zinc-800 bg-zinc-950/40 flex items-center justify-between gap-3 flex-shrink-0">
+        <div className="p-6 border-t border-[#27272A] bg-[#0B0B0C]/60 flex items-center justify-between gap-3 flex-shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
+            className="px-4 py-2 rounded-lg text-xs font-medium text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
           >
             Close
           </button>
@@ -357,7 +357,7 @@ export function MemberDetailDrawer({
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
               isActive
                 ? "bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30"
-                : "bg-emerald-500 hover:bg-emerald-400 text-zinc-950"
+                : "bg-[#C8102E] hover:bg-[#E01536] text-white"
             }`}
           >
             {isActive ? "Deactivate Account" : "Reactivate Account"}

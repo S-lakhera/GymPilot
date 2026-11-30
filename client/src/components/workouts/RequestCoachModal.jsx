@@ -130,36 +130,36 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="relative w-full max-w-2xl bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 my-8 focus:outline-none"
+        className="relative w-full max-w-2xl bg-[#141416] border border-[#27272A] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 my-8 focus:outline-none"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="request-coach-title"
       >
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-brand-border">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#27272A]">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#E01536] uppercase tracking-widest mb-1">
               <Sparkles className="w-3.5 h-3.5" />
               1-on-1 Personal Coaching
             </div>
-            <h2 id="request-coach-title" className="text-lg sm:text-xl font-bold text-text-inverted">
+            <h2 id="request-coach-title" className="font-display text-xl sm:text-2xl font-bold uppercase tracking-normal text-[#F4F4F5]">
               Connect With a Personal Coach
             </h2>
-            <p className="text-xs text-text-muted mt-0.5">
+            <p className="text-xs text-[#8A8D93] mt-0.5">
               Select an elite certified trainer to build your customized training program and hold you accountable.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-inverted hover:bg-brand-dark/50 transition-colors"
+            className="p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -168,8 +168,8 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
 
         {/* Content Body */}
         {isLoading ? (
-          <div className="py-16 text-center text-text-muted space-y-3">
-            <Loader2 className="w-7 h-7 animate-spin mx-auto text-emerald-400" />
+          <div className="py-16 text-center text-[#8A8D93] space-y-3">
+            <Loader2 className="w-7 h-7 animate-spin mx-auto text-[#C8102E]" />
             <p className="text-xs">Loading available coaches...</p>
           </div>
         ) : fetchError ? (
@@ -180,14 +180,14 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
         ) : selectedTrainer ? (
           /* STEP 2: Selected Coach Confirmation & Notes */
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="p-4 rounded-xl bg-brand-dark/50 border border-brand-border flex items-center justify-between gap-3">
+            <div className="p-4 rounded-xl bg-[#1E1E22] border border-[#27272A] flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-lg shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/30 flex items-center justify-center text-[#E01536] font-bold text-lg shrink-0">
                   {(selectedTrainer.fullName || selectedTrainer.first_name || 'C')[0]?.toUpperCase()}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-text-inverted">
+                    <h3 className="text-sm font-bold text-[#F4F4F5]">
                       {selectedTrainer.fullName || `${selectedTrainer.first_name || ''} ${selectedTrainer.last_name || ''}`.trim()}
                     </h3>
                     <span
@@ -200,7 +200,7 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                       {selectedTrainer.gender === 'female' ? 'Female' : 'Male'}
                     </span>
                   </div>
-                  <p className="text-xs text-emerald-400 mt-0.5">
+                  <p className="text-xs text-[#E01536] mt-0.5">
                     {selectedTrainer.specialization || 'Certified Coach'}
                   </p>
                 </div>
@@ -208,14 +208,14 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
               <button
                 type="button"
                 onClick={() => setSelectedTrainer(null)}
-                className="text-xs text-text-muted hover:text-emerald-400 underline underline-offset-2 transition-colors"
+                className="text-xs text-[#8A8D93] hover:text-[#E01536] underline underline-offset-2 transition-colors"
               >
                 Change Coach
               </button>
             </div>
 
             <div>
-              <label htmlFor="coach-notes" className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">
+              <label htmlFor="coach-notes" className="block text-xs font-semibold text-[#8A8D93] uppercase tracking-wider mb-1.5">
                 Training Goals & Preferences (Optional)
               </label>
               <textarea
@@ -224,27 +224,27 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g., Focus on strength & hypertrophy, recover from shoulder injury, prepare for 5k run..."
                 rows={3}
-                className="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-text-inverted placeholder:text-text-muted focus:outline-none focus:border-emerald-500/60 transition-colors"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E] transition-colors"
               />
             </div>
 
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2 text-xs text-emerald-300">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-3 rounded-xl bg-[#1E1E22] border border-[#27272A] flex items-center gap-2 text-xs text-[#A1A1AA]">
+              <ShieldCheck className="w-4 h-4 text-[#E01536] shrink-0" />
               <span>Requires an active gym pass. Once submitted, the gym desk reviews and activates your assignment.</span>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-brand-border">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#27272A]">
               <button
                 type="button"
                 onClick={() => setSelectedTrainer(null)}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-text-muted hover:text-text-inverted hover:bg-brand-dark/50 transition-colors"
+                className="px-4 py-2 rounded-lg text-xs font-medium text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors"
               >
                 Back
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors shadow-lg shadow-emerald-500/20 flex items-center gap-2 disabled:opacity-50"
+                className="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-lg shadow-[#C8102E]/25 flex items-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
@@ -265,17 +265,17 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
           <div className="space-y-4">
             {/* Filter Tabs */}
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-text-muted">
+              <span className="text-xs text-[#8A8D93]">
                 {filteredTrainers.length} Certified {filteredTrainers.length === 1 ? 'Coach' : 'Coaches'} Available
               </span>
-              <div className="flex items-center gap-1 p-1 bg-brand-dark/60 border border-brand-border rounded-lg text-xs">
+              <div className="flex items-center gap-1 p-1 bg-[#1E1E22] border border-[#27272A] rounded-lg text-xs">
                 <button
                   type="button"
                   onClick={() => setGenderFilter('ALL')}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     genderFilter === 'ALL'
-                      ? 'bg-emerald-500 text-slate-950 font-semibold'
-                      : 'text-text-muted hover:text-text-inverted'
+                      ? 'bg-[#C8102E] text-white font-semibold'
+                      : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                   }`}
                 >
                   All
@@ -285,8 +285,8 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                   onClick={() => setGenderFilter('male')}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     genderFilter === 'male'
-                      ? 'bg-sky-500 text-slate-950 font-semibold'
-                      : 'text-text-muted hover:text-text-inverted'
+                      ? 'bg-sky-500 text-[#0B0B0C] font-semibold'
+                      : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                   }`}
                 >
                   Male
@@ -296,8 +296,8 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                   onClick={() => setGenderFilter('female')}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     genderFilter === 'female'
-                      ? 'bg-fuchsia-500 text-slate-950 font-semibold'
-                      : 'text-text-muted hover:text-text-inverted'
+                      ? 'bg-fuchsia-500 text-[#0B0B0C] font-semibold'
+                      : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                   }`}
                 >
                   Female
@@ -308,7 +308,7 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
             {/* Coaches List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1">
               {filteredTrainers.length === 0 ? (
-                <div className="col-span-full p-8 text-center text-text-muted text-xs">
+                <div className="col-span-full p-8 text-center text-[#8A8D93] text-xs">
                   No coaches match the selected filter.
                 </div>
               ) : (
@@ -328,19 +328,19 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                   return (
                     <div
                       key={coachId}
-                      className="p-3.5 rounded-xl bg-brand-dark/40 border border-brand-border flex flex-col justify-between gap-3 hover:border-emerald-500/40 transition-colors"
+                      className="p-3.5 rounded-xl bg-[#1E1E22] border border-[#27272A] flex flex-col justify-between gap-3 hover:border-[#C8102E]/45 transition-colors"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-sm shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-[#C8102E]/15 border border-[#C8102E]/30 flex items-center justify-center text-[#E01536] font-bold text-sm shrink-0">
                               {fullName[0]?.toUpperCase()}
                             </div>
                             <div className="min-w-0">
-                              <h4 className="text-xs font-bold text-text-inverted truncate">
+                              <h4 className="text-xs font-bold text-[#F4F4F5] truncate">
                                 {fullName}
                               </h4>
-                              <p className="text-[11px] text-emerald-400 font-medium truncate">
+                              <p className="text-[11px] text-[#E01536] font-medium truncate">
                                 {coach.specialization || 'Certified Coach'}
                               </p>
                             </div>
@@ -357,7 +357,7 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                         </div>
 
                         {coach.experienceYears !== undefined && (
-                          <div className="flex items-center gap-1 text-[11px] text-text-muted mt-2">
+                          <div className="flex items-center gap-1 text-[11px] text-[#8A8D93] mt-2">
                             <Clock className="w-3 h-3" />
                             <span>{coach.experienceYears} Years Experience</span>
                           </div>
@@ -368,10 +368,10 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
                         type="button"
                         onClick={() => setSelectedTrainer(coach)}
                         disabled={isAtCapacity}
-                        className="w-full py-1.5 px-3 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-medium text-xs transition-colors flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="w-full py-1.5 px-3 rounded-lg bg-[#C8102E]/15 hover:bg-[#C8102E]/25 border border-[#C8102E]/35 text-[#F4F4F5] font-medium text-xs transition-colors flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         <span>Select Coach</span>
-                        <ChevronRight className="w-3 h-3" />
+                        <ChevronRight className="w-3 h-3 text-[#E01536]" />
                       </button>
                     </div>
                   );

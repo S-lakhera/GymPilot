@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  path_filters:
+    # Media, icons, and static public assets
+    - "!client/public/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.webp"
+    - "!**/*.svg"
+    - "!**/*.mp4"
+
+    # Lockfiles, docs, and minimal config/entry files
+    - "!**/package-lock.json"
+    - "!client/package.json"
+    - "!client/index.html"
+    - "!client/vite.config.js"
+    - "!design.md"
+    - "!context.md"
+
+    # Tests and test setup
+    - "!**/__tests__/**"
+    - "!**/*.test.*"
+    - "!client/src/setupTests.js"
+
+    # Small / lightly-touched UI primitives, shells, and profile/PWA forms
+    - "!client/src/components/ui/**"
+    - "!client/src/components/pwa/**"
+    - "!client/src/components/common/SplashLoader.jsx"
+    - "!client/src/routes/**"
+    - "!client/src/pages/profile/**"
+    - "!client/src/pages/FeaturePlaceholderShell.jsx"
+    - "!client/src/pages/trainer/TrainerScheduleShell.jsx"
+    - "!client/src/hooks/usePlans.js"
+chat:
+  auto_reply: true

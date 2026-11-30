@@ -257,18 +257,18 @@ export function AdminAttendancePage() {
 
   if (error && !data) {
     return (
-      <div className="max-w-4xl mx-auto my-12 p-8 rounded-2xl bg-brand-surface border border-rose-500/30 text-center space-y-4">
+      <div className="max-w-4xl mx-auto my-12 p-8 rounded-2xl bg-[#141416] border border-rose-500/30 text-center space-y-4">
         <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-400 mx-auto flex items-center justify-center">
           <AlertTriangle className="w-6 h-6" />
         </div>
-        <h2 className="text-xl font-bold text-text-inverted">Failed to Load Attendance Overview</h2>
-        <p className="text-xs text-text-muted max-w-md mx-auto">
+        <h2 className="text-xl font-bold text-[#F4F4F5]">Failed to Load Attendance Overview</h2>
+        <p className="text-xs text-[#8A8D93] max-w-md mx-auto">
           {error}
         </p>
         <button
           type="button"
           onClick={() => refresh()}
-          className="btn-primary text-xs py-2 px-5 inline-flex items-center gap-1.5"
+          className="rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs py-2 px-5 inline-flex items-center gap-1.5 transition-colors shadow-lg shadow-[#C8102E]/25"
         >
           <RefreshCw className="w-3.5 h-3.5" /> Retry
         </button>
@@ -277,7 +277,7 @@ export function AdminAttendancePage() {
   }
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {error && data && (
         <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs flex items-center justify-between">
           <span className="flex items-center gap-2">
@@ -297,7 +297,7 @@ export function AdminAttendancePage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-text-inverted tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-normal">
               Attendance & Check-In Desk
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
@@ -305,7 +305,7 @@ export function AdminAttendancePage() {
               Live Desk
             </span>
           </div>
-          <p className="text-text-muted text-xs sm:text-sm mt-1">
+          <p className="text-[#8A8D93] text-xs sm:text-sm mt-1">
             Real-time floor occupancy, rapid member check-in, and daily attendance logs.
           </p>
         </div>
@@ -314,7 +314,7 @@ export function AdminAttendancePage() {
           type="button"
           onClick={() => refresh()}
           disabled={isLoading || isMutating}
-          className="px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border text-text-inverted text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-brand-surface/80 transition-colors self-start sm:self-auto disabled:opacity-60"
+          className="px-3.5 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#27272A] hover:border-[#C8102E]/40 transition-colors self-start sm:self-auto disabled:opacity-60"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           Refresh
@@ -324,9 +324,9 @@ export function AdminAttendancePage() {
       {/* 4 Core Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Currently In Gym */}
-        <div className="p-5 rounded-2xl bg-brand-surface border border-brand-border shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#27272A] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-text-muted text-xs font-medium uppercase tracking-wider">
+            <span className="text-[#8A8D93] text-xs font-medium uppercase tracking-wider">
               Currently in Gym
             </span>
             <div className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
@@ -335,7 +335,7 @@ export function AdminAttendancePage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold text-text-inverted tracking-tight">
+            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-normal">
               {stats.currentlyInGym}
             </div>
             <p className="text-xs text-emerald-400/90 font-medium mt-1 flex items-center gap-1">
@@ -345,52 +345,52 @@ export function AdminAttendancePage() {
         </div>
 
         {/* Card 2: Total Visits Today */}
-        <div className="p-5 rounded-2xl bg-brand-surface border border-brand-border shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#27272A] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-text-muted text-xs font-medium uppercase tracking-wider">
+            <span className="text-[#8A8D93] text-xs font-medium uppercase tracking-wider">
               Total Visits Today
             </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold text-text-inverted tracking-tight">
+            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-normal">
               {stats.totalVisitsToday}
             </div>
-            <p className="text-xs text-text-muted mt-1">
+            <p className="text-xs text-[#8A8D93] mt-1">
               Total member check-ins recorded
             </p>
           </div>
         </div>
 
         {/* Card 3: Completed Visits Today */}
-        <div className="p-5 rounded-2xl bg-brand-surface border border-brand-border shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#27272A] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-text-muted text-xs font-medium uppercase tracking-wider">
+            <span className="text-[#8A8D93] text-xs font-medium uppercase tracking-wider">
               Completed Visits
             </span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-xl bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4 text-[#E01536]" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold text-text-inverted tracking-tight">
+            <div className="text-3xl font-extrabold font-display text-[#F4F4F5] tracking-normal">
               {stats.completedVisitsToday}
             </div>
-            <p className="text-xs text-text-muted mt-1">
+            <p className="text-xs text-[#8A8D93] mt-1">
               Sessions checked out with duration
             </p>
           </div>
         </div>
 
         {/* Card 4: 7-Day Trend Chart */}
-        <div className="p-4 rounded-2xl bg-brand-surface border border-brand-border shadow-sm flex flex-col justify-between">
+        <div className="p-4 rounded-2xl bg-[#141416] border border-[#27272A] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-text-muted text-xs font-medium uppercase tracking-wider">
+            <span className="text-[#8A8D93] text-xs font-medium uppercase tracking-wider">
               7-Day Trend
             </span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+            <TrendingUp className="w-4 h-4 text-[#E01536]" />
           </div>
           <div className="h-16 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -400,17 +400,17 @@ export function AdminAttendancePage() {
                   content={({ active, payload }) => {
                     if (active && payload && payload.length) {
                       return (
-                        <div className="bg-gray-900 border border-gray-700 px-2 py-1 rounded text-[11px] text-white shadow-lg">
+                        <div className="bg-[#141416] border border-[#27272A] px-2 py-1 rounded text-[11px] text-[#F4F4F5] shadow-lg">
                           <p className="font-semibold">{payload[0].payload.day}</p>
-                          <p className="text-emerald-400">{payload[0].value} visits</p>
+                          <p className="text-[#E01536]">{payload[0].value} visits</p>
                         </div>
                       );
                     }
                     return null;
                   }}
                 />
-                <Bar dataKey="count" fill="#10b981" radius={[3, 3, 0, 0]} />
-                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <Bar dataKey="count" fill="#C8102E" radius={[3, 3, 0, 0]} />
+                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#8A8D93' }} axisLine={false} tickLine={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -418,19 +418,19 @@ export function AdminAttendancePage() {
       </div>
 
       {/* Quick Check-In Desk Bar */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-brand-surface to-brand-surface/90 border border-brand-border shadow-sm">
+      <div className="p-5 rounded-2xl bg-[#141416] border border-[#27272A] shadow-sm">
         <div className="max-w-2xl">
-          <h2 className="text-base font-bold text-text-inverted flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-emerald-400" />
+          <h2 className="text-base font-bold text-[#F4F4F5] flex items-center gap-2">
+            <UserCheck className="w-5 h-5 text-[#E01536]" />
             Quick Member Check-In Desk
           </h2>
-          <p className="text-xs text-text-muted mt-1">
+          <p className="text-xs text-[#8A8D93] mt-1">
             Search any registered member by name, email, or phone to mark them present instantly.
           </p>
 
           <div ref={searchContainerRef} className="relative mt-3">
             <div className="relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8D93]" />
               <input
                 type="text"
                 value={searchMemberQuery}
@@ -439,13 +439,13 @@ export function AdminAttendancePage() {
                   if (memberSuggestions.length > 0) setShowSuggestions(true);
                 }}
                 placeholder="Type member name, email or phone (e.g. Rahul, Priya)..."
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-gray-950/60 border border-brand-border text-text-inverted placeholder:text-text-muted/60 text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] placeholder:text-[#8A8D93]/70 text-sm focus:outline-none focus:border-[#C8102E] transition-colors"
               />
               {searchMemberQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchMemberQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-inverted"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8D93] hover:text-[#F4F4F5]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -454,30 +454,30 @@ export function AdminAttendancePage() {
 
             {/* Suggestions Dropdown */}
             {showSuggestions && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-gray-900 border border-brand-border rounded-xl shadow-2xl overflow-hidden z-30 max-h-72 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-2 bg-[#141416] border border-[#27272A] rounded-xl shadow-2xl overflow-hidden z-30 max-h-72 overflow-y-auto">
                 {isSearchingMembers ? (
-                  <div className="p-4 text-center text-xs text-text-muted flex items-center justify-center gap-2">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  <div className="p-4 text-center text-xs text-[#8A8D93] flex items-center justify-center gap-2">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
                     Searching members...
                   </div>
                 ) : memberSuggestions.length === 0 ? (
-                  <div className="p-4 text-center text-xs text-text-muted">
+                  <div className="p-4 text-center text-xs text-[#8A8D93]">
                     No active members matching &quot;{searchMemberQuery}&quot;
                   </div>
                 ) : (
-                  <div className="divide-y divide-gray-800">
+                  <div className="divide-y divide-[#27272A]">
                     {memberSuggestions.map((m) => (
                       <div
                         key={m.id}
-                        className="p-3.5 flex items-center justify-between hover:bg-gray-800/60 transition-colors"
+                        className="p-3.5 flex items-center justify-between hover:bg-[#1E1E22] transition-colors"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center">
+                          <div className="w-8 h-8 rounded-full bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] font-bold text-xs flex items-center justify-center">
                             {m.firstName?.[0] || 'M'}
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-semibold text-text-inverted">
+                              <span className="text-sm font-semibold text-[#F4F4F5]">
                                 {m.name}
                               </span>
                               {m.hasActivePass ? (
@@ -491,7 +491,7 @@ export function AdminAttendancePage() {
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-text-muted mt-0.5">
+                            <p className="text-xs text-[#8A8D93] mt-0.5">
                               {m.email} {m.phone ? `• ${m.phone}` : ''}
                             </p>
                           </div>
@@ -508,7 +508,7 @@ export function AdminAttendancePage() {
                               type="button"
                               onClick={() => handleInitiateCheckIn(m)}
                               disabled={isMutating}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors shadow-sm disabled:opacity-60 inline-flex items-center gap-1"
+                              className="px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold transition-colors shadow-sm disabled:opacity-60 inline-flex items-center gap-1"
                             >
                               <UserCheck className="w-3.5 h-3.5" />
                               Mark Present
@@ -526,33 +526,33 @@ export function AdminAttendancePage() {
       </div>
 
       {/* Currently in Gym Live Roster */}
-      <div className="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden shadow-sm">
-        <div className="p-5 border-b border-brand-border flex items-center justify-between">
+      <div className="bg-[#141416] border border-[#27272A] rounded-2xl overflow-hidden shadow-sm">
+        <div className="p-5 border-b border-[#27272A] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-base font-bold text-text-inverted">
+            <h2 className="text-base font-bold text-[#F4F4F5]">
               Currently on the Gym Floor
             </h2>
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">
               {currentlyInGym.length} Active
             </span>
           </div>
-          <span className="text-xs text-text-muted hidden sm:inline">
+          <span className="text-xs text-[#8A8D93] hidden sm:inline">
             Click &quot;Check Out&quot; when member leaves
           </span>
         </div>
 
         {currentlyInGym.length === 0 ? (
-          <div className="p-8 text-center text-text-muted">
-            <Clock className="w-8 h-8 text-text-muted/40 mx-auto mb-2" />
-            <p className="text-sm font-medium">No members currently checked in.</p>
-            <p className="text-xs text-text-muted/70 mt-1">
+          <div className="p-8 text-center text-[#8A8D93]">
+            <Clock className="w-8 h-8 text-[#8A8D93]/40 mx-auto mb-2" />
+            <p className="text-sm font-medium text-[#F4F4F5]">No members currently checked in.</p>
+            <p className="text-xs text-[#8A8D93] mt-1">
               Use the check-in search desk above to record new member entries.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gray-950/40 text-text-muted border-b border-brand-border uppercase font-medium text-[11px] tracking-wider">
+              <thead className="bg-[#1E1E22] text-[#8A8D93] border-b border-[#27272A] uppercase font-medium text-[11px] tracking-wider">
                 <tr>
                   <th className="py-3 px-4">Member</th>
                   <th className="py-3 px-4">Check-In Time</th>
@@ -562,16 +562,16 @@ export function AdminAttendancePage() {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-800/60">
+              <tbody className="divide-y divide-[#27272A]">
                 {currentlyInGym.map((item) => (
-                  <tr key={item.id} className="hover:bg-gray-800/30 transition-colors">
+                  <tr key={item.id} className="hover:bg-[#1E1E22]/60 transition-colors">
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-text-inverted text-sm">
+                      <div className="font-semibold text-[#F4F4F5] text-sm">
                         {item.member_first_name} {item.member_last_name}
                       </div>
-                      <div className="text-text-muted text-[11px]">{item.member_email}</div>
+                      <div className="text-[#8A8D93] text-[11px]">{item.member_email}</div>
                     </td>
-                    <td className="py-3 px-4 text-text-inverted font-mono">
+                    <td className="py-3 px-4 text-[#F4F4F5] font-mono">
                       {formatTime(item.check_in_time)}
                     </td>
                     <td className="py-3 px-4">
@@ -591,7 +591,7 @@ export function AdminAttendancePage() {
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-text-muted max-w-xs truncate" title={item.notes || ''}>
+                    <td className="py-3 px-4 text-[#8A8D93] max-w-xs truncate" title={item.notes || ''}>
                       {item.notes || '—'}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -599,7 +599,7 @@ export function AdminAttendancePage() {
                         type="button"
                         onClick={() => checkOut(item.id)}
                         disabled={isMutating}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors inline-flex items-center gap-1 disabled:opacity-60"
+                        className="px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors inline-flex items-center gap-1 disabled:opacity-60"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                         Check Out
@@ -614,20 +614,20 @@ export function AdminAttendancePage() {
       </div>
 
       {/* Attendance History & Logs Table */}
-      <div className="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden shadow-sm">
-        <div className="p-5 border-b border-brand-border space-y-4">
+      <div className="bg-[#141416] border border-[#27272A] rounded-2xl overflow-hidden shadow-sm">
+        <div className="p-5 border-b border-[#27272A] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-text-inverted">
+              <h2 className="text-base font-bold text-[#F4F4F5]">
                 Attendance History & Logs
               </h2>
-              <p className="text-xs text-text-muted mt-0.5">
+              <p className="text-xs text-[#8A8D93] mt-0.5">
                 Complete historical audit of gym visits, duration, and staff entries.
               </p>
             </div>
 
             {/* Date filter pills */}
-            <div className="flex items-center gap-1.5 bg-gray-950/60 p-1 rounded-xl border border-brand-border self-start sm:self-auto">
+            <div className="flex items-center gap-1.5 bg-[#1E1E22] p-1 rounded-xl border border-[#27272A] self-start sm:self-auto">
               {[
                 { id: 'today', label: 'Today' },
                 { id: 'yesterday', label: 'Yesterday' },
@@ -643,8 +643,8 @@ export function AdminAttendancePage() {
                   }}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                     dateFilter === pill.id
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'text-text-muted hover:text-text-inverted'
+                      ? 'bg-[#C8102E] text-white shadow-sm'
+                      : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                   }`}
                 >
                   {pill.label}
@@ -656,7 +656,7 @@ export function AdminAttendancePage() {
           {/* Search & Status Filters */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8A8D93]" />
               <input
                 type="text"
                 value={searchTerm}
@@ -665,19 +665,19 @@ export function AdminAttendancePage() {
                   setPage(1);
                 }}
                 placeholder="Filter logs by member name or email..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-gray-950/50 border border-brand-border text-xs text-text-inverted placeholder:text-text-muted/60 focus:outline-none focus:border-emerald-500"
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E]"
               />
             </div>
 
             <div className="flex items-center gap-2">
-              <Filter className="w-3.5 h-3.5 text-text-muted" />
+              <Filter className="w-3.5 h-3.5 text-[#8A8D93]" />
               <select
                 value={statusFilter}
                 onChange={(e) => {
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-gray-950/50 border border-brand-border text-xs text-text-inverted focus:outline-none focus:border-emerald-500"
+                className="px-2.5 py-1.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
               >
                 <option value="">All Statuses</option>
                 <option value="CHECKED_IN">Checked In (Active)</option>
@@ -689,17 +689,17 @@ export function AdminAttendancePage() {
 
         {/* Logs Table */}
         {logs.length === 0 ? (
-          <div className="p-8 text-center text-text-muted">
-            <Calendar className="w-8 h-8 text-text-muted/40 mx-auto mb-2" />
-            <p className="text-sm font-medium">No attendance records found.</p>
-            <p className="text-xs text-text-muted/70 mt-1">
+          <div className="p-8 text-center text-[#8A8D93]">
+            <Calendar className="w-8 h-8 text-[#8A8D93]/40 mx-auto mb-2" />
+            <p className="text-sm font-medium text-[#F4F4F5]">No attendance records found.</p>
+            <p className="text-xs text-[#8A8D93] mt-1">
               Try adjusting your date or search filters.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gray-950/40 text-text-muted border-b border-brand-border uppercase font-medium text-[11px] tracking-wider">
+              <thead className="bg-[#1E1E22] text-[#8A8D93] border-b border-[#27272A] uppercase font-medium text-[11px] tracking-wider">
                 <tr>
                   <th className="py-3 px-4">Date & In</th>
                   <th className="py-3 px-4">Member</th>
@@ -711,24 +711,24 @@ export function AdminAttendancePage() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-800/60">
+              <tbody className="divide-y divide-[#27272A]">
                 {logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-gray-800/30 transition-colors">
+                  <tr key={log.id} className="hover:bg-[#1E1E22]/60 transition-colors">
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <div className="font-semibold text-text-inverted">
+                      <div className="font-semibold text-[#F4F4F5]">
                         {formatDate(log.check_in_time)}
                       </div>
-                      <div className="text-text-muted font-mono text-[11px]">
+                      <div className="text-[#8A8D93] font-mono text-[11px]">
                         {formatTime(log.check_in_time)}
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-text-inverted">
+                      <div className="font-medium text-[#F4F4F5]">
                         {log.member_first_name} {log.member_last_name}
                       </div>
-                      <div className="text-text-muted text-[11px]">{log.member_email}</div>
+                      <div className="text-[#8A8D93] text-[11px]">{log.member_email}</div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-text-muted">
+                    <td className="py-3 px-4 font-mono text-[#8A8D93]">
                       {log.check_out_time ? formatTime(log.check_out_time) : '—'}
                     </td>
                     <td className="py-3 px-4 font-mono">
@@ -737,7 +737,7 @@ export function AdminAttendancePage() {
                           {formatDuration(log.duration_minutes)}
                         </span>
                       ) : (
-                        <span className="text-text-muted">—</span>
+                        <span className="text-[#8A8D93]">—</span>
                       )}
                     </td>
                     <td className="py-3 px-4">
@@ -758,12 +758,12 @@ export function AdminAttendancePage() {
                           Active
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-800 text-gray-300">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#1E1E22] border border-[#27272A] text-[#A1A1AA]">
                           Completed
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-text-muted">
+                    <td className="py-3 px-4 text-[#8A8D93]">
                       {log.recorded_by_first_name} {log.recorded_by_last_name}
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -771,7 +771,7 @@ export function AdminAttendancePage() {
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(log)}
-                          className="p-1 rounded text-text-muted hover:text-text-inverted hover:bg-gray-800 transition-colors"
+                          className="p-1 rounded text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors"
                           title="Edit record"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -779,7 +779,7 @@ export function AdminAttendancePage() {
                         <button
                           type="button"
                           onClick={() => setDeleteModal({ isOpen: true, record: log })}
-                          className="p-1 rounded text-text-muted hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                          className="p-1 rounded text-[#8A8D93] hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                           title="Delete record"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -795,7 +795,7 @@ export function AdminAttendancePage() {
 
         {/* Pagination Bar */}
         {pagination.totalPages > 1 && (
-          <div className="p-4 border-t border-brand-border flex items-center justify-between text-xs text-text-muted">
+          <div className="p-4 border-t border-[#27272A] flex items-center justify-between text-xs text-[#8A8D93]">
             <span>
               Page {pagination.page} of {pagination.totalPages} ({pagination.total} records)
             </span>
@@ -804,7 +804,7 @@ export function AdminAttendancePage() {
                 type="button"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={pagination.page <= 1}
-                className="p-1.5 rounded-lg border border-brand-border hover:bg-gray-800 disabled:opacity-40 transition-colors"
+                className="p-1.5 rounded-lg border border-[#27272A] bg-[#1E1E22] text-[#A1A1AA] hover:text-[#F4F4F5] disabled:opacity-40 transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -812,7 +812,7 @@ export function AdminAttendancePage() {
                 type="button"
                 onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
                 disabled={pagination.page >= pagination.totalPages}
-                className="p-1.5 rounded-lg border border-brand-border hover:bg-gray-800 disabled:opacity-40 transition-colors"
+                className="p-1.5 rounded-lg border border-[#27272A] bg-[#1E1E22] text-[#A1A1AA] hover:text-[#F4F4F5] disabled:opacity-40 transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -825,18 +825,18 @@ export function AdminAttendancePage() {
       {/* Soft Pass Validation Alert Modal */}
       {/* ========================================================================= */}
       {softPassModal.isOpen && softPassModal.member && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-          <div className="bg-gray-900 border border-brand-border rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-text-inverted">
+                <h3 className="text-base font-bold text-[#F4F4F5]">
                   Active Membership Pass Required
                 </h3>
-                <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                  <span className="font-semibold text-text-inverted">
+                <p className="text-xs text-[#8A8D93] mt-1 leading-relaxed">
+                  <span className="font-semibold text-[#F4F4F5]">
                     {softPassModal.member.name}
                   </span>{' '}
                   does not hold an active membership pass. To admit this member, confirm an administrative check-in override.
@@ -845,7 +845,7 @@ export function AdminAttendancePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-text-muted mb-1">
+              <label className="block text-xs font-semibold text-[#8A8D93] mb-1">
                 Override Reason / Front-Desk Note
               </label>
               <textarea
@@ -855,7 +855,7 @@ export function AdminAttendancePage() {
                 }
                 placeholder="e.g. Single-day trial pass granted, Payment pending, Manager approved..."
                 rows={3}
-                className="w-full p-2.5 rounded-xl bg-gray-950 border border-brand-border text-xs text-text-inverted placeholder:text-text-muted/50 focus:outline-none focus:border-amber-500"
+                className="w-full p-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] placeholder:text-[#8A8D93]/60 focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -864,7 +864,7 @@ export function AdminAttendancePage() {
                 type="button"
                 onClick={() => setSoftPassModal({ isOpen: false, member: null, overrideNote: '' })}
                 disabled={isMutating}
-                className="px-4 py-2 rounded-xl border border-brand-border text-xs font-semibold text-text-muted hover:text-text-inverted transition-colors"
+                className="px-4 py-2 rounded-lg border border-[#27272A] bg-[#1E1E22] text-xs font-semibold text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
               >
                 Cancel
               </button>
@@ -872,7 +872,7 @@ export function AdminAttendancePage() {
                 type="button"
                 onClick={handleConfirmSoftOverride}
                 disabled={isMutating}
-                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-colors disabled:opacity-60 shadow-sm"
+                className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-colors disabled:opacity-60 shadow-sm"
               >
                 {isMutating ? 'Confirming...' : 'Confirm & Mark Present'}
               </button>
@@ -885,32 +885,32 @@ export function AdminAttendancePage() {
       {/* Edit Attendance Record Modal */}
       {/* ========================================================================= */}
       {editModal.isOpen && editModal.record && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
           <form
             onSubmit={handleSaveEdit}
-            className="bg-gray-900 border border-brand-border rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"
+            className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-text-inverted flex items-center gap-2">
-                <Edit2 className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-base font-bold text-[#F4F4F5] flex items-center gap-2">
+                <Edit2 className="w-4 h-4 text-[#E01536]" />
                 Edit Attendance Record
               </h3>
               <button
                 type="button"
                 onClick={() => setEditModal({ isOpen: false, record: null, checkInTime: '', checkOutTime: '', notes: '' })}
-                className="text-text-muted hover:text-text-inverted"
+                className="text-[#8A8D93] hover:text-[#F4F4F5]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-text-muted">
-              Member: <span className="font-semibold text-text-inverted">{editModal.record.member_first_name} {editModal.record.member_last_name}</span>
+            <p className="text-xs text-[#8A8D93]">
+              Member: <span className="font-semibold text-[#F4F4F5]">{editModal.record.member_first_name} {editModal.record.member_last_name}</span>
             </p>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-text-muted mb-1">
+                <label className="block text-xs font-semibold text-[#8A8D93] mb-1">
                   Check-In Time
                 </label>
                 <input
@@ -918,31 +918,31 @@ export function AdminAttendancePage() {
                   value={editModal.checkInTime}
                   onChange={(e) => setEditModal((p) => ({ ...p, checkInTime: e.target.value }))}
                   required
-                  className="w-full p-2.5 rounded-xl bg-gray-950 border border-brand-border text-xs text-text-inverted focus:outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-text-muted mb-1">
+                <label className="block text-xs font-semibold text-[#8A8D93] mb-1">
                   Check-Out Time (Leave empty if still in gym)
                 </label>
                 <input
                   type="datetime-local"
                   value={editModal.checkOutTime}
                   onChange={(e) => setEditModal((p) => ({ ...p, checkOutTime: e.target.value }))}
-                  className="w-full p-2.5 rounded-xl bg-gray-950 border border-brand-border text-xs text-text-inverted focus:outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-text-muted mb-1">
+                <label className="block text-xs font-semibold text-[#8A8D93] mb-1">
                   Notes
                 </label>
                 <textarea
                   value={editModal.notes}
                   onChange={(e) => setEditModal((p) => ({ ...p, notes: e.target.value }))}
                   rows={2}
-                  className="w-full p-2.5 rounded-xl bg-gray-950 border border-brand-border text-xs text-text-inverted focus:outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#F4F4F5] focus:outline-none focus:border-[#C8102E]"
                 />
               </div>
             </div>
@@ -951,14 +951,14 @@ export function AdminAttendancePage() {
               <button
                 type="button"
                 onClick={() => setEditModal({ isOpen: false, record: null, checkInTime: '', checkOutTime: '', notes: '' })}
-                className="px-4 py-2 rounded-xl border border-brand-border text-xs font-semibold text-text-muted hover:text-text-inverted"
+                className="px-4 py-2 rounded-lg border border-[#27272A] bg-[#1E1E22] text-xs font-semibold text-[#8A8D93] hover:text-[#F4F4F5]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isMutating}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors disabled:opacity-60"
+                className="px-4 py-2 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold transition-colors disabled:opacity-60"
               >
                 {isMutating ? 'Saving...' : 'Save Changes'}
               </button>
@@ -971,19 +971,19 @@ export function AdminAttendancePage() {
       {/* Delete Confirmation Modal */}
       {/* ========================================================================= */}
       {deleteModal.isOpen && deleteModal.record && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-          <div className="bg-gray-900 border border-brand-border rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
               <Trash2 className="w-5 h-5" />
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-text-inverted">
+              <h3 className="text-base font-bold text-[#F4F4F5]">
                 Delete Attendance Record
               </h3>
-              <p className="text-xs text-text-muted mt-1 leading-relaxed">
+              <p className="text-xs text-[#8A8D93] mt-1 leading-relaxed">
                 Are you sure you want to permanently delete this attendance entry for{' '}
-                <span className="font-semibold text-text-inverted">
+                <span className="font-semibold text-[#F4F4F5]">
                   {deleteModal.record.member_first_name} {deleteModal.record.member_last_name}
                 </span>{' '}
                 on {formatDate(deleteModal.record.check_in_time)}?
@@ -994,7 +994,7 @@ export function AdminAttendancePage() {
               <button
                 type="button"
                 onClick={() => setDeleteModal({ isOpen: false, record: null })}
-                className="px-4 py-2 rounded-xl border border-brand-border text-xs font-semibold text-text-muted hover:text-text-inverted"
+                className="px-4 py-2 rounded-lg border border-[#27272A] bg-[#1E1E22] text-xs font-semibold text-[#8A8D93] hover:text-[#F4F4F5]"
               >
                 Cancel
               </button>
@@ -1002,7 +1002,7 @@ export function AdminAttendancePage() {
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={isMutating}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-colors disabled:opacity-60"
+                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-colors disabled:opacity-60"
               >
                 {isMutating ? 'Deleting...' : 'Delete Record'}
               </button>

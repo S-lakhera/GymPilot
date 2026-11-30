@@ -12,16 +12,16 @@ import { formatCurrency, formatDateTime } from "../../utils/formatters.js";
 export function TransactionLedgerTable({ payments, onRequestRefund }) {
   if (!payments || payments.length === 0) {
     return (
-      <div className="text-center py-16 px-4 rounded-xl border border-zinc-800 bg-zinc-900/40">
-        <p className="text-sm text-zinc-400">No payment transactions match your search or filter.</p>
+      <div className="text-center py-16 px-4 rounded-2xl border border-[#27272A] bg-[#141416]">
+        <p className="text-sm text-[#8A8D93]">No payment transactions match your search or filter.</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/60 shadow-lg">
+    <div className="overflow-x-auto rounded-2xl border border-[#27272A] bg-[#141416] shadow-lg">
       <table className="w-full text-left text-xs">
-        <thead className="bg-zinc-800/60 text-zinc-400 uppercase tracking-wider font-medium text-[11px] border-b border-zinc-800">
+        <thead className="bg-[#1E1E22] text-[#8A8D93] uppercase tracking-wider font-medium text-[11px] border-b border-[#27272A]">
           <tr>
             <th className="py-3.5 px-4">Transaction / Ref</th>
             <th className="py-3.5 px-4">Member</th>
@@ -33,7 +33,7 @@ export function TransactionLedgerTable({ payments, onRequestRefund }) {
             <th className="py-3.5 px-4 text-right">Action</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-800/60 text-zinc-300">
+        <tbody className="divide-y divide-[#27272A] text-[#F4F4F5]">
           {payments.map((p) => {
             const amount = Number(p.amount) || 0;
             const refundedAmount = Number(p.refunded_amount) || 0;
@@ -43,37 +43,37 @@ export function TransactionLedgerTable({ payments, onRequestRefund }) {
               remainingBalance > 0;
 
             return (
-              <tr key={p.id} className="hover:bg-zinc-800/30 transition-colors">
+              <tr key={p.id} className="hover:bg-[#1E1E22]/60 transition-colors">
                 <td className="py-3.5 px-4">
-                  <div className="font-mono text-zinc-200 font-semibold text-[11px]">
+                  <div className="font-mono text-[#F4F4F5] font-semibold text-[11px]">
                     {p.transaction_reference || `TXN-${p.id}`}
                   </div>
-                  <div className="text-[10px] text-zinc-500 font-mono">
+                  <div className="text-[10px] text-[#8A8D93] font-mono">
                     ID #{p.id}
                   </div>
                 </td>
 
                 <td className="py-3.5 px-4">
-                  <div className="font-semibold text-zinc-100">
+                  <div className="font-semibold text-[#F4F4F5]">
                     {p.member_name || "Member"}
                   </div>
-                  <div className="text-[11px] text-zinc-400 font-mono">
+                  <div className="text-[11px] text-[#8A8D93] font-mono">
                     {p.member_email}
                   </div>
                 </td>
 
-                <td className="py-3.5 px-4 text-zinc-300">
+                <td className="py-3.5 px-4 text-[#A1A1AA]">
                   {p.plan_name || "Membership Plan"}
                 </td>
 
                 <td className="py-3.5 px-4">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700/50">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#1E1E22] text-[#F4F4F5] border border-[#27272A]">
                     {p.payment_method || "UPI"}
                   </span>
                 </td>
 
                 <td className="py-3.5 px-4">
-                  <div className="font-bold text-zinc-100">
+                  <div className="font-bold text-[#F4F4F5]">
                     {formatCurrency(amount)}
                   </div>
                   {refundedAmount > 0 && (
@@ -91,7 +91,7 @@ export function TransactionLedgerTable({ payments, onRequestRefund }) {
                         : p.payment_status === "PARTIALLY_REFUNDED"
                         ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
                         : p.payment_status === "REFUNDED"
-                        ? "bg-zinc-800 text-zinc-400 border border-zinc-700/50"
+                        ? "bg-[#1E1E22] text-[#8A8D93] border border-[#27272A]"
                         : "bg-rose-500/10 text-rose-400 border border-rose-500/20"
                     }`}
                   >
@@ -99,7 +99,7 @@ export function TransactionLedgerTable({ payments, onRequestRefund }) {
                   </span>
                 </td>
 
-                <td className="py-3.5 px-4 text-zinc-400 whitespace-nowrap text-[11px]">
+                <td className="py-3.5 px-4 text-[#8A8D93] whitespace-nowrap text-[11px]">
                   {formatDateTime(p.created_at)}
                 </td>
 
@@ -113,7 +113,7 @@ export function TransactionLedgerTable({ payments, onRequestRefund }) {
                       Issue Refund
                     </button>
                   ) : (
-                    <span className="text-[11px] text-zinc-600 italic">No refund</span>
+                    <span className="text-[11px] text-[#8A8D93]/60 italic">No refund</span>
                   )}
                 </td>
               </tr>

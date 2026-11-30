@@ -26,7 +26,7 @@ describe('IosInstallModal Component', () => {
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Install GymPilot on iOS/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Install GymForge on iOS/i })).toBeInTheDocument();
     expect(screen.getByText(/Share/i)).toBeInTheDocument();
     expect(screen.getByText(/Add to Home Screen/i)).toBeInTheDocument();
 

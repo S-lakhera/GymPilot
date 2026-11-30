@@ -5,48 +5,53 @@
 @layer base {
   html {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0em;
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-workspace text-text-primary antialiased;
+    @apply bg-[#0B0B0C] text-[#F4F4F5] antialiased;
+    letter-spacing: 0em;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    @apply tracking-tight font-bold text-text-primary;
+    font-family: 'Barlow Condensed', 'Inter', sans-serif;
+    letter-spacing: 0em;
+    @apply font-bold text-[#F4F4F5];
   }
 }
 
 @layer components {
-  /* Reusable card surfaces following GymPilot visual identity */
+  /* Elevated Noir Iron card surface */
   .gym-card {
-    @apply bg-workspace-card border border-workspace-border rounded-card p-6 shadow-card transition-all duration-200;
+    @apply bg-[#141416] border border-[#27272A] rounded-xl p-6 transition-colors duration-200;
   }
 
   .gym-card-hover {
-    @apply hover:shadow-card-hover hover:border-brand-border/30;
+    @apply hover:border-[#3F3F46];
   }
 
-  /* Dark brand surface cards */
+  /* Dark surface card with subtle left Cherry Red athletic bar */
   .gym-dark-card {
-    @apply bg-brand-surface border border-brand-border rounded-card p-6 text-text-inverted;
+    @apply bg-[#141416] border border-[#27272A] rounded-xl p-6 text-[#F4F4F5];
   }
 
-  /* Primary Emerald CTA button */
+  /* Primary Cherry Crimson CTA button */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold text-brand-dark bg-emerald-accent hover:bg-emerald-dark focus:outline-none focus:ring-2 focus:ring-emerald-accent/50 focus:ring-offset-2 transition-colors duration-150 shadow-sm disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#C8102E] hover:bg-[#E01536] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/60 focus:ring-offset-2 focus:ring-offset-[#0B0B0C] transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none;
   }
 
-  /* Secondary Outline button */
+  /* Secondary Interactive Surface button */
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold text-text-primary bg-workspace-card border border-workspace-border hover:bg-workspace-hover focus:outline-none focus:ring-2 focus:ring-brand-border/40 focus:ring-offset-2 transition-colors duration-150 shadow-sm disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold text-[#F4F4F5] bg-[#1E1E22] border border-[#27272A] hover:border-[#8A8D93] focus:outline-none focus:ring-2 focus:ring-[#27272A] focus:ring-offset-2 focus:ring-offset-[#0B0B0C] transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none;
   }
 
-  /* Dark Header/Sidebar active link */
+  /* Sidebar active navigation link */
   .nav-item-active {
-    @apply bg-brand-surface text-emerald-accent font-medium border-l-2 border-emerald-accent;
+    @apply bg-[#141416] text-[#F4F4F5] font-medium border-l-[3px] border-[#C8102E];
   }
 }
 
@@ -100,18 +105,18 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Subtle clean scrollbar */
+/* Subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0B0B0C;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+  @apply bg-[#27272A] rounded-full hover:bg-[#3F3F46];
 }
 
 /* Hide scrollbar utility */
@@ -122,5 +127,3 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
-

@@ -20,6 +20,7 @@ import {
 import { useCoaching } from '../../hooks/useCoaching.js';
 import { formatDateIST } from '../../utils/formatters.js';
 import { ROUTES } from '../../utils/constants.js';
+import { CoachingHeroBanner } from '../../components/common/CoachingHeroBanner.jsx';
 
 export function MemberCoachingPage() {
   const [requestModalCoach, setRequestModalCoach] = useState(null);
@@ -120,23 +121,23 @@ export function MemberCoachingPage() {
 
   if (isLoading && !data) {
     return (
-      <div className="space-y-6 animate-pulse p-4 sm:p-6 max-w-7xl mx-auto">
-        <div className="h-10 bg-slate-200 dark:bg-zinc-800 rounded w-1/3" />
-        <div className="h-64 bg-slate-200 dark:bg-zinc-800 rounded-2xl" />
+      <div className="space-y-6 animate-pulse w-full max-w-[1440px] mx-auto">
+        <div className="h-10 bg-[#141416] border border-[#27272A] rounded-xl w-1/3" />
+        <div className="h-64 bg-[#141416] border border-[#27272A] rounded-2xl" />
       </div>
     );
   }
 
   if (error && !data) {
     return (
-      <div className="space-y-6 p-4 sm:p-6 max-w-7xl mx-auto">
-        <div className="p-8 text-center bg-brand-surface border border-brand-border rounded-2xl shadow-sm">
+      <div className="space-y-6 w-full max-w-[1440px] mx-auto">
+        <div className="p-8 text-center bg-[#141416] border border-[#27272A] rounded-2xl shadow-sm">
           <AlertTriangle className="w-12 h-12 text-amber-400 mx-auto mb-3" />
-          <h2 className="text-lg font-bold text-text-inverted mb-2">Failed to Load Coaching Status</h2>
-          <p className="text-sm text-text-muted mb-4">{error}</p>
+          <h2 className="text-lg font-bold text-[#F4F4F5] mb-2">Failed to Load Coaching Status</h2>
+          <p className="text-sm text-[#8A8D93] mb-4">{error}</p>
           <button
             onClick={() => refresh()}
-            className="px-4 py-2 bg-emerald-accent hover:bg-emerald-accent/90 text-brand-dark text-xs font-semibold rounded-xl inline-flex items-center gap-2 transition-colors"
+            className="px-4 py-2 bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold rounded-lg inline-flex items-center gap-2 transition-colors shadow-lg shadow-[#C8102E]/25"
           >
             <RefreshCw className="w-4 h-4" />
             Retry
@@ -147,26 +148,23 @@ export function MemberCoachingPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold font-display text-text-inverted">
-            Personal Coaching
-          </h1>
-          <p className="text-sm text-text-muted mt-1">
-            Connect with elite certified trainers for 1-on-1 personalized guidance and accountability.
-          </p>
-        </div>
-        <button
-          onClick={refresh}
-          disabled={isLoading}
-          className="self-start sm:self-auto flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg bg-brand-surface border border-brand-border text-text-muted hover:text-text-inverted hover:border-emerald-accent/40 transition-colors disabled:opacity-50"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-          Refresh Status
-        </button>
-      </div>
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
+      {/* Header Hero Banner with Lazy Video Accent */}
+      <CoachingHeroBanner
+        eyebrow="1-on-1 Coaching Network"
+        title="Personal Coaching"
+        subtitle="Connect with elite certified trainers for 1-on-1 personalized guidance and accountability."
+        actions={
+          <button
+            onClick={refresh}
+            disabled={isLoading}
+            className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 transition-colors disabled:opacity-50"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh Status
+          </button>
+        }
+      />
 
       {/* STATE 1: ACTIVE OR PAUSED ASSIGNED COACH */}
       {assignment && (
@@ -191,7 +189,7 @@ export function MemberCoachingPage() {
               </div>
               <Link
                 to={ROUTES.PLANS}
-                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 text-brand-dark font-semibold text-xs hover:bg-amber-400 transition-colors shadow-sm"
+                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 text-[#0B0B0C] font-semibold text-xs hover:bg-amber-400 transition-colors shadow-sm"
               >
                 Renew Gym Pass
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -200,14 +198,14 @@ export function MemberCoachingPage() {
           )}
 
           {/* Active Coaching Status Card with Direct Link to Workouts */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#141416] border border-[#27272A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-emerald-accent/10 border border-emerald-accent/30 flex items-center justify-center text-emerald-accent font-bold text-xl shadow-inner shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/35 flex items-center justify-center text-[#E01536] font-display font-bold text-2xl shadow-inner shrink-0">
                 {assignment.trainerName?.[0]?.toUpperCase() || 'C'}
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-text-inverted">
+                  <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5]">
                     {assignment.trainerName}
                   </h3>
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -215,10 +213,10 @@ export function MemberCoachingPage() {
                     {assignment.status === 'ACTIVE' ? 'Active Coach' : 'Paused'}
                   </span>
                 </div>
-                <p className="text-xs text-emerald-accent font-medium mt-0.5">
+                <p className="text-xs text-[#E01536] font-medium mt-0.5">
                   {assignment.specialization} • Assigned {formatDateIST(assignment.assignedAt)}
                 </p>
-                <p className="text-xs text-text-muted mt-1">
+                <p className="text-xs text-[#8A8D93] mt-1">
                   Your customized workout routine, exercise checklist, and direct coach communication are in your Workouts workspace.
                 </p>
               </div>
@@ -226,7 +224,7 @@ export function MemberCoachingPage() {
 
             <Link
               to={ROUTES.WORKOUTS}
-              className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-accent hover:bg-emerald-accent/90 text-brand-dark font-semibold text-xs transition-colors shadow-md shadow-emerald-500/20"
+              className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-lg shadow-[#C8102E]/25"
             >
               <Dumbbell className="w-4 h-4" />
               <span>Go to Workouts & Coach</span>
@@ -238,22 +236,22 @@ export function MemberCoachingPage() {
 
       {/* STATE 2: PENDING REQUEST UNDER REVIEW */}
       {!assignment && pendingRequest && (
-        <div className="bg-brand-surface border border-brand-border rounded-xl p-6 shadow-sm animate-fade-in space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-brand-border">
+        <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 shadow-sm animate-fade-in space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#27272A]">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
                 <Clock className="w-6 h-6 animate-pulse" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-lg font-bold text-text-inverted">
+                  <h3 className="text-lg font-bold text-[#F4F4F5]">
                     Coaching Request Under Review
                   </h3>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
                     Pending Admin Approval
                   </span>
                 </div>
-                <p className="text-xs text-text-muted mt-0.5">
+                <p className="text-xs text-[#8A8D93] mt-0.5">
                   Requested on {formatDateIST(pendingRequest.requestedAt)}
                 </p>
               </div>
@@ -271,11 +269,11 @@ export function MemberCoachingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-2">
             <div>
-              <span className="text-xs text-text-muted uppercase tracking-wider block mb-1">
+              <span className="text-xs text-[#8A8D93] uppercase tracking-wider block mb-1">
                 Selected Trainer
               </span>
               <div className="flex items-center gap-2">
-                <p className="text-base font-semibold text-text-inverted">
+                <p className="text-base font-semibold text-[#F4F4F5]">
                   {pendingRequest.trainerName}
                 </p>
                 <span
@@ -288,16 +286,16 @@ export function MemberCoachingPage() {
                   {pendingRequest.trainerGender === 'female' ? 'Female' : 'Male'}
                 </span>
               </div>
-              <p className="text-xs text-emerald-accent">
+              <p className="text-xs text-[#E01536]">
                 {pendingRequest.trainerSpecialization || 'Personal Trainer'}
               </p>
             </div>
             {pendingRequest.notes && (
               <div>
-                <span className="text-xs text-text-muted uppercase tracking-wider block mb-1">
+                <span className="text-xs text-[#8A8D93] uppercase tracking-wider block mb-1">
                   Your Message / Goals
                 </span>
-                <p className="text-xs text-text-muted bg-brand-dark/40 p-2.5 rounded-lg border border-brand-border italic">
+                <p className="text-xs text-[#A1A1AA] bg-[#1E1E22] p-2.5 rounded-lg border border-[#27272A] italic">
                   "{pendingRequest.notes}"
                 </p>
               </div>
@@ -326,7 +324,7 @@ export function MemberCoachingPage() {
               </div>
               <Link
                 to={ROUTES.PLANS}
-                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-accent text-brand-dark font-semibold text-xs hover:bg-emerald-accent/90 transition-colors shadow-sm"
+                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-sm"
               >
                 Browse Plans
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -341,30 +339,30 @@ export function MemberCoachingPage() {
                   <span className="font-semibold">{activePassSummary?.planName || 'Active Pass'}</span>
                 </span>
               </div>
-              <span className="text-text-muted">Choose your preferred coach below</span>
+              <span className="text-[#8A8D93]">Choose your preferred coach below</span>
             </div>
           )}
 
           {/* Trainer Catalog Header & Gender Filter */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-lg font-bold text-text-inverted">
+              <h3 className="text-lg font-bold text-[#F4F4F5]">
                 Meet Our Certified Coaching Team
               </h3>
-              <p className="text-xs text-text-muted mt-0.5">
+              <p className="text-xs text-[#8A8D93] mt-0.5">
                 Select a coach aligned with your personal goals. Once requested, the gym admin will confirm your slot.
               </p>
             </div>
 
             {/* Gender Filter Toggle */}
-            <div className="flex items-center gap-1.5 p-1 bg-brand-surface border border-brand-border rounded-lg text-xs self-start sm:self-auto">
+            <div className="flex items-center gap-1.5 p-1 bg-[#141416] border border-[#27272A] rounded-lg text-xs self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setGenderFilter('ALL')}
                 className={`px-3 py-1 rounded-md font-medium transition-colors ${
                   genderFilter === 'ALL'
-                    ? 'bg-emerald-accent text-brand-dark font-semibold'
-                    : 'text-text-muted hover:text-text-inverted'
+                    ? 'bg-[#C8102E] text-white font-semibold'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                 }`}
               >
                 All Coaches ({trainers.length})
@@ -374,8 +372,8 @@ export function MemberCoachingPage() {
                 onClick={() => setGenderFilter('male')}
                 className={`px-3 py-1 rounded-md font-medium transition-colors ${
                   genderFilter === 'male'
-                    ? 'bg-sky-500 text-brand-dark font-semibold'
-                    : 'text-text-muted hover:text-text-inverted'
+                    ? 'bg-sky-500 text-[#0B0B0C] font-semibold'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                 }`}
               >
                 Male ({trainers.filter((t) => (t.gender || 'male').toLowerCase() === 'male').length})
@@ -385,8 +383,8 @@ export function MemberCoachingPage() {
                 onClick={() => setGenderFilter('female')}
                 className={`px-3 py-1 rounded-md font-medium transition-colors ${
                   genderFilter === 'female'
-                    ? 'bg-fuchsia-500 text-brand-dark font-semibold'
-                    : 'text-text-muted hover:text-text-inverted'
+                    ? 'bg-fuchsia-500 text-[#0B0B0C] font-semibold'
+                    : 'text-[#8A8D93] hover:text-[#F4F4F5]'
                 }`}
               >
                 Female ({trainers.filter((t) => (t.gender || 'male').toLowerCase() === 'female').length})
@@ -422,12 +420,12 @@ export function MemberCoachingPage() {
                 return (
                   <div
                     key={coachId}
-                    className="bg-brand-surface border border-brand-border rounded-xl p-5 shadow-sm hover:border-emerald-accent/40 transition-all flex flex-col justify-between"
+                    className="bg-[#141416] border border-[#27272A] rounded-xl p-5 shadow-sm hover:border-[#C8102E]/45 transition-all flex flex-col justify-between"
                   >
                     <div>
                       {/* Top Row: Initials & Capacity */}
                       <div className="flex items-start justify-between gap-3 mb-4">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-accent/10 border border-emerald-accent/20 flex items-center justify-center text-emerald-accent font-bold text-lg">
+                        <div className="w-12 h-12 rounded-xl bg-[#C8102E]/15 border border-[#C8102E]/30 flex items-center justify-center text-[#E01536] font-bold text-lg">
                           {fullName[0]?.toUpperCase() || 'T'}
                         </div>
                         <div className="text-right">
@@ -440,7 +438,7 @@ export function MemberCoachingPage() {
                           >
                             {isAtCapacity ? 'At Capacity' : `${maxClients - activeCount} spots open`}
                           </span>
-                          <p className="text-[10px] text-text-muted mt-0.5">
+                          <p className="text-[10px] text-[#8A8D93] mt-0.5">
                             {activeCount} / {maxClients} Athletes
                           </p>
                         </div>
@@ -448,7 +446,7 @@ export function MemberCoachingPage() {
 
                       {/* Coach Identity & Gender Pill */}
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-base font-bold text-text-inverted">
+                        <h4 className="text-base font-bold text-[#F4F4F5]">
                           {fullName}
                         </h4>
                         <span
@@ -461,17 +459,17 @@ export function MemberCoachingPage() {
                           {gender === 'female' ? 'Female' : 'Male'}
                         </span>
                       </div>
-                    <p className="text-xs font-medium text-emerald-accent mt-0.5">
+                    <p className="text-xs font-medium text-[#E01536] mt-0.5">
                       {specialization}
                     </p>
-                    <p className="text-xs text-text-muted mt-1 flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-text-muted" />
+                    <p className="text-xs text-[#8A8D93] mt-1 flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-[#8A8D93]" />
                       {experienceYears} Years Experience
                     </p>
 
                     {/* Bio */}
                     {bio && (
-                      <p className="text-xs text-text-muted mt-3 line-clamp-3 leading-relaxed">
+                      <p className="text-xs text-[#8A8D93] mt-3 line-clamp-3 leading-relaxed">
                         {bio}
                       </p>
                     )}
@@ -482,7 +480,7 @@ export function MemberCoachingPage() {
                         {certifications.split(',').slice(0, 3).map((cert, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] px-2 py-0.5 rounded bg-brand-dark border border-brand-border text-text-muted"
+                            className="text-[10px] px-2 py-0.5 rounded bg-[#1E1E22] border border-[#27272A] text-[#A1A1AA]"
                           >
                             {cert.trim()}
                           </span>
@@ -492,7 +490,7 @@ export function MemberCoachingPage() {
                   </div>
 
                   {/* Action Button */}
-                  <div className="mt-5 pt-4 border-t border-brand-border/60">
+                  <div className="mt-5 pt-4 border-t border-[#27272A]">
                     <button
                       onClick={() =>
                         handleOpenRequest({
@@ -506,13 +504,13 @@ export function MemberCoachingPage() {
                         })
                       }
                       disabled={!hasActivePass || isAtCapacity}
-                      className="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-emerald-accent text-brand-dark font-semibold text-xs hover:bg-emerald-accent/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+                      className="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm shadow-[#C8102E]/20"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       {isAtCapacity ? 'Trainer at Capacity' : 'Request Coaching'}
                     </button>
                     {!hasActivePass && (
-                      <p className="text-[10px] text-center text-text-muted mt-1.5">
+                      <p className="text-[10px] text-center text-[#8A8D93] mt-1.5">
                         Pass required to request
                       </p>
                     )}
@@ -526,32 +524,32 @@ export function MemberCoachingPage() {
 
       {/* REQUEST COACH MODAL */}
       {requestModalCoach && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-          <div className="bg-brand-surface border border-brand-border rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-brand-border pb-3">
-              <h3 className="text-base font-bold text-text-inverted">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="bg-[#141416] border border-[#27272A] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#27272A] pb-3">
+              <h3 className="text-base font-bold text-[#F4F4F5]">
                 Request Coaching: {requestModalCoach.fullName}
               </h3>
               <button
                 onClick={() => setRequestModalCoach(null)}
-                className="text-text-muted hover:text-text-inverted text-sm p-1"
+                className="text-[#8A8D93] hover:text-[#F4F4F5] text-sm p-1"
               >
                 ✕
               </button>
             </div>
 
             <form onSubmit={handleSubmitRequest} className="space-y-4">
-              <div className="p-3 rounded-lg bg-brand-dark/50 border border-brand-border text-xs space-y-1">
-                <p className="text-text-inverted font-semibold">
+              <div className="p-3 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs space-y-1">
+                <p className="text-[#F4F4F5] font-semibold">
                   Coach Specialization: {requestModalCoach.specialization}
                 </p>
-                <p className="text-text-muted">
+                <p className="text-[#8A8D93]">
                   Client Load: {requestModalCoach.activeClientsCount || 0} / {requestModalCoach.maxClients || 10} athletes
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-text-muted mb-1">
+                <label className="block text-xs font-medium text-[#8A8D93] mb-1">
                   Fitness Goals & Notes (Optional)
                 </label>
                 <textarea
@@ -559,7 +557,7 @@ export function MemberCoachingPage() {
                   value={requestNotes}
                   onChange={(e) => setRequestNotes(e.target.value)}
                   placeholder="Share your target goals (e.g., strength training, fat loss, marathon prep) and preferred training times..."
-                  className="w-full bg-brand-dark/50 border border-brand-border rounded-lg p-3 text-xs text-text-inverted placeholder:text-text-muted/60 focus:outline-none focus:border-emerald-accent/50 transition-colors"
+                  className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg p-3 text-xs text-[#F4F4F5] placeholder:text-[#8A8D93]/70 focus:outline-none focus:border-[#C8102E] transition-colors"
                 />
               </div>
 
@@ -567,14 +565,14 @@ export function MemberCoachingPage() {
                 <button
                   type="button"
                   onClick={() => setRequestModalCoach(null)}
-                  className="px-4 py-2 rounded-lg bg-brand-dark border border-brand-border text-xs text-text-muted hover:text-text-inverted transition-colors"
+                  className="px-4 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-accent text-brand-dark font-semibold text-xs hover:bg-emerald-accent/90 transition-colors disabled:opacity-50"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {isSubmitting ? 'Submitting...' : 'Submit Coaching Request'}
@@ -587,18 +585,18 @@ export function MemberCoachingPage() {
 
       {/* CANCEL PENDING REQUEST CONFIRMATION MODAL */}
       {cancelModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-          <div className="bg-brand-surface border border-brand-border rounded-xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="bg-[#141416] border border-[#27272A] rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mx-auto">
               <XCircle className="w-6 h-6" />
             </div>
             <div className="text-center">
-              <h3 className="text-base font-bold text-text-inverted">
+              <h3 className="text-base font-bold text-[#F4F4F5]">
                 Cancel Coaching Request?
               </h3>
-              <p className="text-xs text-text-muted mt-1">
+              <p className="text-xs text-[#8A8D93] mt-1">
                 Are you sure you want to withdraw your pending request for{' '}
-                <span className="font-semibold text-text-inverted">
+                <span className="font-semibold text-[#F4F4F5]">
                   {pendingRequest?.trainerName}
                 </span>
                 ? You can request another coach at any time.
@@ -608,7 +606,7 @@ export function MemberCoachingPage() {
               <button
                 type="button"
                 onClick={() => setCancelModalOpen(false)}
-                className="px-4 py-2 rounded-lg bg-brand-dark border border-brand-border text-xs text-text-muted hover:text-text-inverted transition-colors"
+                className="px-4 py-2 rounded-lg bg-[#1E1E22] border border-[#27272A] text-xs text-[#8A8D93] hover:text-[#F4F4F5] transition-colors"
               >
                 Keep Request
               </button>

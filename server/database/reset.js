@@ -8,6 +8,17 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function resetDatabase() {
+  const explicitNodeEnv = process.env.NODE_ENV?.trim();
+  const isExplicitDevelopment = explicitNodeEnv === "development";
+  const hasForce = process.argv.includes("--force");
+
+  if (!isExplicitDevelopment && !hasForce) {
+    console.error(
+      `❌  Refusing to drop and seed demo accounts when NODE_ENV=${explicitNodeEnv || "(unset)"}. Set NODE_ENV=development or pass --force explicitly.`
+    );
+    process.exit(1);
+  }
+
   console.log(`\n==============================================`);
   console.log(`⚠️   Resetting GymPilot Database...`);
   console.log(`==============================================`);

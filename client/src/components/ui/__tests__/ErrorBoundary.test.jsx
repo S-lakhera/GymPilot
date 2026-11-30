@@ -57,7 +57,7 @@ describe("ErrorBoundary Component", () => {
       expect(
         screen.getByRole("heading", { name: /Something went wrong/i })
       ).toBeInTheDocument();
-      expect(screen.getByText("GymPilot System Recovery")).toBeInTheDocument();
+      expect(screen.getByText("GymForge System Recovery")).toBeInTheDocument();
       expect(screen.getByText("Fatal root explosion")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: /Reload Application/i })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: /Try Again/i })).toBeInTheDocument();

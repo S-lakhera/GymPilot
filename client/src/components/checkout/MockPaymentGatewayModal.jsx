@@ -3,13 +3,11 @@ import {
   ShieldCheck,
   Lock,
   Loader2,
-  X,
   Smartphone,
   CreditCard,
   Building2,
   AlertCircle,
   HelpCircle,
-  WifiOff,
 } from "lucide-react";
 import { formatCurrency } from "../../utils/formatters.js";
 import { useNetworkStatus } from "../../hooks/useNetworkStatus.js";
@@ -18,19 +16,7 @@ import { CardPaymentView } from "./CardPaymentView.jsx";
 import { NetBankingPaymentView } from "./NetBankingPaymentView.jsx";
 
 /**
- * Self-Contained Mock Payment Gateway Modal.
- * Simulates an interactive, realistic Indian payment gateway (Razorpay/UPI/Card/NetBanking)
- * with explicit SUCCESS and FAILED testing outcomes for portfolio demonstration.
- *
- * @param {{
- *   isOpen: boolean,
- *   amount: number,
- *   transactionReference: string,
- *   initialMethod?: 'UPI'|'CARD'|'NET_BANKING',
- *   onConfirm: (outcome: 'SUCCESS'|'FAILED') => Promise<Object|null>,
- *   onSuccess: (confirmationResult: Object) => void,
- *   onClose: () => void
- * }} props
+ * Self-Contained Mock Payment Gateway Modal (Noir Iron).
  */
 export function MockPaymentGatewayModal({
   isOpen,
@@ -47,7 +33,6 @@ export function MockPaymentGatewayModal({
   const [processingStep, setProcessingStep] = useState(1);
   const [errorMessage, setErrorMessage] = useState(null);
 
-  // Form states for simulated payment methods
   const [vpa, setVpa] = useState("member@upi");
   const [cardData, setCardData] = useState({
     cardNumber: "4532 8920 1234 5678",
@@ -62,7 +47,6 @@ export function MockPaymentGatewayModal({
   const wasOpenRef = useRef(false);
   const previouslyFocusedElementRef = useRef(null);
 
-  // Initialize only on open transition and manage focus lifecycle
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
       previouslyFocusedElementRef.current = document.activeElement;
@@ -71,7 +55,6 @@ export function MockPaymentGatewayModal({
       setIsProcessing(false);
       setProcessingStep(1);
 
-      // Move focus inside the gateway on open
       setTimeout(() => {
         dialogRef.current?.focus();
       }, 0);
@@ -86,7 +69,6 @@ export function MockPaymentGatewayModal({
     }
   }, [isOpen, initialMethod]);
 
-  // Unmount cleanup to guarantee focus restoration
   useEffect(() => {
     return () => {
       if (previouslyFocusedElementRef.current) {
@@ -98,7 +80,6 @@ export function MockPaymentGatewayModal({
     };
   }, []);
 
-  // Keyboard navigation & dismissal listener with Tab trapping
   useEffect(() => {
     if (isOpen) {
       const handleKeyDown = (e) => {
@@ -154,7 +135,6 @@ export function MockPaymentGatewayModal({
     setIsProcessing(true);
     setProcessingStep(1);
 
-    // Realistic multi-second simulated banking steps
     setTimeout(() => {
       setProcessingStep(2);
     }, 900);
@@ -189,52 +169,52 @@ export function MockPaymentGatewayModal({
       aria-labelledby="gateway-heading"
       ref={dialogRef}
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/75 backdrop-blur-sm animate-in fade-in duration-200 focus:outline-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in focus:outline-none"
     >
-      <div className="bg-workspace-card border border-workspace-border rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
+      <div className="bg-[#141416] border border-[#27272A] rounded-xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Gateway Header */}
-        <div className="bg-brand-dark text-text-inverted px-5 py-4 flex items-center justify-between border-b border-brand-border">
+        <div className="bg-[#0B0B0C] text-[#F4F4F5] px-5 py-4 flex items-center justify-between border-b border-[#27272A]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-accent/20 text-emerald-accent flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-[#C8102E]/15 border border-[#C8102E]/35 text-[#C8102E] flex items-center justify-center font-bold">
               <Lock className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3
                   id="gateway-heading"
-                  className="text-sm font-bold font-display text-text-inverted"
+                  className="text-base font-bold font-display uppercase text-[#F4F4F5]"
                 >
-                  GymPilot Secure Gateway
+                  GymForge Secure Gateway
                 </h3>
-                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
                   Demo
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-mono">
+              <p className="text-[11px] text-[#8A8D93] font-mono">
                 Ref: {transactionReference}
               </p>
             </div>
           </div>
-          <div className="text-right">
-            <span className="text-[10px] text-slate-400 block uppercase tracking-wider">
+          <div className="text-right tabular-nums">
+            <span className="text-[10px] text-[#8A8D93] block uppercase tracking-wider">
               Payable
             </span>
-            <span className="text-base font-bold font-display text-emerald-accent">
+            <span className="text-lg font-bold font-display text-[#C8102E]">
               {formatCurrency(amount)}
             </span>
           </div>
         </div>
 
         {/* Payment Methods Tab Switcher */}
-        <div className="flex border-b border-workspace-border bg-slate-50/75 p-1 text-xs">
+        <div className="flex border-b border-[#27272A] bg-[#0B0B0C]/60 p-1.5 gap-1 text-xs">
           <button
             type="button"
             disabled={isProcessing}
             onClick={() => setActiveTab("UPI")}
-            className={`flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
+            className={`flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-colors ${
               activeTab === "UPI"
-                ? "bg-workspace-card text-emerald-dark shadow-sm border border-workspace-border/80"
-                : "text-text-secondary hover:text-text-primary"
+                ? "bg-[#C8102E] text-white"
+                : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]"
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" /> UPI
@@ -243,10 +223,10 @@ export function MockPaymentGatewayModal({
             type="button"
             disabled={isProcessing}
             onClick={() => setActiveTab("CARD")}
-            className={`flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
+            className={`flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-colors ${
               activeTab === "CARD"
-                ? "bg-workspace-card text-emerald-dark shadow-sm border border-workspace-border/80"
-                : "text-text-secondary hover:text-text-primary"
+                ? "bg-[#C8102E] text-white"
+                : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]"
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" /> Card
@@ -255,10 +235,10 @@ export function MockPaymentGatewayModal({
             type="button"
             disabled={isProcessing}
             onClick={() => setActiveTab("NET_BANKING")}
-            className={`flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
+            className={`flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-colors ${
               activeTab === "NET_BANKING"
-                ? "bg-workspace-card text-emerald-dark shadow-sm border border-workspace-border/80"
-                : "text-text-secondary hover:text-text-primary"
+                ? "bg-[#C8102E] text-white"
+                : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]"
             }`}
           >
             <Building2 className="w-3.5 h-3.5" /> Net Banking
@@ -284,14 +264,13 @@ export function MockPaymentGatewayModal({
           )}
 
           {/* Test Outcome Simulator Control */}
-          <div className="pt-2 border-t border-workspace-border">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div className="pt-2 border-t border-[#27272A]">
+            <div className="p-3 rounded-xl bg-[#1E1E22] border border-[#27272A] space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-text-primary flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-text-muted" /> Test
-                  Scenario Outcome
+                <span className="font-bold text-[#F4F4F5] flex items-center gap-1.5">
+                  <HelpCircle className="w-3.5 h-3.5 text-[#8A8D93]" /> Test Scenario Outcome
                 </span>
-                <span className="text-[10px] text-text-muted">
+                <span className="text-[10px] text-[#8A8D93]">
                   Portfolio Sandbox
                 </span>
               </div>
@@ -300,10 +279,10 @@ export function MockPaymentGatewayModal({
                   type="button"
                   disabled={isProcessing}
                   onClick={() => setOutcomeSimulation("SUCCESS")}
-                  className={`py-1.5 px-3 rounded-lg font-semibold border text-center transition-all ${
+                  className={`py-1.5 px-3 rounded-lg font-semibold border text-center transition-colors ${
                     outcomeSimulation === "SUCCESS"
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-300 ring-2 ring-emerald-300/40"
-                      : "bg-white text-text-secondary border-slate-200 hover:bg-slate-50"
+                      ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+                      : "bg-[#141416] text-[#8A8D93] border-[#27272A] hover:text-[#F4F4F5]"
                   }`}
                 >
                   ✓ Test SUCCESS
@@ -312,10 +291,10 @@ export function MockPaymentGatewayModal({
                   type="button"
                   disabled={isProcessing}
                   onClick={() => setOutcomeSimulation("FAILED")}
-                  className={`py-1.5 px-3 rounded-lg font-semibold border text-center transition-all ${
+                  className={`py-1.5 px-3 rounded-lg font-semibold border text-center transition-colors ${
                     outcomeSimulation === "FAILED"
-                      ? "bg-red-50 text-red-800 border-red-300 ring-2 ring-red-300/40"
-                      : "bg-white text-text-secondary border-slate-200 hover:bg-slate-50"
+                      ? "bg-rose-950/60 text-rose-300 border-rose-500/40"
+                      : "bg-[#141416] text-[#8A8D93] border-[#27272A] hover:text-[#F4F4F5]"
                   }`}
                 >
                   ✕ Test FAILURE
@@ -324,10 +303,9 @@ export function MockPaymentGatewayModal({
             </div>
           </div>
 
-          {/* Error Message Feedback */}
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2 animate-in fade-in">
-              <AlertCircle className="w-4 h-4 text-status-danger shrink-0 mt-0.5" />
+            <div className="p-3 rounded-lg bg-rose-950/60 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2 animate-fade-in">
+              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="block">Payment Failed:</strong>
                 {errorMessage}
@@ -335,19 +313,15 @@ export function MockPaymentGatewayModal({
             </div>
           )}
 
-          {/* Realistic Processing Indicator */}
           {isProcessing && (
-            <div className="p-4 rounded-xl bg-brand-dark/95 text-text-inverted text-center space-y-2.5 animate-in fade-in">
-              <Loader2 className="w-7 h-7 animate-spin mx-auto text-emerald-accent" />
+            <div className="p-4 rounded-xl bg-[#0B0B0C] border border-[#27272A] text-[#F4F4F5] text-center space-y-2.5 animate-fade-in">
+              <Loader2 className="w-7 h-7 animate-spin mx-auto text-[#C8102E]" />
               <div className="text-xs font-semibold">
-                {processingStep === 1 &&
-                  "Connecting to bank authentication servers..."}
-                {processingStep === 2 &&
-                  "Verifying payment authorization token..."}
-                {processingStep === 3 &&
-                  "Completing settlement with GymPilot ledger..."}
+                {processingStep === 1 && "Connecting to bank authentication servers..."}
+                {processingStep === 2 && "Verifying payment authorization token..."}
+                {processingStep === 3 && "Completing settlement with GymForge ledger..."}
               </div>
-              <p className="text-[10px] text-slate-400">
+              <p className="text-[10px] text-[#8A8D93]">
                 Please do not refresh or close this window
               </p>
             </div>
@@ -355,12 +329,12 @@ export function MockPaymentGatewayModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-slate-50 border-t border-workspace-border flex items-center justify-between gap-3">
+        <div className="p-4 bg-[#0B0B0C] border-t border-[#27272A] flex items-center justify-between gap-3">
           <button
             type="button"
             disabled={isProcessing}
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-text-secondary hover:bg-slate-200 transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] border border-[#27272A] transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
@@ -370,7 +344,7 @@ export function MockPaymentGatewayModal({
             disabled={isProcessing || !isOnline}
             title={!isOnline ? "Payment settlement is paused in offline mode" : undefined}
             onClick={handleExecutePayment}
-            className="btn-primary text-xs py-2 px-5 flex items-center gap-1.5 disabled:opacity-60"
+            className="btn-primary text-xs py-2.5 px-5 flex items-center gap-1.5 tabular-nums"
           >
             {isProcessing ? (
               <>

@@ -14,24 +14,24 @@ export function TrainerScheduleShell() {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-pill bg-emerald-accent/15 text-emerald-accent text-xs font-semibold uppercase tracking-wider mb-1">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] text-xs font-semibold uppercase tracking-wider mb-1">
           <CalendarDays className="w-3.5 h-3.5" />
           Trainer Restricted Route
         </div>
-        <h1 className="text-2xl font-bold font-display text-text-primary">Weekly Schedule</h1>
-        <p className="text-xs text-text-secondary mt-1">
+        <h1 className="text-2xl font-bold font-display uppercase tracking-normal text-[#F4F4F5]">Weekly Schedule</h1>
+        <p className="text-xs text-[#8A8D93] mt-1">
           Review upcoming training sessions and client bookings.
         </p>
       </div>
 
-      <div className="gym-card space-y-4">
-        <div className="p-8 text-center space-y-2 border border-dashed border-workspace-border rounded-xl">
-          <div className="w-12 h-12 rounded-full bg-emerald-accent/10 text-emerald-accent flex items-center justify-center mx-auto">
+      <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-6 space-y-4">
+        <div className="p-8 text-center space-y-2 border border-dashed border-[#27272A] rounded-xl bg-[#1E1E22]/40">
+          <div className="w-12 h-12 rounded-full bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] flex items-center justify-center mx-auto">
             <Dumbbell className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-bold text-text-primary">Trainer Guard Verified</h3>
-          <p className="text-xs text-text-secondary max-w-sm mx-auto">
-            Logged in as <strong className="text-emerald-dark">Coach {user?.firstName}</strong> ({user?.role}). Full schedule booking interface will be connected in Phase 6.
+          <h3 className="text-sm font-bold text-[#F4F4F5]">Trainer Guard Verified</h3>
+          <p className="text-xs text-[#8A8D93] max-w-sm mx-auto">
+            Logged in as <strong className="text-[#F4F4F5]">Coach {user?.firstName}</strong> ({user?.role}). Full schedule booking interface will be connected in Phase 6.
           </p>
         </div>
       </div>

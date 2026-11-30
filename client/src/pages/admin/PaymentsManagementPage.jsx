@@ -69,17 +69,17 @@ export function PaymentsManagementPage({ initialTab = null } = {}) {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#27272A]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2 border border-emerald-500/20">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8102E]/15 text-[#E01536] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#C8102E]/30">
             Admin Financial Operations
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-100 font-heading tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-normal">
             Financial Ledger & Refund Hub
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#8A8D93]">
             Audit payments, process authorized refunds with ceiling balances, and monitor cash inflows.
           </p>
         </div>
@@ -87,44 +87,44 @@ export function PaymentsManagementPage({ initialTab = null } = {}) {
 
       {/* Metric KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 backdrop-blur-sm">
-          <div className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
+        <div className="p-4 rounded-xl border border-[#27272A] bg-[#141416]">
+          <div className="text-xs uppercase tracking-wider text-[#8A8D93] font-medium">
             Page Gross Collections
           </div>
-          <div className="mt-2 text-2xl font-bold font-heading text-emerald-400">
+          <div className="mt-2 text-2xl font-bold font-display text-emerald-400">
             {formatCurrency(metrics.grossCollected)}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">Current page receipts</div>
+          <div className="mt-1 text-xs text-[#8A8D93]">Current page receipts</div>
         </div>
 
-        <div className="p-4 rounded-xl border border-amber-500/20 bg-amber-500/10 backdrop-blur-sm">
-          <div className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
+        <div className="p-4 rounded-xl border border-[#27272A] bg-[#141416]">
+          <div className="text-xs uppercase tracking-wider text-[#8A8D93] font-medium">
             Page Total Refunded
           </div>
-          <div className="mt-2 text-2xl font-bold font-heading text-amber-400">
+          <div className="mt-2 text-2xl font-bold font-display text-amber-400">
             {formatCurrency(metrics.totalRefunded)}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">Current page refunded capital</div>
+          <div className="mt-1 text-xs text-[#8A8D93]">Current page refunded capital</div>
         </div>
 
-        <div className="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/10 backdrop-blur-sm">
-          <div className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
+        <div className="p-4 rounded-xl border border-[#27272A] bg-[#141416]">
+          <div className="text-xs uppercase tracking-wider text-[#8A8D93] font-medium">
             Page Net Revenue
           </div>
-          <div className="mt-2 text-2xl font-bold font-heading text-cyan-400">
+          <div className="mt-2 text-2xl font-bold font-display text-[#E01536]">
             {formatCurrency(metrics.netRevenue)}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">Current page retained capital</div>
+          <div className="mt-1 text-xs text-[#8A8D93]">Current page retained capital</div>
         </div>
 
-        <div className="p-4 rounded-xl border border-zinc-700/50 bg-zinc-800/40 backdrop-blur-sm">
-          <div className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
+        <div className="p-4 rounded-xl border border-[#27272A] bg-[#141416]">
+          <div className="text-xs uppercase tracking-wider text-[#8A8D93] font-medium">
             Page Completed Transactions
           </div>
-          <div className="mt-2 text-2xl font-bold font-heading text-zinc-100">
+          <div className="mt-2 text-2xl font-bold font-display text-[#F4F4F5]">
             {metrics.completedCount}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">Current page settlement count</div>
+          <div className="mt-1 text-xs text-[#8A8D93]">Current page settlement count</div>
         </div>
       </div>
 
@@ -164,20 +164,20 @@ export function PaymentsManagementPage({ initialTab = null } = {}) {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-zinc-800 pb-2">
+      <div className="flex items-center gap-2 border-b border-[#27272A] pb-2">
         <button
           type="button"
           onClick={() => handleTabChange("ledger")}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === "ledger"
-              ? "bg-emerald-500 text-zinc-950 shadow-sm shadow-emerald-500/20"
-              : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50"
+              ? "bg-[#C8102E] text-white shadow-sm shadow-[#C8102E]/25"
+              : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]"
           }`}
         >
           <span>Transaction Ledger</span>
           <span
             className={`px-2 py-0.5 rounded-full text-[10px] ${
-              activeTab === "ledger" ? "bg-zinc-950/20 text-zinc-950" : "bg-zinc-800 text-zinc-400"
+              activeTab === "ledger" ? "bg-black/25 text-white" : "bg-[#1E1E22] text-[#8A8D93]"
             }`}
           >
             {filteredPayments.length}
@@ -187,16 +187,16 @@ export function PaymentsManagementPage({ initialTab = null } = {}) {
         <button
           type="button"
           onClick={() => handleTabChange("refunds")}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === "refunds"
-              ? "bg-amber-500 text-zinc-950 shadow-sm shadow-amber-500/20"
-              : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50"
+              ? "bg-amber-500 text-[#0B0B0C] shadow-sm shadow-amber-500/20"
+              : "text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22]"
           }`}
         >
           <span>Refunds Audit Log</span>
           <span
             className={`px-2 py-0.5 rounded-full text-[10px] ${
-              activeTab === "refunds" ? "bg-zinc-950/20 text-zinc-950" : "bg-zinc-800 text-zinc-400"
+              activeTab === "refunds" ? "bg-black/20 text-[#0B0B0C]" : "bg-[#1E1E22] text-[#8A8D93]"
             }`}
           >
             {filteredRefunds.length}
@@ -218,8 +218,8 @@ export function PaymentsManagementPage({ initialTab = null } = {}) {
           />
 
           {loading ? (
-            <div className="py-16 text-center text-zinc-500 text-sm">
-              <div className="w-8 h-8 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin mx-auto mb-3" />
+            <div className="py-16 text-center text-[#8A8D93] text-sm">
+              <div className="w-8 h-8 border-2 border-[#C8102E]/20 border-t-[#C8102E] rounded-full animate-spin mx-auto mb-3" />
               Loading payments ledger...
             </div>
           ) : (
@@ -234,33 +234,33 @@ export function PaymentsManagementPage({ initialTab = null } = {}) {
       {/* Tab 2: Refunds Audit */}
       {activeTab === "refunds" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+          <div className="flex items-center justify-between bg-[#141416] p-4 rounded-xl border border-[#27272A]">
             <div className="relative flex-1 max-w-sm">
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search refunds by member, reason, or ref..."
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-xs text-[#F4F4F5] placeholder-[#8A8D93] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 text-xs font-bold"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8D93] hover:text-[#F4F4F5] text-xs font-bold"
                 >
                   ×
                 </button>
               )}
             </div>
 
-            <span className="text-xs text-zinc-400 font-mono bg-zinc-800/80 px-2.5 py-1.5 rounded-xl border border-zinc-700/50">
+            <span className="text-xs text-[#A1A1AA] font-mono bg-[#1E1E22] px-2.5 py-1.5 rounded-lg border border-[#27272A]">
               {filteredRefunds.length} refund records
             </span>
           </div>
 
           {loading ? (
-            <div className="py-16 text-center text-zinc-500 text-sm">
+            <div className="py-16 text-center text-[#8A8D93] text-sm">
               <div className="w-8 h-8 border-2 border-amber-500/20 border-t-amber-500 rounded-full animate-spin mx-auto mb-3" />
               Loading refund logs...
             </div>

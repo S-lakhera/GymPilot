@@ -5,9 +5,12 @@ import { RefreshCw } from 'lucide-react';
 
 /**
  * Member Attendance & Consistency Heatmap Section for Member Dashboard.
- * Visualizes workout consistency as an authentic GitHub-style activity grid.
  */
-export function MemberAttendanceSection({ weeksCount = 16 }) {
+export function MemberAttendanceSection({
+  weeksCount = 16,
+  refreshKey = 0,
+  onStatsLoaded = null,
+}) {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -18,22 +21,25 @@ export function MemberAttendanceSection({ weeksCount = 16 }) {
     const currentSeq = ++requestSeqRef.current;
     setIsLoading(true);
     setError(null);
+    onStatsLoaded?.(undefined);
     try {
       const res = await attendanceApi.getMyHistory({ limit: 1, days: weeksCount * 7 });
       if (currentSeq === requestSeqRef.current) {
         setData(res);
         setError(null);
+        onStatsLoaded?.(res?.stats ?? null);
       }
     } catch (err) {
       if (currentSeq === requestSeqRef.current) {
         setError(err.message || 'Failed to load attendance activity.');
+        onStatsLoaded?.(null);
       }
     } finally {
       if (currentSeq === requestSeqRef.current) {
         setIsLoading(false);
       }
     }
-  }, [weeksCount]);
+  }, [weeksCount, refreshKey, onStatsLoaded]);
 
   useEffect(() => {
     fetchHistory();
@@ -44,9 +50,9 @@ export function MemberAttendanceSection({ weeksCount = 16 }) {
 
   if (isLoading) {
     return (
-      <div className="bg-brand-surface border border-brand-border rounded-2xl p-6 shadow-sm text-center h-full flex flex-col items-center justify-center">
-        <div className="flex items-center justify-center gap-2 text-xs text-text-muted">
-          <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" />
+      <div className="bg-[#141416] border border-[#27272A] rounded-xl p-6 text-center h-full flex flex-col items-center justify-center">
+        <div className="flex items-center justify-center gap-2 text-xs text-[#8A8D93]">
+          <RefreshCw className="w-4 h-4 animate-spin text-[#C8102E]" />
           Loading workout consistency heatmap...
         </div>
       </div>
@@ -55,12 +61,12 @@ export function MemberAttendanceSection({ weeksCount = 16 }) {
 
   if (error) {
     return (
-      <div className="bg-brand-surface border border-brand-border rounded-2xl p-5 shadow-sm flex items-center justify-between text-xs text-text-muted h-full">
+      <div className="bg-[#141416] border border-[#27272A] rounded-xl p-5 flex items-center justify-between text-xs text-[#8A8D93] h-full">
         <span>Could not load attendance activity.</span>
         <button
           type="button"
           onClick={fetchHistory}
-          className="text-emerald-400 hover:underline font-semibold"
+          className="text-[#C8102E] hover:text-[#E01536] hover:underline font-semibold"
         >
           Retry
         </button>

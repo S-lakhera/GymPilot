@@ -115,14 +115,16 @@ describe("Visitor Journey E2E Integration Suite", () => {
     const { unmount: unmountLanding } = renderVisitorFlow(ROUTES.HOME);
 
     expect(
-      screen.getByRole("heading", { name: /Elevate Your Gym Experience with/i })
+      screen.getByRole("heading", { name: /FORGE STRENGTH\./i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/Role-tailored interfaces for administrators/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Precision membership passes, live floor check-ins/i)
+    ).toBeInTheDocument();
 
     // Verify CTAs for unauthenticated visitor
-    const getStartedLink = screen.getByRole("link", { name: /Get Started Free/i });
+    const exploreLink = screen.getByRole("link", { name: /Explore Memberships/i });
     const signInLink = screen.getByRole("link", { name: /Member Sign In/i });
-    expect(getStartedLink).toHaveAttribute("href", ROUTES.REGISTER);
+    expect(exploreLink).toHaveAttribute("href", "#memberships");
     expect(signInLink).toHaveAttribute("href", ROUTES.LOGIN);
 
     unmountLanding();
@@ -165,12 +167,12 @@ describe("Visitor Journey E2E Integration Suite", () => {
     // 3. Verify Registration Page experience
     const { unmount: unmountRegister } = renderVisitorFlow(ROUTES.REGISTER);
 
-    expect(screen.getByRole("heading", { name: /Create an Account/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Join GymForge/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/First Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Last Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
 
-    const switchSignInLink = screen.getByRole("link", { name: /Sign in/i });
+    const switchSignInLink = screen.getByRole("link", { name: /Sign in here/i });
     expect(switchSignInLink).toHaveAttribute("href", ROUTES.LOGIN);
 
     unmountRegister();
@@ -179,7 +181,7 @@ describe("Visitor Journey E2E Integration Suite", () => {
     renderVisitorFlow(ROUTES.LOGIN);
 
     expect(
-      screen.getByRole("heading", { name: /Sign in to GymPilot/i })
+      screen.getByRole("heading", { name: /Welcome Back/i })
     ).toBeInTheDocument();
     expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Password/i, { selector: "input" })).toBeInTheDocument();

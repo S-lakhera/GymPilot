@@ -23,7 +23,7 @@ export function TransactionFilterBar({
   totalRecords,
 }) {
   return (
-    <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+    <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#141416] p-4 rounded-xl border border-[#27272A]">
       {/* Search Input */}
       <div className="relative flex-1 max-w-sm">
         <input
@@ -31,13 +31,13 @@ export function TransactionFilterBar({
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search by member, email, or txn ref..."
-          className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="w-full bg-[#1E1E22] border border-[#27272A] rounded-lg px-3.5 py-2 text-xs text-[#F4F4F5] placeholder-[#8A8D93] focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E]"
         />
         {search && (
           <button
             type="button"
             onClick={() => onSearchChange("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 text-xs font-bold"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8D93] hover:text-[#F4F4F5] text-xs font-bold"
           >
             ×
           </button>
@@ -49,7 +49,7 @@ export function TransactionFilterBar({
         <select
           value={methodFilter}
           onChange={(e) => onMethodFilterChange(e.target.value)}
-          className="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="bg-[#1E1E22] border border-[#27272A] rounded-lg px-3 py-1.5 text-xs text-[#F4F4F5] focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
         >
           <option value="all">All Methods</option>
           <option value="UPI">UPI</option>
@@ -57,7 +57,7 @@ export function TransactionFilterBar({
           <option value="NET_BANKING">Net Banking</option>
         </select>
 
-        <div className="flex items-center bg-zinc-950 border border-zinc-800 p-1 rounded-xl overflow-x-auto">
+        <div className="flex items-center bg-[#0B0B0C] border border-[#27272A] p-1 rounded-xl overflow-x-auto">
           {[
             { id: "all", label: "All" },
             { id: "COMPLETED", label: "Completed" },
@@ -71,8 +71,8 @@ export function TransactionFilterBar({
               onClick={() => onStatusFilterChange(st.id)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                 statusFilter === st.id
-                  ? "bg-emerald-500 text-zinc-950 font-semibold"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#C8102E] text-white font-semibold"
+                  : "text-[#8A8D93] hover:text-[#F4F4F5]"
               }`}
             >
               {st.label}
@@ -80,7 +80,7 @@ export function TransactionFilterBar({
           ))}
         </div>
 
-        <span className="text-xs text-zinc-400 font-mono bg-zinc-800/80 px-2.5 py-1.5 rounded-xl border border-zinc-700/50">
+        <span className="text-xs text-[#A1A1AA] font-mono bg-[#1E1E22] px-2.5 py-1.5 rounded-lg border border-[#27272A]">
           {totalRecords} records
         </span>
       </div>
