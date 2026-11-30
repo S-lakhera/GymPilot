@@ -80,7 +80,7 @@ export function useDynamicIsland({ islandRef, pathname = '' } = {}) {
         nextManual = false;
       } else if (
         nextManual &&
-        currentY - expandAnchorYRef.current > EXTRA_SCROLL_BEFORE_RECONTRACT
+        Math.abs(currentY - expandAnchorYRef.current) > EXTRA_SCROLL_BEFORE_RECONTRACT
       ) {
         nextManual = false;
       }

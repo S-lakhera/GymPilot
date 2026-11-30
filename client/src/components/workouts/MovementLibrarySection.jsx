@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Dumbbell, ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
+import React, { useState, useMemo, useRef } from 'react';
+import { Dumbbell, ChevronDown, ChevronUp, Loader2, AlertCircle } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
 
 const MUSCLE_FILTERS = [
@@ -10,11 +10,12 @@ const MUSCLE_FILTERS = [
   { key: 'shoulders', label: 'Shoulders' },
   { key: 'arms', label: 'Arms' },
   { key: 'core', label: 'Core' },
+  { key: 'full_body', label: 'Full Body' },
   { key: 'cardio', label: 'Cardio' },
 ];
 
 const DEFAULT_FORM_CUES = {
-  chest: 'Retract shoulder blades firmly onto the bench, lower under a 2-second controlled eccentric, and drive explosively without bouncing.',
+  chest: 'Depress and retract your shoulder blades, lower through a 2-second controlled eccentric, and press smoothly through the pecs without flaring elbows.',
   back: 'Initiate the pull by driving elbows down toward your hips while maintaining a neutral braced lumbar spine throughout every rep.',
   legs: 'Root feet through heel and mid-foot, keep knees tracking in line with toes, and brace your core hard before descending.',
   shoulders: 'Stack wrists directly over elbows, keep ribcage braced down without lumbar arch, and control the lowering phase cleanly.',
@@ -37,13 +38,19 @@ function formatLabel(value) {
  * Section A — Movement & Form Library (Live Catalog from GET /api/workouts/exercises).
  * Filterable by primary muscle group with expandable biomechanical form cues.
  *
- * @param {{ exercises?: Array<object>, isLoading?: boolean }} props
+ * @param {{ exercises?: Array<object>, isLoading?: boolean, error?: string|null, onRetry?: () => void }} props
  * @returns {JSX.Element}
  */
-export function MovementLibrarySection({ exercises = [], isLoading = false }) {
+export function MovementLibrarySection({
+  exercises = [],
+  isLoading = false,
+  error = null,
+  onRetry = null,
+}) {
   const [selectedMuscle, setSelectedMuscle] = useState('all');
   const [expandedMap, setExpandedMap] = useState({});
   const [showAll, setShowAll] = useState(false);
+  const tabRefs = useRef([]);
 
   const filteredExercises = useMemo(() => {
     if (selectedMuscle === 'all') return exercises;
@@ -59,6 +66,34 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
   const handleToggleCue = (idKey) => {
     setExpandedMap((prev) => ({ ...prev, [idKey]: !prev[idKey] }));
   };
+
+  const selectFilterAtIndex = (index) => {
+    const nextFilter = MUSCLE_FILTERS[index];
+    if (!nextFilter) return;
+    setSelectedMuscle(nextFilter.key);
+    setShowAll(false);
+    tabRefs.current[index]?.focus();
+  };
+
+  const handleTabKeyDown = (e, index) => {
+    const lastIndex = MUSCLE_FILTERS.length - 1;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      selectFilterAtIndex(index === lastIndex ? 0 : index + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      selectFilterAtIndex(index === 0 ? lastIndex : index - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      selectFilterAtIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      selectFilterAtIndex(lastIndex);
+    }
+  };
+
+  const activeTabId = `movement-filter-tab-${selectedMuscle}`;
+  const panelId = 'movement-library-panel';
 
   return (
     <section aria-labelledby="movement-library-heading" className="space-y-5 pt-4">
@@ -90,20 +125,27 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
         aria-label="Filter exercise library by muscle group"
         className="flex items-center gap-2 overflow-x-auto pb-1"
       >
-        {MUSCLE_FILTERS.map((filter) => {
+        {MUSCLE_FILTERS.map((filter, index) => {
           const isActive = selectedMuscle === filter.key;
           return (
             <button
               key={filter.key}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              id={`movement-filter-tab-${filter.key}`}
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls={panelId}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => {
                 setSelectedMuscle(filter.key);
                 setShowAll(false);
               }}
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
               className={cn(
-                'px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors',
+                'px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]',
                 isActive
                   ? 'bg-[#C8102E] text-white shadow-[0_0_16px_rgba(200,16,46,0.28)]'
                   : 'bg-[#1E1E22] text-[#8A8D93] border border-[#27272A] hover:text-[#F4F4F5] hover:border-[#3F3F46]'
@@ -115,10 +157,31 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
         })}
       </div>
 
+      <div
+        id={panelId}
+        role="tabpanel"
+        aria-labelledby={activeTabId}
+        tabIndex={0}
+        className="focus:outline-none"
+      >
       {isLoading ? (
         <div className="p-10 text-center bg-[#141416] border border-[#27272A] rounded-xl text-xs text-[#8A8D93] space-y-2">
           <Loader2 className="w-5 h-5 animate-spin mx-auto text-[#C8102E]" />
           <p>Loading club movement catalog...</p>
+        </div>
+      ) : error ? (
+        <div className="p-8 text-center bg-rose-500/10 border border-rose-500/20 rounded-xl text-xs text-rose-300 space-y-2">
+          <AlertCircle className="w-5 h-5 mx-auto text-rose-400" />
+          <p>{error}</p>
+          {typeof onRetry === 'function' && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="px-3.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition-colors font-semibold"
+            >
+              Retry Catalog
+            </button>
+          )}
         </div>
       ) : filteredExercises.length === 0 ? (
         <div className="p-8 text-center bg-[#141416] border border-[#27272A] rounded-xl text-xs text-[#8A8D93]">
@@ -203,6 +266,7 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
           )}
         </>
       )}
+      </div>
     </section>
   );
 }

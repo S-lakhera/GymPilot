@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -44,6 +44,8 @@ export function RegisterPage() {
   const navTimeoutRef = useRef(null);
   const coldStartTimeoutRef = useRef(null);
   const modalCardRef = useRef(null);
+  const isMountedRef = useRef(true);
+  const submissionIdRef = useRef(0);
 
   const {
     register,
@@ -76,25 +78,37 @@ export function RegisterPage() {
     return cleanup;
   }, []);
 
+  const dismissModal = useCallback(() => {
+    submissionIdRef.current += 1;
+    if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
+    if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+    navigate(ROUTES.HOME);
+  }, [navigate]);
+
   useEffect(() => {
+    isMountedRef.current = true;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        navigate(ROUTES.HOME);
+        dismissModal();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      isMountedRef.current = false;
+      submissionIdRef.current += 1;
       window.removeEventListener('keydown', handleKeyDown);
       if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
     };
-  }, [navigate]);
+  }, [dismissModal]);
 
   const onSubmit = async (data) => {
+    const submissionId = ++submissionIdRef.current;
     setSuccessMsg(null);
     if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
 
     coldStartTimeoutRef.current = setTimeout(() => {
+      if (!isMountedRef.current || submissionId !== submissionIdRef.current) return;
       showToast({
         type: 'warning',
         message: 'Waking up server: Free-tier instance spin-up in progress. Please wait a few seconds...',
@@ -105,6 +119,10 @@ export function RegisterPage() {
     try {
       const user = await registerUser(data);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+      if (!isMountedRef.current || submissionId !== submissionIdRef.current) {
+        return;
+      }
+
       const greeting = `Welcome to GymForge, ${user.firstName}!`;
       setSuccessMsg(`${greeting} Opening your dashboard...`);
       showToast({
@@ -114,10 +132,14 @@ export function RegisterPage() {
       });
 
       navTimeoutRef.current = setTimeout(() => {
+        if (!isMountedRef.current || submissionId !== submissionIdRef.current) return;
         navigate(ROUTES.DASHBOARD, { replace: true });
       }, 400);
     } catch (err) {
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+      if (!isMountedRef.current || submissionId !== submissionIdRef.current) {
+        return;
+      }
       mapServerErrorsToForm(err, setError);
     }
   };
@@ -130,7 +152,7 @@ export function RegisterPage() {
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0B0C]/75 backdrop-blur-md overflow-y-auto"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
-            navigate(ROUTES.HOME);
+            dismissModal();
           }
         }}
       >
@@ -144,7 +166,7 @@ export function RegisterPage() {
           {/* Close Button */}
           <button
             type="button"
-            onClick={() => navigate(ROUTES.HOME)}
+            onClick={dismissModal}
             aria-label="Close authentication modal"
             className="absolute top-4 right-4 p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
           >

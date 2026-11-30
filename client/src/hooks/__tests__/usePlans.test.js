@@ -98,4 +98,24 @@ describe("usePlans Hook", () => {
     expect(result.current.filteredPlans).toHaveLength(1);
     expect(result.current.filteredPlans[0].name).toBe("Yoga Flex 30");
   });
+
+  it("preserves live plans when categories request fails", async () => {
+    const mockPlans = [
+      { id: 10, name: "Strength 30", categoryId: 1, price: 1999 },
+    ];
+
+    planApi.listPlans.mockResolvedValueOnce(mockPlans);
+    categoryApi.listCategories.mockRejectedValueOnce(new Error("Categories unavailable"));
+
+    const { result } = renderHook(() => usePlans());
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    expect(result.current.plans).toEqual(mockPlans);
+    expect(result.current.filteredPlans).toEqual(mockPlans);
+    expect(result.current.categories).toEqual([]);
+    expect(result.current.error).toBeNull();
+  });
 });

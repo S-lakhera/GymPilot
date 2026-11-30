@@ -65,7 +65,6 @@ export function CoachingHeroBanner({
         <video
           ref={videoRef}
           src="/media/coaching-session.mp4"
-          autoPlay
           loop
           muted
           playsInline
@@ -113,7 +112,6 @@ export function CoachingHeroBanner({
       <video
         ref={videoRef}
         src="/media/coaching-session.mp4"
-        autoPlay
         loop
         muted
         playsInline

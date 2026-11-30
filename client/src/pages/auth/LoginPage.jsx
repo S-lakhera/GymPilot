@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -46,6 +46,8 @@ export function LoginPage() {
   const navTimeoutRef = useRef(null);
   const coldStartTimeoutRef = useRef(null);
   const modalCardRef = useRef(null);
+  const isMountedRef = useRef(true);
+  const submissionIdRef = useRef(0);
 
   const {
     register,
@@ -76,19 +78,29 @@ export function LoginPage() {
     return cleanup;
   }, []);
 
+  const dismissModal = useCallback(() => {
+    submissionIdRef.current += 1;
+    if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
+    if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+    navigate(ROUTES.HOME);
+  }, [navigate]);
+
   useEffect(() => {
+    isMountedRef.current = true;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        navigate(ROUTES.HOME);
+        dismissModal();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      isMountedRef.current = false;
+      submissionIdRef.current += 1;
       window.removeEventListener('keydown', handleKeyDown);
       if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
     };
-  }, [navigate]);
+  }, [dismissModal]);
 
   const fromLocation = location.state?.from;
   const destination = fromLocation
@@ -98,10 +110,12 @@ export function LoginPage() {
     : ROUTES.DASHBOARD;
 
   const onSubmit = async (data) => {
+    const submissionId = ++submissionIdRef.current;
     setSuccessMsg(null);
     if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
 
     coldStartTimeoutRef.current = setTimeout(() => {
+      if (!isMountedRef.current || submissionId !== submissionIdRef.current) return;
       showToast({
         type: 'warning',
         message: 'Waking up server: Free-tier instance spin-up in progress. Please wait a few seconds...',
@@ -112,6 +126,10 @@ export function LoginPage() {
     try {
       const user = await login(data);
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+      if (!isMountedRef.current || submissionId !== submissionIdRef.current) {
+        return;
+      }
+
       const greeting = `Welcome back, ${user.firstName}!`;
       setSuccessMsg(`${greeting} Redirecting...`);
       showToast({
@@ -121,10 +139,14 @@ export function LoginPage() {
       });
 
       navTimeoutRef.current = setTimeout(() => {
+        if (!isMountedRef.current || submissionId !== submissionIdRef.current) return;
         navigate(destination, { replace: true });
       }, 350);
     } catch (err) {
       if (coldStartTimeoutRef.current) clearTimeout(coldStartTimeoutRef.current);
+      if (!isMountedRef.current || submissionId !== submissionIdRef.current) {
+        return;
+      }
       mapServerErrorsToForm(err, setError);
     }
   };
@@ -144,7 +166,7 @@ export function LoginPage() {
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0B0C]/75 backdrop-blur-md overflow-y-auto"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
-            navigate(ROUTES.HOME);
+            dismissModal();
           }
         }}
       >
@@ -158,7 +180,7 @@ export function LoginPage() {
           {/* Close Button */}
           <button
             type="button"
-            onClick={() => navigate(ROUTES.HOME)}
+            onClick={dismissModal}
             aria-label="Close authentication modal"
             className="absolute top-4 right-4 p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
           >
@@ -289,48 +311,50 @@ export function LoginPage() {
             </Button>
           </form>
 
-          {/* Quick Demo Access (Available in Dev & Production) */}
-          <div className="pt-2 space-y-2.5">
-            <div className="relative flex items-center justify-center">
-              <div className="border-t border-[#27272A] w-full" />
-              <span className="bg-[#141416] px-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A8D93] whitespace-nowrap">
-                Quick Demo Access
-              </span>
-              <div className="border-t border-[#27272A] w-full" />
+          {/* Quick Demo Access (Dev Only) */}
+          {import.meta.env.DEV && (
+            <div className="pt-2 space-y-2.5">
+              <div className="relative flex items-center justify-center">
+                <div className="border-t border-[#27272A] w-full" />
+                <span className="bg-[#141416] px-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A8D93] whitespace-nowrap">
+                  Quick Demo Access
+                </span>
+                <div className="border-t border-[#27272A] w-full" />
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
+                  disabled={isSubmitting}
+                  className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
+                  <span>Admin</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('trainer.alex@gympilot.com', 'Password@123')}
+                  disabled={isSubmitting}
+                  className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Users className="w-3.5 h-3.5 text-[#C8102E]" />
+                  <span>Trainer</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
+                  disabled={isSubmitting}
+                  className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
+                  <span>Member</span>
+                </button>
+              </div>
             </div>
-
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
-                disabled={isSubmitting}
-                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
-              >
-                <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
-                <span>Admin</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('trainer.alex@gympilot.com', 'Password@123')}
-                disabled={isSubmitting}
-                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
-              >
-                <Users className="w-3.5 h-3.5 text-[#C8102E]" />
-                <span>Trainer</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
-                disabled={isSubmitting}
-                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
-              >
-                <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
-                <span>Member</span>
-              </button>
-            </div>
-          </div>
+          )}
 
           {/* Footer Link */}
           <p className="text-center text-xs text-[#8A8D93] pt-2 border-t border-[#27272A]">

@@ -355,4 +355,48 @@ describe('MemberWorkoutsPage Component', () => {
     expect(condImg).toHaveAttribute('src', '/media/discipline-conditioning.webp');
     expect(mobImg).toHaveAttribute('src', '/media/discipline-mobility.webp');
   });
+
+  it('supports Full Body filter tab, arrow-key navigation, and retries failed catalog without blocking routine', async () => {
+    workoutApi.getMyPlan.mockResolvedValueOnce(mockPlan);
+    coachingApi.getMemberStatus.mockResolvedValueOnce({ currentAssignment: null, pendingRequest: null });
+    workoutApi.getExercises
+      .mockRejectedValueOnce(new Error('Catalog service unavailable'))
+      .mockResolvedValueOnce([
+        {
+          id: 9,
+          name: 'Burpee Complex',
+          muscleGroup: 'full_body',
+          equipment: 'Bodyweight',
+          category: 'conditioning',
+        },
+      ]);
+
+    render(
+      <MemoryRouter>
+        <MemberWorkoutsPage />
+      </MemoryRouter>
+    );
+
+    // Routine renders alongside catalog error
+    await waitFor(() => {
+      expect(screen.getByText('Hypertrophy 3-Day Push/Pull/Legs Split')).toBeInTheDocument();
+      expect(screen.getByText('Catalog service unavailable')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /retry catalog/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Burpee Complex')).toBeInTheDocument();
+    });
+
+    const allTab = screen.getByRole('tab', { name: 'All' });
+    allTab.focus();
+    fireEvent.keyDown(allTab, { key: 'End' });
+    expect(screen.getByRole('tab', { name: 'Cardio' })).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Cardio' }), { key: 'ArrowLeft' });
+    const fullBodyTab = screen.getByRole('tab', { name: 'Full Body' });
+    expect(fullBodyTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Burpee Complex')).toBeInTheDocument();
+  });
 });

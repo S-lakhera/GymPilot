@@ -21,18 +21,18 @@ export function MemberAttendanceSection({
     const currentSeq = ++requestSeqRef.current;
     setIsLoading(true);
     setError(null);
+    onStatsLoaded?.(undefined);
     try {
       const res = await attendanceApi.getMyHistory({ limit: 1, days: weeksCount * 7 });
       if (currentSeq === requestSeqRef.current) {
         setData(res);
         setError(null);
-        if (onStatsLoaded && res?.stats) {
-          onStatsLoaded(res.stats);
-        }
+        onStatsLoaded?.(res?.stats ?? null);
       }
     } catch (err) {
       if (currentSeq === requestSeqRef.current) {
         setError(err.message || 'Failed to load attendance activity.');
+        onStatsLoaded?.(null);
       }
     } finally {
       if (currentSeq === requestSeqRef.current) {

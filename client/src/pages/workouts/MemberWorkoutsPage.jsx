@@ -36,6 +36,8 @@ export function MemberWorkoutsPage() {
   const { showToast } = useToast();
   const [plan, setPlan] = useState(null);
   const [exercises, setExercises] = useState([]);
+  const [isExercisesLoading, setIsExercisesLoading] = useState(true);
+  const [exercisesError, setExercisesError] = useState(null);
   const [coach, setCoach] = useState(null);
   const [pendingRequest, setPendingRequest] = useState(null);
   const [isRequestCoachOpen, setIsRequestCoachOpen] = useState(false);
@@ -47,23 +49,16 @@ export function MemberWorkoutsPage() {
   // Local storage synced checklist: { [exerciseIdOrIndex]: boolean }
   const [completedMap, setCompletedMap] = useState({});
 
-  const loadData = useCallback(async () => {
+  const loadRoutineData = useCallback(async () => {
     setIsLoading(true);
     setError(null);
     try {
-      const fetchExercises =
-        typeof workoutApi.getExercises === 'function'
-          ? workoutApi.getExercises().catch(() => [])
-          : Promise.resolve([]);
-
-      const [planData, coachingStatus, exerciseCatalog] = await Promise.all([
+      const [planData, coachingStatus] = await Promise.all([
         workoutApi.getMyPlan(),
         coachingApi.getMemberStatus(),
-        fetchExercises,
       ]);
 
       setPlan(planData || null);
-      setExercises(Array.isArray(exerciseCatalog) ? exerciseCatalog : []);
 
       const rawAssignment = coachingStatus?.currentAssignment || coachingStatus?.assignment;
       if (rawAssignment) {
@@ -117,9 +112,30 @@ export function MemberWorkoutsPage() {
     }
   }, []);
 
+  const loadExercisesCatalog = useCallback(async () => {
+    if (typeof workoutApi.getExercises !== 'function') {
+      setExercises([]);
+      setExercisesError(null);
+      setIsExercisesLoading(false);
+      return;
+    }
+
+    setIsExercisesLoading(true);
+    setExercisesError(null);
+    try {
+      const exerciseCatalog = await workoutApi.getExercises();
+      setExercises(Array.isArray(exerciseCatalog) ? exerciseCatalog : []);
+    } catch (err) {
+      setExercisesError(err?.message || 'Failed to load club movement catalog.');
+    } finally {
+      setIsExercisesLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    loadRoutineData();
+    loadExercisesCatalog();
+  }, [loadRoutineData, loadExercisesCatalog]);
 
   const handleCancelRequest = async (requestId) => {
     if (!requestId) return;
@@ -127,7 +143,7 @@ export function MemberWorkoutsPage() {
     try {
       await coachingApi.cancelRequest(requestId);
       showToast({ type: 'info', message: 'Coaching request cancelled successfully.' });
-      await loadData();
+      await loadRoutineData();
     } catch (err) {
       showToast({ type: 'danger', message: err.message || 'Failed to cancel coaching request.' });
     } finally {
@@ -212,7 +228,11 @@ export function MemberWorkoutsPage() {
               {plan ? `${plan.days?.length || 0} Split Sessions` : 'Guided Coaching Ready'}
             </span>
             <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#8A8D93] tabular-nums">
-              {exercises.length} Form Reference Movements
+              {isExercisesLoading
+                ? 'Loading Form Reference...'
+                : exercisesError
+                ? 'Movement Catalog Unavailable'
+                : `${exercises.length} Form Reference Movements`}
             </span>
           </>
         }
@@ -240,7 +260,7 @@ export function MemberWorkoutsPage() {
           <p>{error}</p>
           <button
             type="button"
-            onClick={loadData}
+            onClick={loadRoutineData}
             className="px-3.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition-colors"
           >
             Retry
@@ -725,7 +745,12 @@ export function MemberWorkoutsPage() {
       </div>
 
       {/* Section A — Movement & Form Library (Live Catalog) */}
-      <MovementLibrarySection exercises={exercises} isLoading={isLoading} />
+      <MovementLibrarySection
+        exercises={exercises}
+        isLoading={isExercisesLoading}
+        error={exercisesError}
+        onRetry={loadExercisesCatalog}
+      />
 
       {/* Section B — Training & Recovery Visual Guide */}
       <TrainingRecoveryGuideSection />
@@ -734,7 +759,7 @@ export function MemberWorkoutsPage() {
       <RequestCoachModal
         isOpen={isRequestCoachOpen}
         onClose={() => setIsRequestCoachOpen(false)}
-        onSuccess={loadData}
+        onSuccess={loadRoutineData}
       />
     </div>
   );

@@ -18,9 +18,13 @@ const MARQUEE_ITEMS = [
 export function DisciplineMarquee({ onHoverChange }) {
   const trackRef = useRef(null);
 
-  const renderSegment = (prefix) =>
+  const renderSegment = (prefix, isDuplicate = false) =>
     MARQUEE_ITEMS.map((item) => (
-      <span key={`${prefix}-${item}`} className="inline-flex items-center gap-6 shrink-0">
+      <span
+        key={`${prefix}-${item}`}
+        aria-hidden={isDuplicate ? 'true' : undefined}
+        className="inline-flex items-center gap-6 shrink-0"
+      >
         <span className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.16em] text-[#F4F4F5]">
           {item}
         </span>
@@ -40,10 +44,10 @@ export function DisciplineMarquee({ onHoverChange }) {
     >
       <div
         ref={trackRef}
-        className="marquee-track flex items-center gap-6 w-max will-change-transform"
+        className="marquee-track flex items-center gap-6 pr-6 w-max will-change-transform"
       >
         {renderSegment('a')}
-        {renderSegment('b')}
+        {renderSegment('b', true)}
       </div>
     </section>
   );

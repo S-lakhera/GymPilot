@@ -8,6 +8,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function seedDatabase() {
+  if (env.nodeEnv === 'production' && !process.argv.includes('--force')) {
+    console.error(
+      '❌  Refusing to seed shared demo accounts into production. Pass --force only for non-production staging.'
+    );
+    process.exit(1);
+  }
+
   console.log(`\n==============================================`);
   console.log(`🌱  Seeding GymPilot Database with Sample Data...`);
   console.log(`==============================================`);

@@ -62,7 +62,7 @@ export function PastPassesTable({ passes }) {
                 <td className="py-3.5 px-4 text-right">
                   <Link
                     to={`${ROUTES.PLANS}?category=${pass.category_id || ""}`}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold text-[#C8102E] hover:text-[#E01536] hover:bg-[#1E1E22] transition-colors"
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-[#1E1E22] transition-colors"
                   >
                     Re-subscribe →
                   </Link>

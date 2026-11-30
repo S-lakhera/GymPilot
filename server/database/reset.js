@@ -8,6 +8,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function resetDatabase() {
+  if (env.nodeEnv === "production" && !process.argv.includes("--force")) {
+    console.error(
+      "❌  Refusing to drop and seed demo accounts into production. Pass --force only for non-production staging."
+    );
+    process.exit(1);
+  }
+
   console.log(`\n==============================================`);
   console.log(`⚠️   Resetting GymPilot Database...`);
   console.log(`==============================================`);

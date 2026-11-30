@@ -30,7 +30,7 @@ export function Phase6RoadmapCard() {
         </div>
 
         <div className="mt-4 pt-3 border-t border-[#27272A] text-xs text-[#8A8D93] flex items-center justify-between">
-          <span>0 Assigned Clients</span>
+          <span>Roster Live</span>
           <Link
             to={ROUTES.COACHING}
             className="font-semibold text-[#C8102E] hover:text-[#E01536] inline-flex items-center gap-1"

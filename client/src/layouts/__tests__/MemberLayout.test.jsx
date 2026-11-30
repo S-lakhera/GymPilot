@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { MemberLayout } from '../MemberLayout.jsx';
@@ -24,7 +24,7 @@ describe('MemberLayout Component', () => {
     setScrollY(0);
   });
 
-  it('renders 4 navigation items excluding Coaching', () => {
+  it('orders Workouts before Passes, hides Profile on desktop center nav, and keeps 4 items on mobile bottom nav', () => {
     render(
       <MemoryRouter>
         <MemberLayout>
@@ -33,11 +33,25 @@ describe('MemberLayout Component', () => {
       </MemoryRouter>
     );
 
-    // Verify presence of 4 primary navigation tabs
-    expect(screen.getAllByText('Dashboard').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Passes').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Workouts').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Profile').length).toBeGreaterThan(0);
+    // Desktop center nav: Dashboard -> Workouts -> Passes (no Profile link)
+    const desktopNav = screen.getByRole('navigation', { name: /^member navigation$/i });
+    const desktopLinks = within(desktopNav).getAllByRole('link');
+    expect(desktopLinks.map((el) => el.textContent.trim())).toEqual([
+      'Dashboard',
+      'Workouts',
+      'Passes',
+    ]);
+    expect(within(desktopNav).queryByText('Profile')).not.toBeInTheDocument();
+
+    // Mobile bottom nav: Dashboard -> Workouts -> Passes -> Profile
+    const mobileNav = screen.getByRole('navigation', { name: /mobile member navigation/i });
+    const mobileLinks = within(mobileNav).getAllByRole('link');
+    expect(mobileLinks.map((el) => el.textContent.trim())).toEqual([
+      'Dashboard',
+      'Workouts',
+      'Passes',
+      'Profile',
+    ]);
 
     // Verify Coaching is NOT rendered in member navigation
     expect(screen.queryByText('Coaching')).not.toBeInTheDocument();
@@ -95,5 +109,37 @@ describe('MemberLayout Component', () => {
       window.dispatchEvent(new Event('scroll'));
     });
     expect(screen.queryByRole('button', { name: /expand navigation/i })).not.toBeInTheDocument();
+  });
+
+  it('supports keyboard navigation for account menus and keeps mobile menu open on scroll contraction', () => {
+    render(
+      <MemoryRouter>
+        <MemberLayout>
+          <div>Member Content</div>
+        </MemberLayout>
+      </MemoryRouter>
+    );
+
+    const mobileTrigger = screen.getByRole('button', { name: /member account menu/i });
+    fireEvent.keyDown(mobileTrigger, { key: 'Enter' });
+
+    const menuItems = screen.getAllByRole('menuitem');
+    expect(menuItems.length).toBeGreaterThanOrEqual(2);
+    expect(document.activeElement).toBe(menuItems[0]);
+
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(menuItems[1]);
+
+    // Scroll past contraction threshold -> mobile menu stays open
+    act(() => {
+      setScrollY(160);
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+
+    // Escape closes menu and restores focus to trigger
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(mobileTrigger);
   });
 });

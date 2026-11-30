@@ -26,7 +26,7 @@ import { DashboardSkeleton } from "../../components/dashboard/DashboardSkeleton.
 export function MemberDashboard() {
   const { user } = useAuth();
   const { data, isLoading, isRefreshing, error, refresh } = useDashboard(USER_ROLES.MEMBER);
-  const [attendanceStats, setAttendanceStats] = useState(null);
+  const [attendanceStats, setAttendanceStats] = useState(undefined);
   const [attendanceRefreshKey, setAttendanceRefreshKey] = useState(0);
   const containerRef = useRef(null);
 
@@ -106,7 +106,19 @@ export function MemberDashboard() {
     (q) => q.categoryName === primaryPass?.categoryName
   );
 
-  const currentStreak = attendanceStats?.currentStreak ?? 0;
+  const hasAttendanceStreak =
+    attendanceStats !== null &&
+    attendanceStats !== undefined &&
+    typeof attendanceStats.currentStreak === "number";
+  const currentStreak = hasAttendanceStreak ? attendanceStats.currentStreak : null;
+  const streakLabel =
+    currentStreak !== null
+      ? currentStreak === 0
+        ? "START YOUR STREAK"
+        : `${currentStreak}-DAY STREAK`
+      : attendanceStats === null
+      ? "STREAK UNAVAILABLE"
+      : "CHECKING STREAK...";
   const firstName = user?.firstName || "Member";
 
   return (
@@ -157,7 +169,7 @@ export function MemberDashboard() {
             <div className="mt-6 flex flex-wrap items-center gap-2.5 tabular-nums">
               <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#F4F4F5]">
                 <Flame className="w-3.5 h-3.5 text-[#C8102E]" aria-hidden="true" />
-                <span>{currentStreak === 0 ? "START YOUR STREAK" : `${currentStreak}-DAY STREAK`}</span>
+                <span>{streakLabel}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA]">
                 <Activity className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />

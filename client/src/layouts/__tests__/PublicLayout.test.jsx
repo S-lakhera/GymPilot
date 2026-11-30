@@ -1,13 +1,17 @@
 import React from 'react';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { PublicLayout } from '../PublicLayout.jsx';
 
+const mockUseAuth = vi.fn();
 vi.mock('../../hooks/useAuth.js', () => ({
-  useAuth: () => ({
-    isAuthenticated: false,
-  }),
+  useAuth: () => mockUseAuth(),
+}));
+
+const mockUsePwa = vi.fn();
+vi.mock('../../hooks/usePwa.js', () => ({
+  usePwa: () => mockUsePwa(),
 }));
 
 const setScrollY = (value) => {
@@ -21,9 +25,19 @@ const setScrollY = (value) => {
 describe('PublicLayout Dynamic Island & Mobile Header', () => {
   beforeEach(() => {
     setScrollY(0);
+    mockUseAuth.mockReturnValue({
+      isAuthenticated: false,
+      user: null,
+      role: null,
+      logout: vi.fn(),
+    });
+    mockUsePwa.mockReturnValue({
+      isInstallable: true,
+      installApp: vi.fn(),
+    });
   });
 
-  it('renders expanded desktop Dynamic Island at top of page (scrollY <= 100)', () => {
+  it('renders expanded desktop Dynamic Island at top of page with Disciplines, Workspaces, Memberships order', () => {
     render(
       <MemoryRouter>
         <PublicLayout>
@@ -34,9 +48,14 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
 
     const island = screen.getByTestId('public-dynamic-island');
     expect(island).toBeInTheDocument();
-    expect(screen.getByText('Disciplines')).toBeInTheDocument();
-    expect(screen.getByText('Memberships')).toBeInTheDocument();
-    expect(screen.getByText('Workspaces')).toBeInTheDocument();
+
+    const primaryNav = screen.getByRole('navigation', { name: /primary sections/i });
+    const navLinks = within(primaryNav).getAllByRole('link');
+    expect(navLinks.map((el) => el.textContent.trim())).toEqual([
+      'Disciplines',
+      'Workspaces',
+      'Memberships',
+    ]);
     expect(screen.queryByRole('button', { name: /expand navigation/i })).not.toBeInTheDocument();
   });
 
@@ -111,7 +130,14 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
     expect(screen.getByRole('button', { name: /expand navigation/i })).toBeInTheDocument();
   });
 
-  it('toggles mobile sticky header section links menu', () => {
+  it('removes hamburger menu on mobile and renders profile pill + download icon for authenticated users', () => {
+    mockUseAuth.mockReturnValue({
+      isAuthenticated: true,
+      user: { firstName: 'Rahul', lastName: 'Sharma', role: 'member' },
+      role: 'member',
+      logout: vi.fn(),
+    });
+
     render(
       <MemoryRouter>
         <PublicLayout>
@@ -120,13 +146,36 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
       </MemoryRouter>
     );
 
-    const toggleBtn = screen.getByRole('button', { name: /toggle section navigation/i });
-    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+    // No hamburger menu or mobile section links drawer
+    expect(screen.queryByRole('button', { name: /toggle section navigation/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: /mobile sections/i })).not.toBeInTheDocument();
 
-    fireEvent.click(toggleBtn);
-    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('navigation', { name: /mobile sections/i })).toBeInTheDocument();
+    // Desktop right utility cluster shows profile pill to the left of Dashboard button
+    const accountNav = screen.getByRole('navigation', { name: /account actions/i });
+    const accountButtons = within(accountNav).getAllByRole('button');
+    // Install icon, profile pill, Dashboard button
+    expect(accountButtons.some((btn) => btn.textContent.includes('Rahul'))).toBe(true);
+    const profileBtn = accountButtons.find((btn) => btn.textContent.includes('Rahul'));
+    const dashboardBtn = within(accountNav).getByRole('button', { name: /dashboard/i });
+    expect(
+      profileBtn.compareDocumentPosition(dashboardBtn) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+
+    // Mobile header renders download icon + profile pill without Dashboard button or hamburger
+    const mobileHeader = screen.getByTestId('public-mobile-header');
+    expect(
+      within(mobileHeader).getByRole('button', { name: /install gymforge app/i })
+    ).toBeInTheDocument();
+    expect(
+      within(mobileHeader).queryByRole('button', { name: /dashboard/i })
+    ).not.toBeInTheDocument();
+    const mobileMenuBtn = within(mobileHeader).getByRole('button', { name: /account menu/i });
+    expect(mobileMenuBtn).toHaveTextContent('Rahul');
+
+    // Clicking profile pill opens account menu
+    fireEvent.click(mobileMenuBtn);
+    expect(screen.getByRole('menuitem', { name: /profile & security/i })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /sign out/i })).toBeInTheDocument();
   });
 
   it('performs smooth width/height FLIP morphing on both contraction and expansion', () => {

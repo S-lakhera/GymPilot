@@ -1,13 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Outlet, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Ticket,
   ClipboardList,
   User,
-  LogOut,
-  ChevronDown,
-  ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
 import { useDynamicIsland } from '../hooks/useDynamicIsland.js';
@@ -16,18 +13,23 @@ import { cn } from '../utils/cn.js';
 import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
 import { NotificationBell } from '../components/notifications/NotificationBell.jsx';
+import { UserProfilePill } from '../components/common/UserProfilePill.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
 
 /**
- * Member navigation items (unified 4-item bar across desktop & mobile PWA).
- * Coaching remains unified inside the Member Workouts workspace.
+ * Member navigation items (mobile PWA bottom tab bar includes Profile;
+ * desktop Dynamic Island omits Profile since the right-side avatar pill covers it).
  */
 const MEMBER_NAV_ITEMS = [
   { to: ROUTES.DASHBOARD, icon: LayoutDashboard, label: 'Dashboard' },
-  { to: ROUTES.PASSES, icon: Ticket, label: 'Passes' },
   { to: ROUTES.WORKOUTS, icon: ClipboardList, label: 'Workouts' },
+  { to: ROUTES.PASSES, icon: Ticket, label: 'Passes' },
   { to: ROUTES.PROFILE, icon: User, label: 'Profile' },
 ];
+
+const DESKTOP_MEMBER_NAV_ITEMS = MEMBER_NAV_ITEMS.filter(
+  (item) => item.to !== ROUTES.PROFILE
+);
 
 /**
  * Member layout shell with Dynamic Island scroll-morphing top bar (desktop/tablet),
@@ -39,101 +41,17 @@ export function MemberLayout({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [desktopMenuOpen, setDesktopMenuOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const islandRef = useRef(null);
-  const desktopMenuRef = useRef(null);
-  const mobileMenuRef = useRef(null);
 
   const { isContracted, isManualExpanded, expand, contract } = useDynamicIsland({
     islandRef,
     pathname: location.pathname,
   });
 
-  // Close open avatar dropdowns when contracting island or changing route
-  useEffect(() => {
-    setDesktopMenuOpen(false);
-    setMobileMenuOpen(false);
-  }, [isContracted, location.pathname]);
-
-  useEffect(() => {
-    if (!desktopMenuOpen && !mobileMenuOpen) return undefined;
-
-    const handleOutsideClick = (e) => {
-      if (
-        desktopMenuOpen &&
-        desktopMenuRef.current &&
-        !desktopMenuRef.current.contains(e.target)
-      ) {
-        setDesktopMenuOpen(false);
-      }
-      if (
-        mobileMenuOpen &&
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(e.target)
-      ) {
-        setMobileMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setDesktopMenuOpen(false);
-        setMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [desktopMenuOpen, mobileMenuOpen]);
-
   const handleLogout = async () => {
-    setDesktopMenuOpen(false);
-    setMobileMenuOpen(false);
     await logout();
     navigate(ROUTES.HOME, { replace: true });
   };
-
-  const displayName = user?.firstName
-    ? `${user.firstName}${user?.lastName ? ` ${user.lastName[0]}.` : ''}`
-    : 'Member';
-
-  const renderAvatarMenu = () => (
-    <div
-      role="menu"
-      className="absolute right-0 mt-2 w-52 rounded-xl bg-[#141416] border border-[#27272A] shadow-2xl py-1.5 z-50 animate-fade-in"
-    >
-      <div className="px-3.5 py-2 border-b border-[#27272A] text-xs">
-        <p className="font-semibold text-[#F4F4F5] truncate">{displayName}</p>
-        <p className="text-[11px] text-[#8A8D93] uppercase tracking-wider">Member Portal</p>
-      </div>
-      <Link
-        to={ROUTES.PROFILE}
-        role="menuitem"
-        onClick={() => {
-          setDesktopMenuOpen(false);
-          setMobileMenuOpen(false);
-        }}
-        className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-[#F4F4F5] hover:bg-[#1E1E22] transition-colors"
-      >
-        <ShieldCheck className="w-4 h-4 text-[#C8102E]" />
-        <span>Profile &amp; Security</span>
-      </Link>
-      <div className="my-1 border-t border-[#27272A]" />
-      <button
-        type="button"
-        role="menuitem"
-        onClick={handleLogout}
-        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-rose-400 hover:bg-rose-950/30 transition-colors text-left"
-      >
-        <LogOut className="w-4 h-4" />
-        <span>Sign Out</span>
-      </button>
-    </div>
-  );
 
   return (
     <div className="min-h-screen bg-[#0B0B0C] text-[#F4F4F5] flex flex-col font-sans">
@@ -177,9 +95,9 @@ export function MemberLayout({ children }) {
               <BrandLogo size="md" />
             </Link>
 
-            {/* 4 Core Nav Links */}
+            {/* Core Desktop Nav Links (Profile lives in the right avatar pill) */}
             <nav aria-label="Member navigation" className="island-nav-item flex items-center gap-1 whitespace-nowrap shrink-0">
-              {MEMBER_NAV_ITEMS.map((item) => {
+              {DESKTOP_MEMBER_NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <NavLink
@@ -207,25 +125,12 @@ export function MemberLayout({ children }) {
             <div className="island-nav-item flex items-center gap-2.5 whitespace-nowrap shrink-0">
               <PwaInstallButton compact />
               <NotificationBell />
-
-              {/* User Avatar Pill & Menu */}
-              <div ref={desktopMenuRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setDesktopMenuOpen((prev) => !prev)}
-                  aria-expanded={desktopMenuOpen}
-                  aria-haspopup="menu"
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#141416] border border-[#27272A] hover:border-[#3F3F46] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
-                >
-                  <span className="w-7 h-7 rounded-full bg-[#C8102E]/20 border border-[#C8102E]/40 text-[#F4F4F5] flex items-center justify-center font-bold text-xs uppercase">
-                    {user?.firstName?.[0] || 'M'}
-                  </span>
-                  <span className="text-xs font-medium text-[#F4F4F5]">{displayName}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#8A8D93]" />
-                </button>
-
-                {desktopMenuOpen && renderAvatarMenu()}
-              </div>
+              <UserProfilePill
+                user={user}
+                role={user?.role}
+                onLogout={handleLogout}
+                closeSignal={isContracted}
+              />
             </div>
           </>
         )}
@@ -241,24 +146,14 @@ export function MemberLayout({ children }) {
           <div className="flex items-center gap-2">
             <PwaInstallButton compact />
             <NotificationBell />
-
-            <div ref={mobileMenuRef} className="relative">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-expanded={mobileMenuOpen}
-                aria-haspopup="menu"
-                aria-label="Member account menu"
-                className="flex items-center gap-1 pl-1 pr-1.5 py-1 rounded-full bg-[#141416] border border-[#27272A] hover:border-[#3F3F46] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
-              >
-                <span className="w-6 h-6 rounded-full bg-[#C8102E]/20 border border-[#C8102E]/40 text-[#F4F4F5] flex items-center justify-center font-bold text-[11px] uppercase">
-                  {user?.firstName?.[0] || 'M'}
-                </span>
-                <ChevronDown className="w-3 h-3 text-[#8A8D93]" />
-              </button>
-
-              {mobileMenuOpen && renderAvatarMenu()}
-            </div>
+            <UserProfilePill
+              user={user}
+              role={user?.role}
+              onLogout={handleLogout}
+              showName={false}
+              compact
+              ariaLabel="Member account menu"
+            />
           </div>
         </div>
       </header>

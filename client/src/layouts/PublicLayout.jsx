@@ -1,65 +1,42 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { ArrowRight, Activity, Menu, X } from 'lucide-react';
+import { ArrowRight, Activity } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
 import { useDynamicIsland } from '../hooks/useDynamicIsland.js';
 import { ROUTES } from '../utils/constants.js';
 import { cn } from '../utils/cn.js';
 import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { PwaInstallButton } from '../components/pwa/PwaInstallButton.jsx';
+import { UserProfilePill } from '../components/common/UserProfilePill.jsx';
 
 const PUBLIC_SECTIONS = [
   { href: '/#disciplines', label: 'Disciplines' },
-  { href: '/#memberships', label: 'Memberships' },
   { href: '/#workspaces', label: 'Workspaces' },
+  { href: '/#memberships', label: 'Memberships' },
 ];
 
 /**
  * Public layout shell for landing, plans catalog, and guest views.
  * Desktop (`md+`): Scroll-morphing Dynamic Island centered floating pill.
- * Mobile (`<768px`): Full-width sticky edge-to-edge glass header avoiding notch collisions.
+ * Mobile (`<768px`): Full-width sticky edge-to-edge glass header with compact download icon and profile pill / auth CTAs.
  *
  * @returns {JSX.Element}
  */
 export function PublicLayout({ children }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user, role, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const islandRef = useRef(null);
-  const mobileMenuRef = useRef(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { isContracted, isManualExpanded, expand, contract } = useDynamicIsland({
     islandRef,
     pathname: location.pathname,
   });
 
-  // Close mobile menu on route transition, outside click, or Escape
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return undefined;
-
-    const handleOutside = (e) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
-        setMobileMenuOpen(false);
-      }
-    };
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, [mobileMenuOpen]);
+  const handleLogout = async () => {
+    await logout?.();
+    navigate(ROUTES.HOME, { replace: true });
+  };
 
   return (
     <div className="min-h-screen bg-[#0B0B0C] text-[#F4F4F5] flex flex-col font-sans">
@@ -117,18 +94,26 @@ export function PublicLayout({ children }) {
               ))}
             </nav>
 
-            {/* Right: PWA Install + Auth / Dashboard CTAs */}
+            {/* Right: PWA Install + Profile Pill & Auth / Dashboard CTAs */}
             <nav aria-label="Account actions" className="island-nav-item flex items-center gap-3 whitespace-nowrap shrink-0">
               <PwaInstallButton compact />
               {isAuthenticated ? (
-                <button
-                  type="button"
-                  onClick={() => navigate(ROUTES.DASHBOARD)}
-                  className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
-                >
-                  <span>Dashboard</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <>
+                  <UserProfilePill
+                    user={user}
+                    role={role || user?.role}
+                    onLogout={handleLogout}
+                    closeSignal={isContracted}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => navigate(ROUTES.DASHBOARD)}
+                    className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors shadow-[0_0_20px_rgba(200,16,46,0.25)]"
+                  >
+                    <span>Dashboard</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </>
               ) : (
                 <>
                   <Link
@@ -152,7 +137,7 @@ export function PublicLayout({ children }) {
 
       {/* Mobile Full-Width Sticky Glass Header (< 768px) */}
       <header
-        ref={mobileMenuRef}
+        data-testid="public-mobile-header"
         className="md:hidden sticky top-0 inset-x-0 z-50 w-full bg-[#0B0B0C]/92 backdrop-blur-lg border-b border-[#27272A] pt-[env(safe-area-inset-top)]"
       >
         <div className="px-4 h-14 flex items-center justify-between gap-2">
@@ -161,15 +146,15 @@ export function PublicLayout({ children }) {
           </Link>
 
           <div className="flex items-center gap-2">
+            <PwaInstallButton compact />
             {isAuthenticated ? (
-              <button
-                type="button"
-                onClick={() => navigate(ROUTES.DASHBOARD)}
-                className="inline-flex items-center gap-1 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors"
-              >
-                <span>Dashboard</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <UserProfilePill
+                user={user}
+                role={role || user?.role}
+                onLogout={handleLogout}
+                showDashboardItem
+                ariaLabel="Account menu"
+              />
             ) : (
               <>
                 <Link
@@ -186,40 +171,8 @@ export function PublicLayout({ children }) {
                 </Link>
               </>
             )}
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-label="Toggle section navigation"
-              className="p-1.5 rounded-lg text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416] border border-[#27272A] transition-colors"
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
           </div>
         </div>
-
-        {/* Collapsible Section Links Drawer */}
-        {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile sections"
-            className="px-4 pb-4 pt-2 border-t border-[#27272A]/80 bg-[#0B0B0C]/98 space-y-1.5 animate-fade-in"
-          >
-            {PUBLIC_SECTIONS.map((sec) => (
-              <a
-                key={sec.href}
-                href={sec.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-[#8A8D93] hover:text-[#F4F4F5] hover:bg-[#141416] transition-colors"
-              >
-                {sec.label}
-              </a>
-            ))}
-            <div className="pt-2 border-t border-[#27272A]/60 flex items-center justify-between">
-              <PwaInstallButton />
-            </div>
-          </nav>
-        )}
       </header>
 
       {/* Page Content */}

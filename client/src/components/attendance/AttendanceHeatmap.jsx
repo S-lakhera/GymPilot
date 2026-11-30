@@ -225,6 +225,7 @@ export function AttendanceHeatmap({
                   {new Date().toLocaleTimeString('en-IN', {
                     hour: '2-digit',
                     minute: '2-digit',
+                    timeZone: 'Asia/Kolkata',
                   })}{' '}
                   IST • {stats.currentStreak > 0 ? 'Streak Active' : 'Ready to Check In'}
                 </span>
