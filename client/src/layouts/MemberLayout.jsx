@@ -142,7 +142,7 @@ export function MemberLayout({ children }) {
         ref={islandRef}
         data-testid="member-dynamic-island"
         className={cn(
-          'hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center transition-colors duration-300',
+          'hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center transition-colors duration-[600ms]',
           isContracted
             ? 'w-auto h-11 px-5 rounded-full bg-[#0B0B0C]/92 backdrop-blur-xl border border-[#27272A] hover:border-[#C8102E]/70 shadow-[0_10px_30px_rgba(0,0,0,0.75)] cursor-pointer justify-center'
             : cn(
@@ -159,7 +159,7 @@ export function MemberLayout({ children }) {
             onClick={expand}
             aria-expanded={false}
             aria-label="Expand navigation"
-            className="flex items-center gap-3 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] rounded-full px-1 cursor-pointer"
+            className="flex items-center gap-3 h-full whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] rounded-full px-1 cursor-pointer"
           >
             <BrandLogo size="sm" />
             <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -172,13 +172,13 @@ export function MemberLayout({ children }) {
             {/* Brand Logo */}
             <Link
               to={ROUTES.HOME}
-              className="island-nav-item inline-flex items-center group focus:outline-none"
+              className="island-nav-item inline-flex items-center whitespace-nowrap shrink-0 group focus:outline-none"
             >
               <BrandLogo size="md" />
             </Link>
 
             {/* 4 Core Nav Links */}
-            <nav aria-label="Member navigation" className="island-nav-item flex items-center gap-1">
+            <nav aria-label="Member navigation" className="island-nav-item flex items-center gap-1 whitespace-nowrap shrink-0">
               {MEMBER_NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -204,7 +204,7 @@ export function MemberLayout({ children }) {
             </nav>
 
             {/* Right Utility Cluster */}
-            <div className="island-nav-item flex items-center gap-2.5">
+            <div className="island-nav-item flex items-center gap-2.5 whitespace-nowrap shrink-0">
               <PwaInstallButton compact />
               <NotificationBell />
 

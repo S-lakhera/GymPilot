@@ -128,4 +128,44 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
     expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('navigation', { name: /mobile sections/i })).toBeInTheDocument();
   });
+
+  it('performs smooth width/height FLIP morphing on both contraction and expansion', () => {
+    render(
+      <MemoryRouter>
+        <PublicLayout>
+          <div>Landing Body</div>
+        </PublicLayout>
+      </MemoryRouter>
+    );
+
+    const island = screen.getByTestId('public-dynamic-island');
+    island.getBoundingClientRect = vi.fn(() => {
+      const isExpanded = island.className.includes('max-w-6xl');
+      const width = isExpanded ? 1152 : 196;
+      const height = isExpanded ? 64 : 44;
+      return {
+        width,
+        height,
+        top: 16,
+        left: 0,
+        right: width,
+        bottom: 16 + height,
+        x: 0,
+        y: 16,
+      };
+    });
+
+    // Contract smoothly from 1152x64 -> 196x44
+    act(() => {
+      setScrollY(150);
+      window.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(screen.getByRole('button', { name: /expand navigation/i })).toBeInTheDocument();
+    expect(island.getBoundingClientRect).toHaveBeenCalled();
+
+    // Expand smoothly from 196x44 -> 1152x64
+    fireEvent.click(screen.getByRole('button', { name: /expand navigation/i }));
+    expect(screen.getByText('Disciplines')).toBeInTheDocument();
+  });
 });

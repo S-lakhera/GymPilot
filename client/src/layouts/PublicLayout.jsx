@@ -68,7 +68,7 @@ export function PublicLayout({ children }) {
         ref={islandRef}
         data-testid="public-dynamic-island"
         className={cn(
-          'hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center transition-colors duration-300',
+          'hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center transition-colors duration-[600ms]',
           isContracted
             ? 'w-auto h-11 px-5 rounded-full bg-[#0B0B0C]/92 backdrop-blur-xl border border-[#27272A] hover:border-[#C8102E]/70 shadow-[0_10px_30px_rgba(0,0,0,0.75)] cursor-pointer justify-center'
             : cn(
@@ -85,7 +85,7 @@ export function PublicLayout({ children }) {
             onClick={expand}
             aria-expanded={false}
             aria-label="Expand navigation"
-            className="flex items-center gap-3 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] rounded-full px-1 cursor-pointer"
+            className="flex items-center gap-3 h-full whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] rounded-full px-1 cursor-pointer"
           >
             <BrandLogo size="sm" />
             <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -98,13 +98,13 @@ export function PublicLayout({ children }) {
             {/* Left: Brand Emblem */}
             <Link
               to={ROUTES.HOME}
-              className="island-nav-item inline-flex items-center group focus:outline-none"
+              className="island-nav-item inline-flex items-center whitespace-nowrap shrink-0 group focus:outline-none"
             >
               <BrandLogo size="md" />
             </Link>
 
             {/* Center: 3 Anchor Links */}
-            <nav aria-label="Primary sections" className="island-nav-item flex items-center gap-8">
+            <nav aria-label="Primary sections" className="island-nav-item flex items-center gap-8 whitespace-nowrap shrink-0">
               {PUBLIC_SECTIONS.map((sec) => (
                 <a
                   key={sec.href}
@@ -118,7 +118,7 @@ export function PublicLayout({ children }) {
             </nav>
 
             {/* Right: PWA Install + Auth / Dashboard CTAs */}
-            <nav aria-label="Account actions" className="island-nav-item flex items-center gap-3">
+            <nav aria-label="Account actions" className="island-nav-item flex items-center gap-3 whitespace-nowrap shrink-0">
               <PwaInstallButton compact />
               {isAuthenticated ? (
                 <button
