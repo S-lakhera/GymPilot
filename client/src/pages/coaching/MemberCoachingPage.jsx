@@ -20,6 +20,7 @@ import {
 import { useCoaching } from '../../hooks/useCoaching.js';
 import { formatDateIST } from '../../utils/formatters.js';
 import { ROUTES } from '../../utils/constants.js';
+import { CoachingHeroBanner } from '../../components/common/CoachingHeroBanner.jsx';
 
 export function MemberCoachingPage() {
   const [requestModalCoach, setRequestModalCoach] = useState(null);
@@ -149,46 +150,21 @@ export function MemberCoachingPage() {
   return (
     <div className="space-y-6">
       {/* Header Hero Banner with Lazy Video Accent */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#141416] border border-[#27272A] p-5 sm:p-7 shadow-lg">
-        <video
-          src="/media/coaching-session.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full sm:w-3/5 object-cover opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'linear-gradient(90deg, #0B0B0C 35%, rgba(11,11,12,0.35) 100%)',
-          }}
-        />
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#E01536] mb-1.5">
-              1-on-1 Coaching Network
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase tracking-tight text-[#F4F4F5]">
-              Personal Coaching
-            </h1>
-            <p className="text-sm text-[#A1A1AA] mt-1 max-w-2xl">
-              Connect with elite certified trainers for 1-on-1 personalized guidance and accountability.
-            </p>
-          </div>
+      <CoachingHeroBanner
+        eyebrow="1-on-1 Coaching Network"
+        title="Personal Coaching"
+        subtitle="Connect with elite certified trainers for 1-on-1 personalized guidance and accountability."
+        actions={
           <button
             onClick={refresh}
             disabled={isLoading}
-            className="self-start sm:self-auto flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             Refresh Status
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* STATE 1: ACTIVE OR PAUSED ASSIGNED COACH */}
       {assignment && (

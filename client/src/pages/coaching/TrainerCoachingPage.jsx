@@ -24,6 +24,7 @@ import { useCoaching } from '../../hooks/useCoaching.js';
 import { attendanceApi } from '../../api/attendanceApi.js';
 import { AttendanceHeatmap } from '../../components/attendance/AttendanceHeatmap.jsx';
 import { formatDateIST, formatDate } from '../../utils/formatters.js';
+import { CoachingHeroBanner } from '../../components/common/CoachingHeroBanner.jsx';
 
 export function TrainerCoachingPage() {
   const navigate = useNavigate();
@@ -241,50 +242,22 @@ export function TrainerCoachingPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       {/* Coaching Hero Banner with Lazy Video Accent */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#141416] border border-[#27272A] p-5 sm:p-7 shadow-lg">
-        <video
-          src="/media/coaching-session.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full sm:w-3/5 object-cover opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'linear-gradient(90deg, #0B0B0C 35%, rgba(11,11,12,0.35) 100%)',
-          }}
-        />
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#E01536] mb-1.5">
-              Personal Coaching Studio
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase tracking-tight text-[#F4F4F5]">
-              Coaching Roster & Client Attendance
-            </h1>
-            <p className="text-sm text-[#A1A1AA] mt-1 max-w-2xl">
-              Track assigned athletes, health conditions, active gym floor presence, and workout consistency.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={handleRefresh}
-              disabled={isLoading}
-              className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-              Refresh Roster
-            </button>
-          </div>
-        </div>
-      </div>
+      <CoachingHeroBanner
+        eyebrow="Personal Coaching Studio"
+        title="Coaching Roster & Client Attendance"
+        subtitle="Track assigned athletes, health conditions, active gym floor presence, and workout consistency."
+        actions={
+          <button
+            onClick={handleRefresh}
+            disabled={isLoading}
+            className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1E1E22]/90 border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#C8102E]/50 transition-colors disabled:opacity-50"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh Roster
+          </button>
+        }
+      />
 
       {/* Capacity & Attendance Overview Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

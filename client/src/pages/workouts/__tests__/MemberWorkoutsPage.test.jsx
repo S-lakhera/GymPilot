@@ -291,5 +291,9 @@ describe('MemberWorkoutsPage Component', () => {
 
     expect(screen.getByText('1-on-1 Personal Coaching')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /connect with a personal coach/i })).toBeInTheDocument();
+
+    const heroVideo = screen.getByTestId('coaching-hero-video');
+    expect(heroVideo).toBeInTheDocument();
+    expect(heroVideo).toHaveAttribute('src', '/media/coaching-session.mp4');
   });
 });

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { workoutApi } from '../../api/workoutApi.js';
 import { coachingApi } from '../../api/coachingApi.js';
+import { CoachingHeroBanner } from '../../components/common/CoachingHeroBanner.jsx';
 import { WorkoutPlanFormModal } from '../../components/workouts/WorkoutPlanFormModal.jsx';
 import { useToast } from '../../hooks/useToast.js';
 
@@ -169,31 +170,23 @@ export function TrainerWorkoutsPage() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#141416] border border-[#27272A] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C8102E]/10 blur-3xl" />
-        <div className="relative">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#E01536] uppercase tracking-widest mb-1.5">
-            <Dumbbell className="w-4 h-4" />
-            Trainer Coaching Workspace
-          </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F4F4F5]">
-            Workout Library & Regimens
-          </h1>
-          <p className="text-xs sm:text-sm text-[#8A8D93] mt-1">
-            Assemble multi-day split routines, target sets, and rep prescriptions for your assigned athletes.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => handleOpenCreate()}
-          className="relative px-4 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-lg shadow-[#C8102E]/25 inline-flex items-center gap-2 self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Create Workout Plan</span>
-        </button>
-      </div>
+      {/* Header Banner with Coaching Video Accent */}
+      <CoachingHeroBanner
+        icon={<Dumbbell className="w-4 h-4" />}
+        eyebrow="Trainer Coaching Workspace"
+        title="Workout Library & Regimens"
+        subtitle="Assemble multi-day split routines, target sets, and rep prescriptions for your assigned athletes."
+        actions={
+          <button
+            type="button"
+            onClick={() => handleOpenCreate()}
+            className="px-4 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-xs transition-colors shadow-lg shadow-[#C8102E]/25 inline-flex items-center gap-2"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Create Workout Plan</span>
+          </button>
+        }
+      />
 
       {/* 3 Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

@@ -96,6 +96,11 @@ describe('TrainerWorkoutsPage Component', () => {
     // Check metrics
     expect(screen.getByText('Total Authored Plans')).toBeInTheDocument();
     expect(screen.getByText('Active Client Regimens')).toBeInTheDocument();
+
+    // Check coaching hero video banner
+    const heroVideo = screen.getByTestId('coaching-hero-video');
+    expect(heroVideo).toBeInTheDocument();
+    expect(heroVideo).toHaveAttribute('src', '/media/coaching-session.mp4');
   });
 
   it('filters plans by search query', async () => {

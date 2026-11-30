@@ -26,6 +26,7 @@ import { coachingApi } from '../../api/coachingApi.js';
 import { useToast } from '../../hooks/useToast.js';
 import { formatDateIST } from '../../utils/formatters.js';
 import { ROUTES } from '../../utils/constants.js';
+import { CoachingHeroBanner } from '../../components/common/CoachingHeroBanner.jsx';
 import { RequestCoachModal } from '../../components/workouts/RequestCoachModal.jsx';
 
 export function MemberWorkoutsPage() {
@@ -184,22 +185,13 @@ export function MemberWorkoutsPage() {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Top Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#141416] border border-[#27272A] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C8102E]/10 blur-3xl" />
-        <div className="relative">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#E01536] uppercase tracking-widest mb-1.5">
-            <Dumbbell className="w-4 h-4" />
-            Member Training Workspace
-          </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F4F4F5]">
-            My Workout Regimen
-          </h1>
-          <p className="text-xs sm:text-sm text-[#8A8D93] mt-1">
-            Follow your personalized training routine, track sets and reps, and execute each movement.
-          </p>
-        </div>
-      </div>
+      {/* Top Banner with Coaching Video Accent */}
+      <CoachingHeroBanner
+        icon={<Dumbbell className="w-4 h-4" />}
+        eyebrow="Member Training Workspace"
+        title="My Workout Regimen"
+        subtitle="Follow your personalized training routine, track sets and reps, and execute each movement."
+      />
 
       {/* Main Content Area */}
       {isLoading ? (
