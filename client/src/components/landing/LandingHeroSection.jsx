@@ -27,8 +27,8 @@ export function LandingHeroSection({ isAuthenticated, role }) {
             preload="none"
             className="w-full h-full object-cover object-[center_20%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/75 via-[48%] to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/50 via-[38%] to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/10" />
         </div>
 
         {/* Left-Aligned Hero Content — identical padding & rhythm to MemberDashboard */}
