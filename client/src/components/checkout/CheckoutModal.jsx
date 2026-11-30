@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
+import { ToastContext } from "../../context/ToastContext.jsx";
 import {
   X,
   CreditCard,
@@ -50,6 +51,7 @@ export function CheckoutModal({
   const [showReceipt, setShowReceipt] = useState(false);
   const [receiptData, setReceiptData] = useState(null);
   const { isOnline } = useNetworkStatus();
+  const toastCtx = useContext(ToastContext);
 
   const dialogRef = useRef(null);
   const wasOpenRef = useRef(false);
@@ -151,6 +153,12 @@ export function CheckoutModal({
     const res = await executeCheckout();
     if (res && res.payment) {
       setShowGateway(true);
+    } else {
+      toastCtx?.showToast?.({
+        type: "danger",
+        eyebrow: "ACTION FAILED",
+        message: "Transaction incomplete. No charges were applied—try again.",
+      });
     }
   };
 
@@ -161,6 +169,20 @@ export function CheckoutModal({
       plan,
     });
     setShowReceipt(true);
+    toastCtx?.showToast?.(
+      schedulingInfo.willQueue
+        ? {
+            type: "info",
+            eyebrow: "RENEWAL QUEUED",
+            message:
+              "Renewal locked in. Queued to activate automatically upon expiry.",
+          }
+        : {
+            type: "success",
+            eyebrow: "VERIFIED",
+            message: "Pass activated. Floor access privileges are now live.",
+          },
+    );
     if (onCheckoutComplete) {
       onCheckoutComplete(confirmationResult);
     }
