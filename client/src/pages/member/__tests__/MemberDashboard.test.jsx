@@ -113,7 +113,9 @@ describe("MemberDashboard Component", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Welcome, Sneha/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 1, name: /OWN THE FLOOR,\s*Sneha\./i })
+      ).toBeInTheDocument();
     });
 
     // Primary Pass in Hero Card
@@ -179,7 +181,9 @@ describe("MemberDashboard Component", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Welcome, Sneha/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 1, name: /OWN THE FLOOR,\s*Sneha\./i })
+      ).toBeInTheDocument();
     });
 
     const container = screen.getByTestId("member-dashboard-container");
@@ -191,7 +195,11 @@ describe("MemberDashboard Component", () => {
     expect(heroVideo.className).toContain("object-[55%_25%]");
     expect(heroVideo.closest("section")?.className).toContain("lg:h-[85vh]");
 
-    expect(screen.getByText(/MEMBER DASHBOARD & CHECK-IN/i)).toBeInTheDocument();
+    expect(screen.getByText(/ATHLETE COMMAND CENTER/i)).toBeInTheDocument();
+    expect(screen.getByText(/START YOUR STREAK/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Your active pass is live, your streak is on the clock/i)
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Daily Activity Overview/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Refresh Data/i })).toBeInTheDocument();
 

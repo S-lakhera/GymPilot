@@ -187,7 +187,9 @@ describe("Member Journey E2E Integration Suite", () => {
     const { unmount: unmountDash } = renderMemberFlow(ROUTES.DASHBOARD);
 
     await waitFor(() => {
-      expect(screen.getByText(/Welcome,\s*Sneha/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 1, name: /OWN THE FLOOR,\s*Sneha\./i })
+      ).toBeInTheDocument();
     });
 
     expect(screen.getByText("Pro Strength 30")).toBeInTheDocument();

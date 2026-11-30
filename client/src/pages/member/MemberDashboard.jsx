@@ -107,6 +107,7 @@ export function MemberDashboard() {
   );
 
   const currentStreak = attendanceStats?.currentStreak ?? 0;
+  const firstName = user?.firstName || "Member";
 
   return (
     <div
@@ -114,7 +115,7 @@ export function MemberDashboard() {
       data-testid="member-dashboard-container"
       className="w-full max-w-[1440px] mx-auto space-y-6"
     >
-      {/* Kinetic Welcome Hero Banner (80–85vh first-viewport showcase, stuck far-left like landing hero) */}
+      {/* Kinetic Welcome Hero Banner (80–85vh first-viewport showcase, generous left padding & energetic rhythm) */}
       <section className="member-dash-stagger min-h-[80vh] lg:h-[85vh] rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#0B0B0C] flex items-center">
         <video
           src="/media/dashboard-back.mp4"
@@ -129,34 +130,36 @@ export function MemberDashboard() {
         />
         <div
           aria-hidden="true"
-          className="bg-gradient-to-r from-[#0B0B0C] from-[26%] via-[#0B0B0C]/70 via-[45%] to-transparent z-10 absolute inset-0 pointer-events-none"
+          className="bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/75 via-[48%] to-transparent z-10 absolute inset-0 pointer-events-none"
         />
         <div
           aria-hidden="true"
           className="bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/40 z-10 absolute inset-0 pointer-events-none"
         />
 
-        <div className="relative z-20 w-full pl-5 sm:pl-8 pr-6 py-8">
-          <div className="max-w-sm lg:max-w-[400px] flex flex-col justify-center gap-4 select-none">
-            <div className="space-y-2.5">
-              <p className="text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
-                MEMBER DASHBOARD &amp; CHECK-IN
-              </p>
-              <h1 className="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold font-display uppercase text-[#F4F4F5] leading-[0.94] tracking-normal">
-                Welcome, {user?.firstName || "Member"}
-              </h1>
-              <p className="font-sans text-[#8A8D93] text-sm leading-relaxed tabular-nums">
-                Track your active gym passes, daily check-ins, and billing records • {formatDate(new Date())}
-              </p>
-            </div>
+        <div className="relative z-20 w-full px-6 sm:px-8 lg:px-12 py-8">
+          <div className="max-w-md flex flex-col justify-center select-none gap-y-1">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C8102E] tabular-nums">
+              ATHLETE COMMAND CENTER • {formatDate(new Date()).toUpperCase()}
+            </p>
 
-            {/* Streak & Check-In Status Bar */}
-            <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-[#F4F4F5] font-semibold">
+            <h1 className="mt-3 font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.94] tracking-normal text-[#F4F4F5] select-none">
+              OWN THE FLOOR,
+              <br />
+              <span className="text-[#C8102E]">{firstName}.</span>
+            </h1>
+
+            <p className="mt-4 font-sans text-base sm:text-lg text-[#A1A1AA] max-w-md leading-relaxed">
+              Your active pass is live, your streak is on the clock, and your next session starts now.
+            </p>
+
+            {/* Motivating Streak & Floor Status Pills */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 tabular-nums">
+              <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#F4F4F5]">
                 <Flame className="w-3.5 h-3.5 text-[#C8102E]" aria-hidden="true" />
-                <span>{currentStreak}-DAY STREAK</span>
+                <span>{currentStreak === 0 ? "START YOUR STREAK" : `${currentStreak}-DAY STREAK`}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-[#8A8D93] font-medium">
+              <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA]">
                 <Activity className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                 <span>
                   Floor Check-In: {activePasses.length > 0 ? "Pass Verified" : "No Active Pass"}
@@ -164,11 +167,11 @@ export function MemberDashboard() {
               </span>
             </div>
 
-            {/* Interactive Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            {/* Tactile Interactive Actions */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#daily-activity-overview"
-                className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors shadow-[0_0_24px_rgba(200,16,46,0.28)]"
+                className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-[0_0_20px_rgba(200,16,46,0.35)]"
               >
                 <span>Daily Activity Overview</span>
                 <ArrowDown className="w-4 h-4" />
@@ -178,7 +181,7 @@ export function MemberDashboard() {
                 type="button"
                 onClick={handleRefreshAll}
                 disabled={isRefreshing}
-                className="inline-flex items-center gap-2 bg-[#141416]/85 border border-[#27272A] hover:border-[#8A8D93] text-[#F4F4F5] font-semibold text-sm px-5 py-3 rounded-lg transition-colors backdrop-blur-sm disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-[#1E1E22]/90 border border-[#27272A] hover:border-[#8A8D93] text-[#F4F4F5] text-sm font-semibold px-5 py-3 rounded-xl transition-colors backdrop-blur-sm disabled:opacity-60"
                 title="Refresh Data"
               >
                 {isRefreshing ? (
