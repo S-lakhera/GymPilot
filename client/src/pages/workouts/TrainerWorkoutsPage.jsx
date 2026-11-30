@@ -267,7 +267,7 @@ export function TrainerWorkoutsPage() {
           <div className="w-12 h-12 rounded-2xl bg-[#C8102E]/10 border border-[#C8102E]/25 flex items-center justify-center text-[#E01536] mx-auto">
             <Dumbbell className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-semibold text-[#F4F4F5]">No workout plans found</h3>
+          <h3 className="font-sans text-sm font-semibold tracking-normal text-[#F4F4F5]">No workout plans found</h3>
           <p className="text-xs text-[#8A8D93] max-w-sm mx-auto">
             {searchQuery
               ? 'No workout routines match your current search query.'
@@ -319,7 +319,7 @@ export function TrainerWorkoutsPage() {
                   </div>
 
                   {/* Title & Goal */}
-                  <h3 className="text-base font-bold text-[#F4F4F5] leading-snug">
+                  <h3 className="font-sans text-base font-semibold tracking-normal text-[#F4F4F5] leading-snug">
                     {plan.title}
                   </h3>
                   {plan.goal && (

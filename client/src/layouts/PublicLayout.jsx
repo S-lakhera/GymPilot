@@ -246,7 +246,7 @@ export function PublicLayout({ children }) {
 
             {/* Col 2: Navigation */}
             <div className="space-y-3">
-              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">
+              <h3 className="font-display text-sm font-bold uppercase tracking-normal text-[#F4F4F5]">
                 Navigation
               </h3>
               <ul className="space-y-2 text-xs text-[#8A8D93]">
@@ -275,7 +275,7 @@ export function PublicLayout({ children }) {
 
             {/* Col 3: Training Domains */}
             <div className="space-y-3">
-              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">
+              <h3 className="font-display text-sm font-bold uppercase tracking-normal text-[#F4F4F5]">
                 Training Domains
               </h3>
               <ul className="space-y-2 text-xs text-[#8A8D93]">
@@ -304,7 +304,7 @@ export function PublicLayout({ children }) {
 
             {/* Col 4: Club Hours & System */}
             <div className="space-y-3">
-              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">
+              <h3 className="font-display text-sm font-bold uppercase tracking-normal text-[#F4F4F5]">
                 Club Hours &amp; System
               </h3>
               <div className="space-y-2 text-xs text-[#8A8D93] tabular-nums">

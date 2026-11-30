@@ -286,7 +286,7 @@ export function MemberWorkoutsPage() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5] truncate">
+                      <h3 className="font-sans text-base sm:text-lg font-semibold tracking-normal text-[#F4F4F5] truncate">
                         {coach.trainerName}
                       </h3>
                       {coach.trainerGender && (
@@ -385,7 +385,7 @@ export function MemberWorkoutsPage() {
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5]">
+                      <h3 className="font-sans text-base sm:text-lg font-semibold tracking-normal text-[#F4F4F5]">
                         Coaching Request Under Review
                       </h3>
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
@@ -457,7 +457,7 @@ export function MemberWorkoutsPage() {
                   <Users className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#F4F4F5]">
+                  <h3 className="font-sans text-base font-semibold tracking-normal text-[#F4F4F5]">
                     1-on-1 Personal Coaching
                   </h3>
                   <p className="text-xs text-[#8A8D93] mt-0.5">
@@ -483,7 +483,7 @@ export function MemberWorkoutsPage() {
                 <Dumbbell className="w-7 h-7" />
               </div>
               <div className="max-w-md mx-auto space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-[#F4F4F5]">
+                <h3 className="font-sans text-base sm:text-lg font-semibold tracking-normal text-[#F4F4F5]">
                   {coach
                     ? 'Workout Plan in Preparation'
                     : pendingRequest
@@ -516,7 +516,7 @@ export function MemberWorkoutsPage() {
                     Active Program
                   </span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#F4F4F5]">
+                <h2 className="font-sans text-lg sm:text-xl font-semibold tracking-normal text-[#F4F4F5]">
                   {plan.title}
                 </h2>
                 {plan.goal && (

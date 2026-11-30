@@ -293,7 +293,7 @@ export function WorkoutPlanFormModal({
               <Dumbbell className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.025em] text-[#F4F4F5]">
+              <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-normal text-[#F4F4F5]">
                 {existingPlan ? 'Edit Workout Plan' : 'Create Workout Plan'}
               </h2>
               <p className="text-xs text-[#8A8D93] mt-0.5">

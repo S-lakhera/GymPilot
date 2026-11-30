@@ -80,7 +80,7 @@ export function TrainerDashboard() {
             </span>
             <StatusBadge status={profile?.is_active ?? user?.isActive} type="account" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-normal">
             Hello, Coach {user?.firstName || "Trainer"}
           </h1>
           <p className="text-[#8A8D93] text-xs sm:text-sm mt-1">

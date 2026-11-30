@@ -49,7 +49,7 @@ export function DisciplinesEditorial() {
         <p className="text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
           TRAINING DISCIPLINES
         </p>
-        <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.95] text-[#F4F4F5]">
+        <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.95] tracking-normal text-[#F4F4F5]">
           BUILT FOR EVERY DOMAIN ON THE FLOOR
         </h2>
         <p className="text-sm sm:text-base text-[#8A8D93] leading-relaxed">

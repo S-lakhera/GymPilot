@@ -87,7 +87,7 @@ export function CoachingHeroBanner({
               {icon}
               {eyebrow}
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-[0.025em] leading-[0.95] text-[#F4F4F5]">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-normal leading-[0.95] text-[#F4F4F5]">
               {title}
             </h1>
             <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">{subtitle}</p>
@@ -133,7 +133,7 @@ export function CoachingHeroBanner({
             {icon}
             {eyebrow}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase tracking-[0.025em] text-[#F4F4F5]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase tracking-normal text-[#F4F4F5]">
             {title}
           </h1>
           <p className="text-sm text-[#A1A1AA] mt-1 max-w-2xl">{subtitle}</p>

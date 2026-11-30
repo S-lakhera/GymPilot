@@ -172,7 +172,7 @@ export function LoginPage() {
             </div>
             <h1
               id="login-modal-title"
-              className="text-3xl font-bold font-display uppercase tracking-[0.025em] text-[#F4F4F5]"
+              className="text-3xl font-bold font-display uppercase tracking-normal text-[#F4F4F5]"
             >
               Welcome Back
             </h1>

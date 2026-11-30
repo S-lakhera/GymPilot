@@ -743,7 +743,7 @@ Follows the architectural flow: **API → Hooks → State → UI**.
 
 - **Phase 8 UI/UX & Typography Standard (`GymForge` Design System):**
   - Reskinned the entire frontend UI to the Noir Iron (`#0B0B0C` / `#141416` / `#1E1E22`) & Cherry Crimson (`#C8102E` / `#E01536`) aesthetic and rebranded user-facing UI surfaces to **GymForge** (preserving backend APIs and DB contracts).
-  - Standardized `Barlow Condensed` display headings (`h1`/`h2` at `0.025em` and `h3`–`h6` at `0.03em` positive letter-spacing; prohibiting `tracking-tight` / negative tracking on condensed glyphs), while keeping `Inter` body text at `0em` and uppercase eyebrows/badges at `tracking-wider` / `tracking-widest`.
+  - `Barlow Condensed` remains active on all `h1`–`h6` and `.font-display` elements at compact `0em` tracking (`tracking-normal`) paired with larger display sizes (`text-6xl sm:text-7xl lg:text-[5.5rem]` landing hero, `text-5xl sm:text-6xl lg:text-7xl` workouts hero), while `Inter` (`font-sans font-semibold tracking-normal`) is used for body copy and card/empty-state titles, reserving `tracking-wider` (`0.08em`) solely for small uppercase eyebrows and badges.
 
 - [x] **Production Cloud Deployment & Live Endpoints:**
   - Frontend: Deployed on Vercel at `https://gympilot-zeta.vercel.app` (auto-deploying from `main`, SPA rewrites in `vercel.json`).

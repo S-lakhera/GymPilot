@@ -70,7 +70,7 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
           </span>
           <h2
             id="movement-library-heading"
-            className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.025em] text-[#F4F4F5]"
+            className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-normal text-[#F4F4F5]"
           >
             Exercise Technique Reference
           </h2>
@@ -144,7 +144,7 @@ export function MovementLibrarySection({ exercises = [], isLoading = false }) {
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold text-[#F4F4F5] leading-snug">{ex.name}</h3>
+                      <h3 className="font-sans text-sm font-semibold tracking-normal text-[#F4F4F5] leading-snug">{ex.name}</h3>
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#1E1E22] border border-[#27272A] text-[#E01536] shrink-0">
                         {formatLabel(muscle)}
                       </span>

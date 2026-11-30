@@ -18,7 +18,7 @@ export function TrainerScheduleShell() {
           <CalendarDays className="w-3.5 h-3.5" />
           Trainer Restricted Route
         </div>
-        <h1 className="text-2xl font-bold font-display uppercase tracking-[0.025em] text-[#F4F4F5]">Weekly Schedule</h1>
+        <h1 className="text-2xl font-bold font-display uppercase tracking-normal text-[#F4F4F5]">Weekly Schedule</h1>
         <p className="text-xs text-[#8A8D93] mt-1">
           Review upcoming training sessions and client bookings.
         </p>

@@ -58,7 +58,7 @@ export function MembersManagementPage() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#27272A]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-[0.025em]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-normal">
             Member Directory & Accounts
           </h1>
           <p className="mt-1 text-sm text-[#8A8D93]">

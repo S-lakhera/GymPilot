@@ -49,11 +49,13 @@ Because `#C8102E` is the primary brand action color, data status badges **MUST**
 
 Load Google Fonts in `client/index.html`: **`Barlow Condensed`** (weights `600`, `700`, `800`) and **`Inter`** (weights `400`, `500`, `600`, `700`).
 
-* **Display & Section Headings (`font-display`):** `Barlow Condensed`, uppercase, positive letter-spacing (`0.025em` for `h1`/`h2`, `0.03em` for `h3`–`h6`; never `tracking-tight` or negative letter-spacing so condensed glyphs remain clean and well-separated), tight line-height (`leading-[0.95]`).
-  * Hero Headline: `text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-[0.025em]`
-  * Section Title: `text-3xl sm:text-5xl font-bold uppercase tracking-[0.025em]`
-  * KPI Numbers & Pricing Figures: `font-display text-3xl sm:text-4xl font-bold tracking-[0.025em] tabular-nums`
-* **UI Body, Tables & Forms (`font-sans`):** `Inter`, crisp legibility at normal tracking (`letter-spacing: 0em`), uppercase eyebrow/badge labels using `tracking-wider` (`0.08em`) or `tracking-widest` (`0.12em`), and `tabular-nums` on all currency (`₹`), dates, durations, and attendance counts.
+* **Display & Section Headings (`font-display`):** `Barlow Condensed`, uppercase, applied to all `h1`–`h6` and `.font-display` elements. Large display headings achieve presence through increased font size and compact tracking (`letter-spacing: 0em;` / `tracking-normal`), never wide letter-spacing; wide tracking (`tracking-wider` / `0.08em`) is reserved strictly for small uppercase eyebrows and status badges:
+  * Base `h1, h2, h3, h4, h5, h6`: `font-family: 'Barlow Condensed', 'Inter', sans-serif; letter-spacing: 0em;`.
+  * Landing Hero Headline: `font-display text-6xl sm:text-7xl lg:text-[5.5rem] font-extrabold uppercase leading-[0.94] tracking-normal`
+  * Workouts Hero Headline: `font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.95] tracking-normal`
+  * Section Title (`<h2>`): `font-display text-3xl sm:text-4xl` / `sm:text-5xl font-bold uppercase tracking-normal`
+  * KPI Numbers & Pricing Figures: `font-display text-3xl sm:text-4xl font-bold tracking-normal tabular-nums`
+* **UI Body, Card Titles, Tables & Forms (`font-sans`):** `Inter`, crisp legibility at `tracking-normal` (`letter-spacing: 0em`), using `font-sans font-semibold tracking-normal` (`Inter`) on card and empty-state headings so smaller titles stay clean and legible, uppercase eyebrow/badge labels using `tracking-wider` (`0.08em`) or `tracking-widest` (`0.12em`), and `tabular-nums` on all currency (`₹`), dates, durations, and attendance counts.
 
 ### 2.4 Geometry & Card Styling
 

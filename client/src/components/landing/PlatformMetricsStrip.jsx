@@ -46,7 +46,7 @@ export function PlatformMetricsStrip() {
       <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
         {PLATFORM_METRICS.map((metric) => (
           <div key={metric.label} className="space-y-1.5">
-            <div className="font-display text-3xl sm:text-5xl font-extrabold text-[#F4F4F5] tabular-nums tracking-[0.025em]">
+            <div className="font-display text-3xl sm:text-5xl font-extrabold text-[#F4F4F5] tabular-nums tracking-normal">
               <span>{metric.prefix}</span>
               <span
                 className="metric-countup text-[#C8102E]"

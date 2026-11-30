@@ -199,7 +199,7 @@ export function MemberDetailDrawer({
               </div>
               <h2
                 id="member-drawer-title"
-                className="text-xl font-bold text-[#F4F4F5] font-display uppercase tracking-[0.025em]"
+                className="text-xl font-bold text-[#F4F4F5] font-display uppercase tracking-normal"
               >
                 {member.firstName || member.first_name} {member.lastName || member.last_name}
               </h2>

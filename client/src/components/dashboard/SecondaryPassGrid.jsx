@@ -14,7 +14,7 @@ export function SecondaryPassGrid({ passes = [], queuedRenewals = [] }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold font-display text-[#F4F4F5] uppercase tracking-wider">
+        <h3 className="text-sm font-bold font-display text-[#F4F4F5] uppercase tracking-normal">
           Additional Active Passes ({passes.length})
         </h3>
         <Link

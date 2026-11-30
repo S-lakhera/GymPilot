@@ -20,7 +20,7 @@ export function FeaturePlaceholderShell({
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8102E]/15 border border-[#C8102E]/30 text-[#E01536] text-xs font-semibold uppercase tracking-wider mb-1">
           {moduleName}
         </div>
-        <h1 className="text-2xl font-bold font-display uppercase tracking-[0.025em] text-[#F4F4F5]">{title}</h1>
+        <h1 className="text-2xl font-bold font-display uppercase tracking-normal text-[#F4F4F5]">{title}</h1>
         <p className="text-xs text-[#8A8D93] mt-1">{description}</p>
       </div>
 

@@ -45,7 +45,7 @@ export function TrainingRecoveryGuideSection() {
         </span>
         <h2
           id="training-recovery-heading"
-          className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.025em] text-[#F4F4F5] mt-1"
+          className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-normal text-[#F4F4F5] mt-1"
         >
           Training &amp; Recovery Visual Guide
         </h2>
@@ -76,7 +76,7 @@ export function TrainingRecoveryGuideSection() {
                     <Icon className="w-3.5 h-3.5" />
                     {guide.eyebrow}
                   </span>
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-[0.03em] text-[#F4F4F5]">
+                  <h3 className="font-display text-2xl font-bold uppercase tracking-normal text-[#F4F4F5]">
                     {guide.title}
                   </h3>
                 </div>

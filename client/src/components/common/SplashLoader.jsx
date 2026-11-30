@@ -16,7 +16,7 @@ export function SplashLoader({ message = 'Loading GymForge...' }) {
       </div>
 
       <div className="text-center">
-        <h1 className="text-3xl font-display italic font-extrabold text-[#F4F4F5] tracking-wider uppercase mb-2">
+        <h1 className="text-3xl font-display italic font-extrabold text-[#F4F4F5] tracking-normal uppercase mb-2">
           GYM<span className="text-[#C8102E]">FORGE</span>
         </h1>
         <p className="text-[#8A8D93] text-sm font-medium animate-pulse">

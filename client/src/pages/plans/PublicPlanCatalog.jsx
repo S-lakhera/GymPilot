@@ -39,7 +39,7 @@ export function PublicPlanCatalog() {
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#141416] border border-[#27272A] text-[#C8102E] text-xs font-bold uppercase tracking-[0.2em]">
           <Flame className="w-3.5 h-3.5" /> Transform Your Fitness
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
+        <h1 className="text-3xl sm:text-5xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-normal">
           Flexible Gym Memberships Designed For Your Goals
         </h1>
         <p className="text-sm text-[#8A8D93] leading-relaxed">

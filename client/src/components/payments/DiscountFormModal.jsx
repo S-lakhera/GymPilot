@@ -203,7 +203,7 @@ export function DiscountFormModal({
       >
         <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
           <div>
-            <h2 id="discount-modal-title" className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-[0.025em]">
+            <h2 id="discount-modal-title" className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-normal">
               {isEditing ? "Edit Promotional Coupon" : "Create Promotional Coupon"}
             </h2>
             <p className="text-xs text-[#8A8D93]">

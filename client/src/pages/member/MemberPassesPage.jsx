@@ -54,7 +54,7 @@ export function MemberPassesPage() {
       {/* Top Header */}
       <div className="bg-[#141416] border border-[#27272A] border-l-4 border-l-[#C8102E] rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-[0.025em]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F5] font-display uppercase tracking-normal">
             My Gym Passes &amp; Memberships
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-[#8A8D93]">

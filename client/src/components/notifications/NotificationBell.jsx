@@ -153,7 +153,7 @@ export function NotificationBell() {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-[#27272A] bg-[#141416]">
               <div className="flex items-center gap-2">
-                <h3 className="font-display font-bold uppercase tracking-wider text-[#F4F4F5] text-sm">
+                <h3 className="font-display font-bold uppercase tracking-normal text-[#F4F4F5] text-sm">
                   Notifications
                 </h3>
                 {unreadCount > 0 && (

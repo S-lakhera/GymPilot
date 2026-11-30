@@ -19,15 +19,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Barlow Condensed', 'Inter', sans-serif;
+    letter-spacing: 0em;
     @apply font-bold text-[#F4F4F5];
-  }
-
-  h1, h2 {
-    letter-spacing: 0.025em;
-  }
-
-  h3, h4, h5, h6 {
-    letter-spacing: 0.03em;
   }
 }
 

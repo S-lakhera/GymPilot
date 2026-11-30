@@ -56,7 +56,7 @@ export function ProfilePage() {
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Title Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
+        <h1 className="text-2xl sm:text-3xl font-bold font-display uppercase text-[#F4F4F5] tracking-normal">
           User Profile
         </h1>
         <p className="text-sm text-[#8A8D93] mt-1">
@@ -94,7 +94,7 @@ export function ProfilePage() {
               {user?.firstName?.[0] || "U"}
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-[0.025em]">
+              <h2 className="text-lg font-bold text-[#F4F4F5] font-display uppercase tracking-normal">
                 {user?.firstName} {user?.lastName}
               </h2>
               <div className="flex flex-wrap items-center gap-2 mt-1">

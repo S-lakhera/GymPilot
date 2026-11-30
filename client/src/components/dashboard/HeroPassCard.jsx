@@ -37,7 +37,7 @@ export function HeroPassCard({ pass, hasQueuedRenewal = false, queuedRenewal = n
           </div>
 
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-[0.025em]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5] tracking-normal">
               {pass.planName}
             </h2>
             <div className="flex flex-wrap items-center gap-4 text-xs text-[#8A8D93] mt-2 tabular-nums">
