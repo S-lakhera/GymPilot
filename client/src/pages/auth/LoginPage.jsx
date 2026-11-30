@@ -313,50 +313,48 @@ export function LoginPage() {
             </Button>
           </form>
 
-          {/* Quick Demo Access (Dev Only) */}
-          {import.meta.env.DEV && (
-            <div className="pt-2 space-y-2.5">
-              <div className="relative flex items-center justify-center">
-                <div className="border-t border-[#27272A] w-full" />
-                <span className="bg-[#141416] px-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A8D93] whitespace-nowrap">
-                  Quick Demo Access
-                </span>
-                <div className="border-t border-[#27272A] w-full" />
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
-                  disabled={isSubmitting}
-                  className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
-                  <span>Admin</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleQuickLogin('trainer.alex@gympilot.com', 'Password@123')}
-                  disabled={isSubmitting}
-                  className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <Users className="w-3.5 h-3.5 text-[#C8102E]" />
-                  <span>Trainer</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
-                  disabled={isSubmitting}
-                  className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
-                  <span>Member</span>
-                </button>
-              </div>
+          {/* Quick Demo Access */}
+          <div className="pt-2 space-y-2.5">
+            <div className="relative flex items-center justify-center">
+              <div className="border-t border-[#27272A] w-full" />
+              <span className="bg-[#141416] px-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A8D93] whitespace-nowrap">
+                Quick Demo Access
+              </span>
+              <div className="border-t border-[#27272A] w-full" />
             </div>
-          )}
+
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
+                disabled={isSubmitting}
+                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
+                <span>Admin</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('trainer.alex@gympilot.com', 'Password@123')}
+                disabled={isSubmitting}
+                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <Users className="w-3.5 h-3.5 text-[#C8102E]" />
+                <span>Trainer</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
+                disabled={isSubmitting}
+                className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
+                <span>Member</span>
+              </button>
+            </div>
+          </div>
 
           {/* Footer Link */}
           <p className="text-center text-xs text-[#8A8D93] pt-2 border-t border-[#27272A]">

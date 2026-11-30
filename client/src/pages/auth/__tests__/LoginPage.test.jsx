@@ -29,7 +29,7 @@ describe('LoginPage Component', () => {
     vi.clearAllMocks();
   });
 
-  it('renders login form with inputs and submit button', () => {
+  it('renders login form with inputs, submit button, and Quick Demo Access pills', () => {
     render(
       <BrowserRouter>
         <LoginPage />
@@ -39,6 +39,10 @@ describe('LoginPage Component', () => {
     expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Password/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Sign In/i })).toBeInTheDocument();
+    expect(screen.getByText(/Quick Demo Access/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Admin/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Trainer/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Member/i })).toBeInTheDocument();
   });
 
   it('displays validation error when submitting empty fields', async () => {
