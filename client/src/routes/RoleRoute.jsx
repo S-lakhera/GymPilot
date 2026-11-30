@@ -24,7 +24,8 @@ export function RoleRoute({ allowedRoles }) {
     if (!isAllowed) {
       showToast({
         type: 'warning',
-        message: 'Access denied: You do not have permission to view that page.',
+        eyebrow: 'RESTRICTED',
+        message: 'Access denied. Insufficient clearance for this workspace.',
       });
     }
   }, [isAllowed, showToast]);

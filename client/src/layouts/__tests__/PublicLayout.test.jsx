@@ -57,6 +57,12 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
       'Memberships',
     ]);
     expect(screen.queryByRole('button', { name: /expand navigation/i })).not.toBeInTheDocument();
+
+    // Pre-login (guest): Download icon remains visible in both desktop and mobile navbars
+    const accountNav = screen.getByRole('navigation', { name: /account actions/i });
+    expect(within(accountNav).getByRole('button', { name: /install gymforge app/i })).toBeInTheDocument();
+    const mobileHeader = screen.getByTestId('public-mobile-header');
+    expect(within(mobileHeader).getByRole('button', { name: /install gymforge app/i })).toBeInTheDocument();
   });
 
   it('contracts into Dynamic Island pill when scrolled past 100px and restores on scroll back to top', () => {
@@ -151,9 +157,11 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
     expect(screen.queryByRole('navigation', { name: /mobile sections/i })).not.toBeInTheDocument();
 
     // Desktop right utility cluster shows profile pill (name hidden below lg for tablet fit) to the left of Dashboard button
+    // Post-login: Download icon is NOT rendered directly in desktop navbar
     const accountNav = screen.getByRole('navigation', { name: /account actions/i });
+    expect(within(accountNav).queryByRole('button', { name: /install gymforge app/i })).not.toBeInTheDocument();
     const accountButtons = within(accountNav).getAllByRole('button');
-    // Install icon, profile pill, Dashboard button
+    // Profile pill, Dashboard button
     expect(accountButtons.some((btn) => btn.textContent.includes('Rahul'))).toBe(true);
     const profileBtn = accountButtons.find((btn) => btn.textContent.includes('Rahul'));
     const profileNameSpan = profileBtn.querySelector('.hidden.lg\\:inline');
@@ -162,6 +170,11 @@ describe('PublicLayout Dynamic Island & Mobile Header', () => {
     expect(
       profileBtn.compareDocumentPosition(dashboardBtn) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
+
+    // Clicking desktop profile pill exposes Install App inside dropdown
+    fireEvent.click(profileBtn);
+    expect(within(accountNav).getByRole('menuitem', { name: /install app/i })).toBeInTheDocument();
+    fireEvent.click(profileBtn);
 
     // Mobile header renders short profile pill (first word only) + mandatory Dashboard button,
     // with Install App moved cleanly inside the dropdown menu and no hamburger

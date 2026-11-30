@@ -79,7 +79,7 @@ export function SystemMaintenanceCard({ onSyncSuccess }) {
         onSyncSuccess();
       }
     } catch (err) {
-      toast.error(err.message || "Failed to execute subscription status sync.");
+      toast.error(err.message || "Connection interrupted. Unable to sync subscription statuses.");
     } finally {
       setIsSyncing(false);
     }

@@ -119,4 +119,34 @@ describe('RegisterPage Component', () => {
     await new Promise((r) => setTimeout(r, 50));
     expect(mockShowToast).not.toHaveBeenCalled();
   });
+
+  it('shows network connection toast when registration rejects with normalized NETWORK_ERROR', async () => {
+    mockRegister.mockRejectedValueOnce({
+      message: 'Network error',
+      code: 'NETWORK_ERROR',
+      status: 0,
+    });
+
+    render(
+      <BrowserRouter>
+        <RegisterPage />
+      </BrowserRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText(/First Name/i), { target: { value: 'John' } });
+    fireEvent.change(screen.getByLabelText(/Last Name/i), { target: { value: 'Doe' } });
+    fireEvent.change(screen.getByLabelText(/Email Address/i), { target: { value: 'john@example.com' } });
+    fireEvent.change(screen.getByLabelText(/^Password/i), { target: { value: 'Password@123' } });
+    fireEvent.click(screen.getByRole('button', { name: /Complete Registration/i }));
+
+    await waitFor(() => {
+      expect(mockShowToast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'danger',
+          eyebrow: 'ACTION FAILED',
+          message: 'Connection interrupted. Unable to sync with GymForge servers.',
+        })
+      );
+    });
+  });
 });

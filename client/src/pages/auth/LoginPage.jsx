@@ -120,7 +120,8 @@ export function LoginPage() {
       if (!isMountedRef.current || submissionId !== submissionIdRef.current) return;
       showToast({
         type: 'warning',
-        message: 'Waking up server: Free-tier instance spin-up in progress. Please wait a few seconds...',
+        eyebrow: 'SYSTEM WARM-UP',
+        message: 'Waking up GymForge servers. Please hold...',
         duration: 8000,
       });
     }, 1500);
@@ -136,8 +137,8 @@ export function LoginPage() {
       setSuccessMsg(`${greeting} Redirecting...`);
       showToast({
         type: 'success',
-        title: 'Signed In',
-        message: greeting,
+        eyebrow: 'VERIFIED',
+        message: 'Access granted. Welcome back to the floor.',
       });
 
       navTimeoutRef.current = setTimeout(() => {
@@ -150,6 +151,18 @@ export function LoginPage() {
         return;
       }
       mapServerErrorsToForm(err, setError);
+      const isNetworkErr =
+        !err?.status &&
+        (err?.code === 'NETWORK_ERROR' ||
+          err?.code === 'ERR_NETWORK' ||
+          err?.code === 'ECONNABORTED');
+      showToast({
+        type: 'danger',
+        eyebrow: 'ACTION FAILED',
+        message: isNetworkErr
+          ? 'Connection interrupted. Unable to sync with GymForge servers.'
+          : 'Authentication failed. Verify your email and password.',
+      });
     }
   };
 

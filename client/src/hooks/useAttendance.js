@@ -70,7 +70,11 @@ export function useAttendance(initialFilters = {}) {
         overrideConfirmed,
         overrideNote,
       });
-      showToast('Member marked present successfully.', 'success');
+      showToast({
+        type: 'success',
+        eyebrow: 'VERIFIED',
+        message: 'Check-in verified. Session recorded on your streak.',
+      });
       await fetchOverview();
       return { success: true, record };
     } catch (err) {
@@ -84,7 +88,10 @@ export function useAttendance(initialFilters = {}) {
           message: err.message,
         };
       }
-      showToast(err.message || 'Failed to check in member.', 'error');
+      showToast({
+        type: 'danger',
+        message: err.message || 'Check-in failed. Unable to verify floor access.',
+      });
       return { success: false, error: err.message };
     } finally {
       setIsMutating(false);
@@ -98,11 +105,18 @@ export function useAttendance(initialFilters = {}) {
     setIsMutating(true);
     try {
       const record = await attendanceApi.checkOut(attendanceId, { checkOutTime, notes });
-      showToast(`Member checked out. Duration: ${record.duration_minutes || 0}m`, 'success');
+      showToast({
+        type: 'success',
+        eyebrow: 'VERIFIED',
+        message: `Floor session closed. Duration: ${record.duration_minutes || 0}m.`,
+      });
       await fetchOverview();
       return { success: true, record };
     } catch (err) {
-      showToast(err.message || 'Failed to check out member.', 'error');
+      showToast({
+        type: 'danger',
+        message: err.message || 'Unable to close floor session.',
+      });
       return { success: false, error: err.message };
     } finally {
       setIsMutating(false);
@@ -116,11 +130,18 @@ export function useAttendance(initialFilters = {}) {
     setIsMutating(true);
     try {
       const updated = await attendanceApi.updateRecord(attendanceId, updateData);
-      showToast('Attendance record updated successfully.', 'success');
+      showToast({
+        type: 'success',
+        eyebrow: 'VERIFIED',
+        message: 'Attendance log updated.',
+      });
       await fetchOverview();
       return { success: true, record: updated };
     } catch (err) {
-      showToast(err.message || 'Failed to update record.', 'error');
+      showToast({
+        type: 'danger',
+        message: err.message || 'Connection interrupted. Unable to update attendance log.',
+      });
       return { success: false, error: err.message };
     } finally {
       setIsMutating(false);
@@ -134,11 +155,17 @@ export function useAttendance(initialFilters = {}) {
     setIsMutating(true);
     try {
       await attendanceApi.deleteRecord(attendanceId);
-      showToast('Attendance record deleted.', 'success');
+      showToast({
+        type: 'info',
+        message: 'Attendance entry removed.',
+      });
       await fetchOverview();
       return { success: true };
     } catch (err) {
-      showToast(err.message || 'Failed to delete record.', 'error');
+      showToast({
+        type: 'danger',
+        message: err.message || 'Connection interrupted. Unable to remove attendance entry.',
+      });
       return { success: false, error: err.message };
     } finally {
       setIsMutating(false);

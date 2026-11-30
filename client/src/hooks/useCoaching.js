@@ -70,14 +70,15 @@ export function useCoaching(initialParams = {}) {
       const res = await coachingApi.requestTrainer({ trainerId, notes });
       showToast({
         type: 'success',
-        message: 'Coaching request submitted to the coach and sent for Admin confirmation!',
+        eyebrow: 'VERIFIED',
+        message: 'Coaching request dispatched. Awaiting trainer confirmation.',
       });
       await fetchCoachingData();
       return res;
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to submit coaching request.',
+        message: err.message || 'Connection interrupted. Unable to dispatch coaching request.',
       });
       throw err;
     } finally {
@@ -92,13 +93,13 @@ export function useCoaching(initialParams = {}) {
       await coachingApi.cancelRequest(requestId);
       showToast({
         type: 'info',
-        message: 'Coaching request cancelled.',
+        message: 'Coaching request withdrawn.',
       });
       await fetchCoachingData();
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to cancel request.',
+        message: err.message || 'Unable to withdraw coaching request.',
       });
       throw err;
     } finally {
@@ -113,14 +114,15 @@ export function useCoaching(initialParams = {}) {
       const res = await coachingApi.reviewRequest(requestId, { action, rejectionReason, overrideCapacity });
       showToast({
         type: 'success',
-        message: action === 'APPROVE' ? 'Request approved and member assigned!' : 'Request rejected.',
+        eyebrow: 'VERIFIED',
+        message: action === 'APPROVE' ? 'Coaching allocation confirmed. Athlete assigned.' : 'Coaching request declined.',
       });
       await fetchCoachingData();
       return res;
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to process request.',
+        message: err.message || 'Connection interrupted. Unable to process coaching request.',
       });
       throw err;
     } finally {
@@ -135,14 +137,15 @@ export function useCoaching(initialParams = {}) {
       const res = await coachingApi.assignTrainerDirectly({ memberId, trainerId, notes, overrideCapacity });
       showToast({
         type: 'success',
-        message: 'Coach assigned to member successfully.',
+        eyebrow: 'VERIFIED',
+        message: 'Trainer assigned. Coaching roster updated.',
       });
       await fetchCoachingData();
       return res;
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to assign coach.',
+        message: err.message || 'Unable to assign trainer.',
       });
       throw err;
     } finally {
@@ -157,13 +160,13 @@ export function useCoaching(initialParams = {}) {
       await coachingApi.terminateAssignment(assignmentId, { reason, notes });
       showToast({
         type: 'info',
-        message: 'Coaching assignment terminated.',
+        message: 'Coaching assignment ended.',
       });
       await fetchCoachingData();
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to terminate assignment.',
+        message: err.message || 'Unable to terminate coaching assignment.',
       });
       throw err;
     } finally {
@@ -178,7 +181,8 @@ export function useCoaching(initialParams = {}) {
       const res = await coachingApi.syncGracePeriods();
       showToast({
         type: 'success',
-        message: `Sync complete: ${res.pausedCount} expired passes paused (10-day grace started), ${res.terminatedCount} grace periods expired & released.`,
+        eyebrow: 'VERIFIED',
+        message: `Lifecycle sync complete: ${res.pausedCount} paused (10-day grace), ${res.terminatedCount} expired & released.`,
         duration: 6000,
       });
       await fetchCoachingData();
@@ -186,7 +190,7 @@ export function useCoaching(initialParams = {}) {
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to sync grace periods.',
+        message: err.message || 'Connection interrupted. Unable to sync grace periods.',
       });
       throw err;
     } finally {

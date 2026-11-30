@@ -86,7 +86,7 @@ export function TrainerWorkoutsPage() {
             const fullPlan = await workoutApi.getPlanById(existing.id);
             if (isMounted) {
               if (!fullPlan) {
-                showToast({ type: 'danger', message: 'Failed to load plan details.' });
+                showToast({ type: 'danger', message: 'Unable to load training split details.' });
               } else {
                 setEditingPlan(fullPlan);
                 setIsModalOpen(true);
@@ -94,7 +94,7 @@ export function TrainerWorkoutsPage() {
             }
           } catch (err) {
             if (isMounted) {
-              showToast({ type: 'danger', message: err.message || 'Failed to load plan details.' });
+              showToast({ type: 'danger', message: err.message || 'Connection interrupted. Unable to load training split.' });
             }
           }
         } else {
@@ -129,14 +129,14 @@ export function TrainerWorkoutsPage() {
     try {
       const fullPlan = await workoutApi.getPlanById(plan.id);
       if (!fullPlan) {
-        showToast({ type: 'danger', message: 'Failed to load plan details.' });
+        showToast({ type: 'danger', message: 'Unable to load training split details.' });
         return;
       }
       setEditingPlan(fullPlan);
       setInitialMemberId(plan.memberId);
       setIsModalOpen(true);
     } catch (err) {
-      showToast({ type: 'danger', message: err.message || 'Failed to load plan details.' });
+      showToast({ type: 'danger', message: err.message || 'Connection interrupted. Unable to load training split.' });
     }
   };
 
@@ -147,10 +147,10 @@ export function TrainerWorkoutsPage() {
     }
     try {
       await workoutApi.deletePlan(planId);
-      showToast({ type: 'success', message: 'Workout plan deleted successfully.' });
+      showToast({ type: 'info', message: 'Training split removed from workspace.' });
       setPlans((prev) => prev.filter((p) => p.id !== planId));
     } catch (err) {
-      showToast({ type: 'danger', message: err.message || 'Failed to delete workout plan.' });
+      showToast({ type: 'danger', message: err.message || 'Unable to remove training split.' });
     }
   };
 

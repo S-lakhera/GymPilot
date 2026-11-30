@@ -64,7 +64,7 @@ export function AdminExpirationsDesk() {
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to load expirations queue.',
+        message: err.message || 'Connection interrupted. Unable to load expirations queue.',
       });
     } finally {
       setLoading(false);
@@ -83,13 +83,14 @@ export function AdminExpirationsDesk() {
       const stats = result?.stats || {};
       showToast({
         type: 'success',
-        message: `Sync complete: ${stats.expiredSubscriptions || 0} expired passes updated, ${(stats.expiring7DaysCount || 0) + (stats.expiring3DaysCount || 0)} expiration reminders dispatched.`,
+        eyebrow: 'VERIFIED',
+        message: `Sync complete: ${stats.expiredSubscriptions || 0} expired passes updated, ${(stats.expiring7DaysCount || 0) + (stats.expiring3DaysCount || 0)} reminders dispatched.`,
       });
       await fetchQueue();
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to synchronize pass expirations.',
+        message: err.message || 'Connection interrupted. Unable to synchronize pass expirations.',
       });
     } finally {
       setIsSyncing(false);
@@ -103,7 +104,8 @@ export function AdminExpirationsDesk() {
       const res = await notificationApi.sendManualReminder(subId);
       showToast({
         type: 'success',
-        message: res?.message || 'Renewal reminder sent successfully.',
+        eyebrow: 'DISPATCHED',
+        message: res?.message || 'Renewal reminder dispatched.',
       });
 
       // Optimistically update row
@@ -126,7 +128,7 @@ export function AdminExpirationsDesk() {
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to send renewal reminder.',
+        message: err.message || 'Unable to dispatch renewal reminder.',
       });
     } finally {
       setSendingReminderId(null);

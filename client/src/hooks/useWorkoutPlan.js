@@ -31,28 +31,42 @@ export function useWorkoutPlan() {
   const addCustomExercise = async (exerciseData) => {
     try {
       const created = await workoutApi.createCustomExercise(exerciseData);
-      showToast({ type: 'success', message: 'Custom exercise added successfully.' });
+      showToast({
+        type: 'success',
+        eyebrow: 'VERIFIED',
+        message: 'Movement added to exercise library.',
+      });
       await fetchExercises();
       return { success: true, exercise: created };
     } catch (err) {
-      showToast({ type: 'danger', message: err.message || 'Failed to add custom exercise.' });
+      showToast({
+        type: 'danger',
+        message: err.message || 'Unable to add movement to exercise library.',
+      });
       return { success: false, error: err.message };
     }
   };
 
-  const savePlan = async (planData, planId = null) => {
+  const savePlan = async (planData, planId = null, options = {}) => {
     try {
-      let saved;
-      if (planId) {
-        saved = await workoutApi.updatePlan(planId, planData);
-        showToast({ type: 'success', message: 'Workout plan updated successfully.' });
-      } else {
-        saved = await workoutApi.createPlan(planData);
-        showToast({ type: 'success', message: 'Workout plan created and assigned to athlete.' });
-      }
+      const saved = planId
+        ? await workoutApi.updatePlan(planId, planData)
+        : await workoutApi.createPlan(planData);
+      const isPlanActive = saved?.isActive ?? options.isActive ?? planData?.isActive ?? true;
+
+      showToast({
+        type: 'success',
+        eyebrow: isPlanActive ? 'VERIFIED' : 'SAVED',
+        message: isPlanActive
+          ? 'Training split published. Routine synced to athlete workspace.'
+          : 'Training split saved. Routine remains inactive.',
+      });
       return { success: true, plan: saved };
     } catch (err) {
-      showToast({ type: 'danger', message: err.message || 'Failed to save workout plan.' });
+      showToast({
+        type: 'danger',
+        message: err.message || 'Connection interrupted. Unable to save training split.',
+      });
       return { success: false, error: err.message };
     }
   };
@@ -60,10 +74,16 @@ export function useWorkoutPlan() {
   const removePlan = async (planId) => {
     try {
       await workoutApi.deletePlan(planId);
-      showToast({ type: 'success', message: 'Workout plan removed.' });
+      showToast({
+        type: 'info',
+        message: 'Training split removed from workspace.',
+      });
       return { success: true };
     } catch (err) {
-      showToast({ type: 'danger', message: err.message || 'Failed to delete workout plan.' });
+      showToast({
+        type: 'danger',
+        message: err.message || 'Unable to delete training split.',
+      });
       return { success: false, error: err.message };
     }
   };

@@ -71,6 +71,18 @@ Load Google Fonts in `client/index.html`: **`Barlow Condensed`** (weights `600`,
 * **No Duplicate Nested Padding:** Pages rendered inside `MemberLayout`, `AdminLayout`, or `TrainerLayout` rely strictly on the layout shell's `<main>` padding and must not re-apply outer `px-*` / `py-*` padding on their root wrapper.
 * **Focused Form Exceptions:** Single-column account settings (`ProfilePage.jsx`) stay at `max-w-4xl mx-auto` (`896px`), and centered authentication / 404 modal cards stay at `max-w-md` (`448px`).
 
+### 2.6 Toast Notification System (`ToastContext.jsx` & `useToast.js`)
+
+* **Placement & Stacking:** Rendered at `z-[9999]` with `10px` (`gap-[10px]`) stack spacing, capped at `3` concurrent notifications:
+  * **Desktop (`md:`+):** Anchored `bottom-6 right-6` (`flex-col-reverse items-end`) to clear the top-center Dynamic Island navbar.
+  * **Mobile (`< 768px`):** Anchored `top-16 inset-x-4` (`flex-col items-center`) directly below the sticky `h-14` mobile header to clear the bottom 4-tab bar.
+* **Obsidian Glass Surface & Motion:** `bg-[#141416]/95 backdrop-blur-xl border border-[#27272A] border-l-2 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)] px-4 py-3.5 sm:min-w-[320px] max-w-[420px]`, entering via `toast-in` (`translateY(12px) scale(0.98)` $\rightarrow$ `1`), pausing auto-dismiss timers on hover, and tracking remaining duration with a `2px` bottom progress bar.
+* **Semantic Accent & Icon Badges:** Crisp `16px` (`w-4 h-4`, `strokeWidth={2}`) Lucide icons inside `32px × 32px` (`w-8 h-8 rounded-lg bg-[#1E1E22]`) badges paired with monospace uppercase micro-eyebrows (`font-mono text-[10px] uppercase tracking-widest`), `Inter` messages (`text-sm font-medium text-[#F4F4F5]`), optional `text-xs text-[#A1A1AA]` detail copy, and minimal `X` dismiss buttons:
+  * **Success / Verified:** `CheckCircle2` in `text-emerald-400`, `border-emerald-500/30` badge, `border-l-emerald-500/45` left accent edge, `VERIFIED` eyebrow.
+  * **Failure / Danger:** `XCircle` in `text-[#E11D48]`, `border-[#C8102E]/50` badge, `border-l-[#C8102E]/70` left accent edge, `ACTION FAILED` eyebrow.
+  * **Warning / Offline Queue:** `AlertTriangle` (or `WifiOff` when `offline: true`) in `text-amber-400`, `border-amber-500/30` badge, `border-l-amber-500/45` left accent edge, `ALERT` / `OFFLINE QUEUE` eyebrow.
+  * **Info / System Sync:** `Activity` in `text-[#F4F4F5]`, `border-[#27272A]` badge, `border-l-[#71717A]/50` left accent edge, `SYSTEM` eyebrow.
+
 ---
 
 ## 3. Media Assets & Performance Budget

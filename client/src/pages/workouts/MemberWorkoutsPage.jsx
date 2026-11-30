@@ -142,10 +142,13 @@ export function MemberWorkoutsPage() {
     setIsCancelling(true);
     try {
       await coachingApi.cancelRequest(requestId);
-      showToast({ type: 'info', message: 'Coaching request cancelled successfully.' });
+      showToast({ type: 'info', message: 'Coaching request withdrawn.' });
       await loadRoutineData();
     } catch (err) {
-      showToast({ type: 'danger', message: err.message || 'Failed to cancel coaching request.' });
+      showToast({
+        type: 'danger',
+        message: err.message || 'Connection interrupted. Unable to withdraw coaching request.',
+      });
     } finally {
       setIsCancelling(false);
     }

@@ -20,6 +20,7 @@ import { NetBankingPaymentView } from "./NetBankingPaymentView.jsx";
  */
 export function MockPaymentGatewayModal({
   isOpen,
+  isOnline: isOnlineProp,
   amount,
   transactionReference,
   initialMethod = "UPI",
@@ -41,7 +42,8 @@ export function MockPaymentGatewayModal({
     cvv: "789",
   });
   const [selectedBank, setSelectedBank] = useState("HDFC");
-  const { isOnline } = useNetworkStatus();
+  const { isOnline: hookIsOnline } = useNetworkStatus({ notify: false });
+  const isOnline = isOnlineProp ?? hookIsOnline;
 
   const dialogRef = useRef(null);
   const wasOpenRef = useRef(false);

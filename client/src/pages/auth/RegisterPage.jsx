@@ -113,7 +113,8 @@ export function RegisterPage() {
       if (!isMountedRef.current || submissionId !== submissionIdRef.current) return;
       showToast({
         type: 'warning',
-        message: 'Waking up server: Free-tier instance spin-up in progress. Please wait a few seconds...',
+        eyebrow: 'SYSTEM WARM-UP',
+        message: 'Waking up GymForge servers. Please hold...',
         duration: 8000,
       });
     }, 1500);
@@ -129,8 +130,8 @@ export function RegisterPage() {
       setSuccessMsg(`${greeting} Opening your dashboard...`);
       showToast({
         type: 'success',
-        title: 'Account Created',
-        message: 'Your member profile is ready. Enjoy your workout journey!',
+        eyebrow: 'VERIFIED',
+        message: 'Athlete profile forged. Your account is active.',
       });
 
       navTimeoutRef.current = setTimeout(() => {
@@ -143,6 +144,18 @@ export function RegisterPage() {
         return;
       }
       mapServerErrorsToForm(err, setError);
+      const isNetworkErr =
+        !err?.status &&
+        (err?.code === 'NETWORK_ERROR' ||
+          err?.code === 'ERR_NETWORK' ||
+          err?.code === 'ECONNABORTED');
+      if (isNetworkErr) {
+        showToast({
+          type: 'danger',
+          eyebrow: 'ACTION FAILED',
+          message: 'Connection interrupted. Unable to sync with GymForge servers.',
+        });
+      }
     }
   };
 

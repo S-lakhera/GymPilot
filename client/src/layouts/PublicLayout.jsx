@@ -94,9 +94,8 @@ export function PublicLayout({ children }) {
               ))}
             </nav>
 
-            {/* Right: PWA Install + Profile Pill & Auth / Dashboard CTAs */}
+            {/* Right: PWA Install (guests only) + Profile Pill & Auth / Dashboard CTAs */}
             <nav aria-label="Account actions" className="island-nav-item flex items-center gap-2 lg:gap-3 whitespace-nowrap shrink-0">
-              <PwaInstallButton compact />
               {isAuthenticated ? (
                 <>
                   <UserProfilePill
@@ -104,6 +103,7 @@ export function PublicLayout({ children }) {
                     role={role || user?.role}
                     onLogout={handleLogout}
                     nameClassName="hidden lg:inline"
+                    showInstallItem
                     closeSignal={isContracted}
                   />
                   <button
@@ -117,6 +117,7 @@ export function PublicLayout({ children }) {
                 </>
               ) : (
                 <>
+                  <PwaInstallButton compact />
                   <Link
                     to={ROUTES.LOGIN}
                     className="text-xs lg:text-sm font-medium text-[#F4F4F5] hover:text-[#C8102E] px-2 lg:px-2.5 py-1.5 lg:py-2 transition-colors"

@@ -1,7 +1,8 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { MockPaymentGatewayModal } from "../MockPaymentGatewayModal.jsx";
+import { ToastContext } from "../../../context/ToastContext.jsx";
 
 describe("MockPaymentGatewayModal Component", () => {
   it("renders gateway header, methods, and test outcome controls", () => {
@@ -90,5 +91,30 @@ describe("MockPaymentGatewayModal Component", () => {
       },
       { timeout: 4000 },
     );
+  });
+
+  it("respects passed isOnline prop and does not emit duplicate offline warnings", () => {
+    const mockShowToast = vi.fn();
+    render(
+      <ToastContext.Provider value={{ showToast: mockShowToast, dismissToast: vi.fn() }}>
+        <MockPaymentGatewayModal
+          isOpen={true}
+          isOnline={false}
+          amount={2499}
+          transactionReference="TXN-SAMPLE-123"
+          onConfirm={vi.fn()}
+          onSuccess={vi.fn()}
+          onClose={vi.fn()}
+        />
+      </ToastContext.Provider>,
+    );
+
+    const payBtn = screen.getByRole("button", { name: /Pay ₹\s?2,499/i });
+    expect(payBtn).toBeDisabled();
+
+    act(() => {
+      window.dispatchEvent(new Event("offline"));
+    });
+    expect(mockShowToast).not.toHaveBeenCalled();
   });
 });

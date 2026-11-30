@@ -144,4 +144,36 @@ describe('LoginPage Component', () => {
     await new Promise((r) => setTimeout(r, 50));
     expect(mockShowToast).not.toHaveBeenCalled();
   });
+
+  it('shows network connection toast when login rejects with normalized NETWORK_ERROR', async () => {
+    mockLogin.mockRejectedValueOnce({
+      message: 'Network error',
+      code: 'NETWORK_ERROR',
+      status: 0,
+    });
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText(/Email Address/i), {
+      target: { value: 'admin@gympilot.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Password/i), {
+      target: { value: 'Password@123' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Sign In/i }));
+
+    await waitFor(() => {
+      expect(mockShowToast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'danger',
+          eyebrow: 'ACTION FAILED',
+          message: 'Connection interrupted. Unable to sync with GymForge servers.',
+        })
+      );
+    });
+  });
 });

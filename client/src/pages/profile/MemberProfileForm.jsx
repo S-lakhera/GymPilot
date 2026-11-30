@@ -130,8 +130,8 @@ export function MemberProfileForm() {
 
       showToast({
         type: 'success',
-        title: 'Profile Updated',
-        message: 'Your member details have been saved successfully.',
+        eyebrow: 'VERIFIED',
+        message: 'Athlete dossier updated.',
       });
     } catch (err) {
       mapServerErrorsToForm(err, setError);

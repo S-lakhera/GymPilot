@@ -11,7 +11,7 @@ import { ToastContext } from '../context/ToastContext.jsx';
  *
  * @returns {{ isOnline: boolean, wasOffline: boolean }}
  */
-export function useNetworkStatus() {
+export function useNetworkStatus({ notify = true } = {}) {
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'
       ? navigator.onLine
@@ -21,7 +21,9 @@ export function useNetworkStatus() {
   const wasOfflineRef = useRef(false);
   const toastContext = useContext(ToastContext);
   const toastRef = useRef(toastContext);
+  const notifyRef = useRef(notify);
   toastRef.current = toastContext;
+  notifyRef.current = notify;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -32,10 +34,11 @@ export function useNetworkStatus() {
       setIsOnline(true);
       setWasOffline(false);
 
-      if (previouslyOffline && toastRef.current?.showToast) {
+      if (notifyRef.current && previouslyOffline && toastRef.current?.showToast) {
         toastRef.current.showToast({
           type: 'success',
-          message: 'You are back online. Reconnecting to services...',
+          eyebrow: 'RECONNECTED',
+          message: 'You are back online. Syncing with GymForge servers...',
         });
       }
     };
@@ -44,6 +47,15 @@ export function useNetworkStatus() {
       wasOfflineRef.current = true;
       setIsOnline(false);
       setWasOffline(true);
+
+      if (notifyRef.current && toastRef.current?.showToast) {
+        toastRef.current.showToast({
+          type: 'warning',
+          offline: true,
+          eyebrow: 'OFFLINE',
+          message: 'Offline mode — connectivity lost. Live actions are paused until reconnected.',
+        });
+      }
     };
 
     window.addEventListener('online', handleOnline);
