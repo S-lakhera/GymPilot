@@ -16,6 +16,7 @@ import {
   Calendar,
   Layers,
   ArrowRight,
+  ArrowDown,
   Mail,
   Phone,
   Users,
@@ -28,10 +29,13 @@ import { formatDateIST } from '../../utils/formatters.js';
 import { ROUTES } from '../../utils/constants.js';
 import { CoachingHeroBanner } from '../../components/common/CoachingHeroBanner.jsx';
 import { RequestCoachModal } from '../../components/workouts/RequestCoachModal.jsx';
+import { MovementLibrarySection } from '../../components/workouts/MovementLibrarySection.jsx';
+import { TrainingRecoveryGuideSection } from '../../components/workouts/TrainingRecoveryGuideSection.jsx';
 
 export function MemberWorkoutsPage() {
   const { showToast } = useToast();
   const [plan, setPlan] = useState(null);
+  const [exercises, setExercises] = useState([]);
   const [coach, setCoach] = useState(null);
   const [pendingRequest, setPendingRequest] = useState(null);
   const [isRequestCoachOpen, setIsRequestCoachOpen] = useState(false);
@@ -47,12 +51,19 @@ export function MemberWorkoutsPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const [planData, coachingStatus] = await Promise.all([
+      const fetchExercises =
+        typeof workoutApi.getExercises === 'function'
+          ? workoutApi.getExercises().catch(() => [])
+          : Promise.resolve([]);
+
+      const [planData, coachingStatus, exerciseCatalog] = await Promise.all([
         workoutApi.getMyPlan(),
         coachingApi.getMemberStatus(),
+        fetchExercises,
       ]);
 
       setPlan(planData || null);
+      setExercises(Array.isArray(exerciseCatalog) ? exerciseCatalog : []);
 
       const rawAssignment = coachingStatus?.currentAssignment || coachingStatus?.assignment;
       if (rawAssignment) {
@@ -184,16 +195,40 @@ export function MemberWorkoutsPage() {
   }[plan?.difficulty] || 'bg-[#1E1E22] text-[#8A8D93] border-[#27272A]';
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Top Banner with Coaching Video Accent */}
+    <div
+      data-testid="member-workouts-container"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8"
+    >
+      {/* Top 78vh Cinematic Hero Banner with Coaching Video Accent */}
       <CoachingHeroBanner
+        variant="cinematic"
         icon={<Dumbbell className="w-4 h-4" />}
-        eyebrow="Member Training Workspace"
-        title="My Workout Regimen"
+        eyebrow="MEMBER TRAINING WORKSPACE"
+        title="MY WORKOUT REGIMEN"
         subtitle="Follow your personalized training routine, track sets and reps, and execute each movement."
+        meta={
+          <>
+            <span className="px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-xs font-semibold text-[#F4F4F5] tabular-nums">
+              {plan ? `${plan.days?.length || 0} Split Sessions` : 'Guided Coaching Ready'}
+            </span>
+            <span className="px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-xs font-semibold text-[#8A8D93] tabular-nums">
+              {exercises.length} Form Reference Movements
+            </span>
+          </>
+        }
+        actions={
+          <a
+            href="#regimen-workspace"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-[0_0_24px_rgba(200,16,46,0.28)]"
+          >
+            <span>Jump to Routine</span>
+            <ArrowDown className="w-4 h-4" />
+          </a>
+        }
       />
 
       {/* Main Content Area */}
+      <div id="regimen-workspace" className="scroll-mt-24 space-y-6">
       {isLoading ? (
         <div className="p-16 text-center text-[#8A8D93] space-y-3 rounded-2xl bg-[#141416] border border-[#27272A]">
           <Loader2 className="w-7 h-7 animate-spin mx-auto text-[#C8102E]" />
@@ -687,6 +722,13 @@ export function MemberWorkoutsPage() {
           )}
         </div>
       )}
+      </div>
+
+      {/* Section A — Movement & Form Library (Live Catalog) */}
+      <MovementLibrarySection exercises={exercises} isLoading={isLoading} />
+
+      {/* Section B — Training & Recovery Visual Guide */}
+      <TrainingRecoveryGuideSection />
 
       {/* Connect With a Personal Coach Modal */}
       <RequestCoachModal

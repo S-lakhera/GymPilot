@@ -16,6 +16,7 @@ vi.mock('../../../hooks/useToast.js', () => ({
 vi.mock('../../../api/workoutApi.js', () => ({
   workoutApi: {
     getMyPlan: vi.fn(),
+    getExercises: vi.fn(),
   },
 }));
 
@@ -86,6 +87,7 @@ describe('MemberWorkoutsPage Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
+    workoutApi.getExercises.mockResolvedValue([]);
     coachingApi.getMemberStatus.mockResolvedValue({ currentAssignment: null, pendingRequest: null });
     coachingApi.getTrainersWithCapacity.mockResolvedValue([]);
   });
@@ -295,5 +297,62 @@ describe('MemberWorkoutsPage Component', () => {
     const heroVideo = screen.getByTestId('coaching-hero-video');
     expect(heroVideo).toBeInTheDocument();
     expect(heroVideo).toHaveAttribute('src', '/media/coaching-session.mp4');
+    expect(heroVideo.className).toContain('object-[60%_25%]');
+
+    const container = screen.getByTestId('member-workouts-container');
+    expect(container.className).toContain('max-w-[1440px]');
+  });
+
+  it('renders Movement & Form Library filters, expandable cues, and Training & Recovery visual guide', async () => {
+    workoutApi.getMyPlan.mockResolvedValueOnce(null);
+    workoutApi.getExercises.mockResolvedValueOnce([
+      {
+        id: 1,
+        name: 'Barbell Bench Press',
+        muscleGroup: 'chest',
+        equipment: 'Barbell',
+        category: 'strength',
+      },
+      {
+        id: 2,
+        name: 'Pull-Up',
+        muscleGroup: 'back',
+        equipment: 'Pull-Up Bar',
+        category: 'strength',
+      },
+    ]);
+    coachingApi.getMemberStatus.mockResolvedValueOnce({ currentAssignment: null, pendingRequest: null });
+
+    render(
+      <MemoryRouter>
+        <MemberWorkoutsPage />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Barbell Bench Press')).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('Pull-Up')).toBeInTheDocument();
+    expect(screen.getByText('2 Movements')).toBeInTheDocument();
+
+    // Filter by Back muscle group
+    fireEvent.click(screen.getByRole('tab', { name: 'Back' }));
+    expect(screen.queryByText('Barbell Bench Press')).not.toBeInTheDocument();
+    expect(screen.getByText('Pull-Up')).toBeInTheDocument();
+    expect(screen.getByText('1 Movement')).toBeInTheDocument();
+
+    // Expand form cue
+    const cueBtn = screen.getByRole('button', { name: /view form cues/i });
+    fireEvent.click(cueBtn);
+    expect(screen.getByText(/Initiate the pull by driving elbows down/i)).toBeInTheDocument();
+
+    // Verify Training & Recovery Visual Guide (.webp assets)
+    expect(screen.getByText('Metabolic & Conditioning Prep')).toBeInTheDocument();
+    expect(screen.getByText('Mobility & Active Recovery')).toBeInTheDocument();
+    const condImg = screen.getByAltText(/prowler sled/i);
+    const mobImg = screen.getByAltText(/kettlebell hip/i);
+    expect(condImg).toHaveAttribute('src', '/media/discipline-conditioning.webp');
+    expect(mobImg).toHaveAttribute('src', '/media/discipline-mobility.webp');
   });
 });

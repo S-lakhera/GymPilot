@@ -264,7 +264,7 @@ export function MemberLayout({ children }) {
       </header>
 
       {/* Page Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 md:pt-24 pb-24 md:pb-8">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 md:pt-24 pb-24 md:pb-8">
         <ErrorBoundary variant="content" key={location.pathname}>
           {children || <Outlet />}
         </ErrorBoundary>
