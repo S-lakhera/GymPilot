@@ -104,7 +104,10 @@ export function usePlans(initialCategoryId = "all") {
       return plans;
     }
     return plans.filter(
-      (p) => String(p.category_id) === String(selectedCategoryId),
+      // API normalises DB snake_case → camelCase (categoryId); also guard
+      // against raw snake_case shapes so the hook is robust either way.
+      (p) =>
+        String(p.categoryId ?? p.category_id) === String(selectedCategoryId),
     );
   }, [plans, selectedCategoryId]);
 

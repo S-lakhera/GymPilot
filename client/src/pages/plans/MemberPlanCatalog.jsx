@@ -1,16 +1,21 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Sparkles, Dumbbell, Layers, Loader2 } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Sparkles, Dumbbell, Loader2 } from "lucide-react";
 import { usePlans } from "../../hooks/usePlans.js";
 import { subscriptionApi } from "../../api/subscriptionApi.js";
 import { CategoryFilterChips } from "../../components/plans/CategoryFilterChips.jsx";
 import { PlanCatalogCard } from "../../components/plans/PlanCatalogCard.jsx";
 import { CheckoutModal } from "../../components/checkout/CheckoutModal.jsx";
+import { ROUTES } from "../../utils/constants.js";
 
 /**
  * Member Plan Catalog Page.
  * Category-aware membership browsing with in-place CheckoutModal.
  */
 export function MemberPlanCatalog() {
+  const [searchParams] = useSearchParams();
+  const initialCategory = searchParams.get("category") || "all";
+
   const {
     categories,
     filteredPlans,
@@ -18,7 +23,7 @@ export function MemberPlanCatalog() {
     setSelectedCategoryId,
     isLoading: plansLoading,
     error: plansError,
-  } = usePlans();
+  } = usePlans(initialCategory);
 
   const [activePasses, setActivePasses] = useState([]);
   const [selectedPlanForCheckout, setSelectedPlanForCheckout] = useState(null);
@@ -50,17 +55,32 @@ export function MemberPlanCatalog() {
   return (
     <div className="space-y-6 w-full max-w-[1440px] mx-auto">
       {/* Header */}
-      <div className="bg-[#141416] border border-[#27272A] border-l-4 border-l-[#C8102E] rounded-xl p-5 sm:p-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#C8102E] text-[11px] font-bold uppercase tracking-wider mb-2">
-          <Layers className="w-3.5 h-3.5" />
-          Membership Passes
+      <div
+        className="relative bg-[#141416] border border-[#27272A] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(circle at top right, rgba(200,16,46,0.10) 0%, transparent 55%), #141416",
+        }}
+      >
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-[#C8102E] mb-2">
+            MEMBERSHIP PASSES
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase tracking-normal leading-tight text-[#F4F4F5]">
+            PLAN CATALOG &amp;{" "}
+            <span className="text-[#C8102E]">RENEWALS.</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-[#8A8D93] mt-1.5 max-w-xl">
+            Browse available training tiers, add concurrent category passes, or renew your existing memberships.
+          </p>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold font-display uppercase text-[#F4F4F5]">
-          Plan Catalog &amp; Renewals
-        </h1>
-        <p className="text-xs sm:text-sm text-[#8A8D93] mt-1">
-          Browse available training tiers, add concurrent category passes, or renew your existing memberships.
-        </p>
+
+        <Link
+          to={ROUTES.PASSES}
+          className="inline-flex items-center justify-center bg-[#1E1E22] border border-[#27272A] hover:border-[#8A8D93] text-[#F4F4F5] text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-xl transition-colors shrink-0 self-start sm:self-auto"
+        >
+          ← My Passes
+        </Link>
       </div>
 
       {/* Active Passes Info Banner */}

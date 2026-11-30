@@ -16,21 +16,32 @@ export function PlanCatalogCard({
   onSelectPlan,
   isAuthenticated = false,
 }) {
-  const categoryId = plan.category_id || plan.categoryId;
+  const categoryId = plan.category_id ?? plan.categoryId;
+  const durationDays = Number(plan.duration_days ?? plan.durationDays ?? 0);
+  const isBestValue = durationDays === 90;
+  const isSaveMore = durationDays === 365;
+
+  const matchesCategory = (pass) => {
+    const passCategoryId = pass.category_id ?? pass.categoryId;
+    return (
+      categoryId !== undefined &&
+      categoryId !== null &&
+      passCategoryId !== undefined &&
+      passCategoryId !== null &&
+      String(passCategoryId) === String(categoryId)
+    );
+  };
 
   const activePass = memberActivePasses.find(
-    (p) =>
-      (p.category_id === categoryId || p.categoryId === categoryId) &&
-      p.status === "active",
+    (p) => matchesCategory(p) && p.status === "active",
   );
   const queuedPass = memberActivePasses.find(
-    (p) =>
-      (p.category_id === categoryId || p.categoryId === categoryId) &&
-      p.status === "queued",
+    (p) => matchesCategory(p) && p.status === "queued",
   );
 
   const isRenewalQueued = Boolean(queuedPass);
   const hasActivePass = Boolean(activePass);
+  const isHighlightedCta = hasActivePass || isBestValue;
 
   const getCtaLabel = () => {
     if (!isAuthenticated) return "Join Now";
@@ -57,6 +68,24 @@ export function PlanCatalogCard({
     return null;
   };
 
+  const getTierBadge = () => {
+    if (isBestValue) {
+      return (
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#C8102E]/15 text-[#C8102E] border border-[#C8102E]/30">
+          BEST VALUE
+        </span>
+      );
+    }
+    if (isSaveMore) {
+      return (
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#1E1E22] text-[#F4F4F5] border border-[#3F3F46]">
+          SAVE MORE
+        </span>
+      );
+    }
+    return null;
+  };
+
   return (
     <div
       className={`bg-[#141416] rounded-xl border transition-colors duration-200 flex flex-col justify-between p-6 relative ${
@@ -66,11 +95,14 @@ export function PlanCatalogCard({
       }`}
     >
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#1E1E22] border border-[#27272A] text-[#8A8D93]">
             {plan.category_name || plan.categoryName || "Workout Plan"}
           </span>
-          {getActionBadge()}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {getTierBadge()}
+            {getActionBadge()}
+          </div>
         </div>
 
         <h3 className="text-2xl font-bold font-display uppercase text-[#F4F4F5] mb-1">
@@ -79,7 +111,7 @@ export function PlanCatalogCard({
 
         <div className="flex items-center gap-1.5 text-xs text-[#8A8D93] mb-4 tabular-nums">
           <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
-          <span>{plan.duration_days || plan.durationDays} Days Pass</span>
+          <span>{durationDays} Days Pass</span>
         </div>
 
         <div className="mb-5 pb-5 border-b border-[#27272A]">
@@ -88,7 +120,7 @@ export function PlanCatalogCard({
               {formatCurrency(plan.price)}
             </span>
             <span className="text-xs text-[#8A8D93] tabular-nums">
-              / {plan.duration_days || plan.durationDays} days
+              / {durationDays} days
             </span>
           </div>
         </div>
@@ -101,7 +133,7 @@ export function PlanCatalogCard({
           ) : (
             <p className="text-[#8A8D93] mb-3 leading-relaxed">
               Full facility and workout floor access in the{" "}
-              {plan.category_name || "selected"} category.
+              {plan.category_name || plan.categoryName || "selected"} category.
             </p>
           )}
 
@@ -136,7 +168,9 @@ export function PlanCatalogCard({
           className={`w-full py-2.5 px-4 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${
             isRenewalQueued
               ? "bg-[#1E1E22] text-[#8A8D93] border border-[#27272A] cursor-not-allowed"
-              : "bg-[#C8102E] hover:bg-[#E01536] text-white"
+              : isHighlightedCta
+                ? "bg-[#C8102E] hover:bg-[#E01536] text-white"
+                : "bg-[#1E1E22] border border-[#27272A] text-[#F4F4F5] hover:bg-[#C8102E] hover:border-[#C8102E] hover:text-white"
           }`}
         >
           {getCtaLabel()}{" "}

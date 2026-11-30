@@ -68,7 +68,9 @@ describe("MemberPassesPage Component", () => {
     expect(screen.getByText(/loading your passes/i)).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getByText(/my gym passes & memberships/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 1, name: /my gym passes & memberships/i })
+      ).toBeInTheDocument();
     });
 
     // Verify summary metric values
@@ -80,6 +82,10 @@ describe("MemberPassesPage Component", () => {
     // Verify active pass rendered
     expect(screen.getByText("CrossFit Elite Monthly")).toBeInTheDocument();
     expect(screen.getByText(/renew pass/i)).toBeInTheDocument();
+
+    // Verify companion card renders when only 1 active pass is present
+    expect(screen.getByText(/expand your training access/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /browse categories/i })).toBeInTheDocument();
   });
 
   it("switches to Queued tab and cancels a queued pass with confirmation modal", async () => {
