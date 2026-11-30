@@ -151,7 +151,11 @@ export function LoginPage() {
         return;
       }
       mapServerErrorsToForm(err, setError);
-      const isNetworkErr = !err?.status && (err?.code === 'ERR_NETWORK' || err?.code === 'ECONNABORTED');
+      const isNetworkErr =
+        !err?.status &&
+        (err?.code === 'NETWORK_ERROR' ||
+          err?.code === 'ERR_NETWORK' ||
+          err?.code === 'ECONNABORTED');
       showToast({
         type: 'danger',
         eyebrow: 'ACTION FAILED',

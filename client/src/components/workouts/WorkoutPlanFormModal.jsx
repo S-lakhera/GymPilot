@@ -264,7 +264,9 @@ export function WorkoutPlanFormModal({
         })),
       };
 
-      const result = await savePlan(payload, existingPlan?.id);
+      const result = await savePlan(payload, existingPlan?.id, {
+        isActive: existingPlan?.isActive ?? true,
+      });
       if (result.success) {
         onSuccess?.(result.plan);
         onClose();

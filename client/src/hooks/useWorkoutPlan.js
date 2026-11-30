@@ -47,29 +47,25 @@ export function useWorkoutPlan() {
     }
   };
 
-  const savePlan = async (planData, planId = null) => {
+  const savePlan = async (planData, planId = null, options = {}) => {
     try {
-      let saved;
-      if (planId) {
-        saved = await workoutApi.updatePlan(planId, planData);
-        showToast({
-          type: 'success',
-          eyebrow: 'VERIFIED',
-          message: 'Training split published. Routine synced to athlete workspace.',
-        });
-      } else {
-        saved = await workoutApi.createPlan(planData);
-        showToast({
-          type: 'success',
-          eyebrow: 'VERIFIED',
-          message: 'Training split published. Routine synced to athlete workspace.',
-        });
-      }
+      const saved = planId
+        ? await workoutApi.updatePlan(planId, planData)
+        : await workoutApi.createPlan(planData);
+      const isPlanActive = saved?.isActive ?? options.isActive ?? planData?.isActive ?? true;
+
+      showToast({
+        type: 'success',
+        eyebrow: isPlanActive ? 'VERIFIED' : 'SAVED',
+        message: isPlanActive
+          ? 'Training split published. Routine synced to athlete workspace.'
+          : 'Training split saved. Routine remains inactive.',
+      });
       return { success: true, plan: saved };
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Connection interrupted. Unable to publish training split.',
+        message: err.message || 'Connection interrupted. Unable to save training split.',
       });
       return { success: false, error: err.message };
     }

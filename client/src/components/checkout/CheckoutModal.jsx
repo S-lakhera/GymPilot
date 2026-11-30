@@ -383,6 +383,7 @@ export function CheckoutModal({
       {showGateway && checkoutResult?.payment && (
         <MockPaymentGatewayModal
           isOpen={showGateway}
+          isOnline={isOnline}
           amount={finalAmount}
           transactionReference={
             checkoutResult.payment.transaction_reference ||

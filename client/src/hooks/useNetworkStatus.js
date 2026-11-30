@@ -11,7 +11,7 @@ import { ToastContext } from '../context/ToastContext.jsx';
  *
  * @returns {{ isOnline: boolean, wasOffline: boolean }}
  */
-export function useNetworkStatus() {
+export function useNetworkStatus({ notify = true } = {}) {
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'
       ? navigator.onLine
@@ -21,7 +21,9 @@ export function useNetworkStatus() {
   const wasOfflineRef = useRef(false);
   const toastContext = useContext(ToastContext);
   const toastRef = useRef(toastContext);
+  const notifyRef = useRef(notify);
   toastRef.current = toastContext;
+  notifyRef.current = notify;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -32,7 +34,7 @@ export function useNetworkStatus() {
       setIsOnline(true);
       setWasOffline(false);
 
-      if (previouslyOffline && toastRef.current?.showToast) {
+      if (notifyRef.current && previouslyOffline && toastRef.current?.showToast) {
         toastRef.current.showToast({
           type: 'success',
           eyebrow: 'RECONNECTED',
@@ -46,12 +48,12 @@ export function useNetworkStatus() {
       setIsOnline(false);
       setWasOffline(true);
 
-      if (toastRef.current?.showToast) {
+      if (notifyRef.current && toastRef.current?.showToast) {
         toastRef.current.showToast({
           type: 'warning',
           offline: true,
-          eyebrow: 'OFFLINE QUEUE',
-          message: 'Offline mode — action queued and will auto-sync once reconnected.',
+          eyebrow: 'OFFLINE',
+          message: 'Offline mode — connectivity lost. Live actions are paused until reconnected.',
         });
       }
     };
