@@ -109,14 +109,16 @@ export function RequestCoachModal({ isOpen, onClose, onSuccess }) {
       });
       showToast({
         type: 'success',
-        message: `Coaching request sent to ${selectedTrainer.fullName || selectedTrainer.first_name || 'Coach'}. Waiting for admin confirmation.`,
+        eyebrow: 'VERIFIED',
+        message: 'Coaching request dispatched. Awaiting trainer confirmation.',
+        description: `Assigned target: ${selectedTrainer.fullName || selectedTrainer.first_name || 'Coach'}.`,
       });
       onSuccess?.();
       onClose();
     } catch (err) {
       showToast({
         type: 'danger',
-        message: err.message || 'Failed to submit coaching request. Please check your membership pass.',
+        message: err.message || 'Connection interrupted. Unable to dispatch coaching request.',
       });
     } finally {
       setIsSubmitting(false);
