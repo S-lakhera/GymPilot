@@ -204,14 +204,14 @@ export function MemberWorkoutsPage() {
         variant="cinematic"
         icon={<Dumbbell className="w-4 h-4" />}
         eyebrow="MEMBER TRAINING WORKSPACE"
-        title="MY WORKOUT REGIMEN"
+        title={<>MY WORKOUT <span className="text-[#C8102E]">REGIMEN.</span></>}
         subtitle="Follow your personalized training routine, track sets and reps, and execute each movement."
         meta={
           <>
-            <span className="px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-xs font-semibold text-[#F4F4F5] tabular-nums">
+            <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#F4F4F5] tabular-nums">
               {plan ? `${plan.days?.length || 0} Split Sessions` : 'Guided Coaching Ready'}
             </span>
-            <span className="px-3 py-1.5 rounded-lg bg-[#141416]/90 border border-[#27272A] text-xs font-semibold text-[#8A8D93] tabular-nums">
+            <span className="inline-flex items-center gap-1.5 bg-[#1E1E22]/90 backdrop-blur-sm border border-[#27272A] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#8A8D93] tabular-nums">
               {exercises.length} Form Reference Movements
             </span>
           </>
@@ -219,7 +219,7 @@ export function MemberWorkoutsPage() {
         actions={
           <a
             href="#regimen-workspace"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#E01536] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-[0_0_24px_rgba(200,16,46,0.28)]"
+            className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-[0_0_20px_rgba(200,16,46,0.35)]"
           >
             <span>Jump to Routine</span>
             <ArrowDown className="w-4 h-4" />

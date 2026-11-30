@@ -14,76 +14,80 @@ export function LandingHeroSection({ isAuthenticated, role }) {
   const formattedRole = role ? role.charAt(0).toUpperCase() + role.slice(1) : '';
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0B0B0C] pt-24 pb-16">
-      {/* Full-Bleed Background Video (cropped bottom-right watermark via scale + origin-bottom-left) */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-        <video
-          src="/media/hero-deadlift-clean.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover object-[65%_18%] scale-[1.05] origin-bottom-left"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/75 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/40" />
-      </div>
+    <div className="bg-[#0B0B0C] w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-6">
+      <section className="min-h-[83vh] lg:h-[85vh] w-full rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#0B0B0C] flex items-center">
+        {/* Background Video — object-[center_20%] keeps deadlift torso centred, hides bottom-right watermark */}
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+          <video
+            src="/media/hero-deadlift-clean.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="w-full h-full object-cover object-[center_20%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/75 via-[48%] to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]/40" />
+        </div>
 
-      {/* Left-Aligned Hero Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-3 select-none">
-          <p className="hero-stagger text-xs tracking-[0.2em] uppercase text-[#C8102E] font-semibold">
-            PERFORMANCE CLUB &amp; OPERATING SYSTEM
-          </p>
+        {/* Left-Aligned Hero Content — identical padding & rhythm to MemberDashboard */}
+        <div className="relative z-20 w-full px-6 sm:px-8 lg:px-12 py-8">
+          <div className="max-w-md flex flex-col justify-center select-none gap-y-1">
+            <p className="hero-stagger text-xs font-semibold uppercase tracking-widest text-[#C8102E]">
+              PERFORMANCE CLUB &amp; OPERATING SYSTEM
+            </p>
 
-          <h1 className="hero-stagger font-display text-6xl sm:text-7xl lg:text-[5.5rem] font-extrabold uppercase leading-[0.94] tracking-wider text-[#F4F4F5]">
-            FORGE STRENGTH.{' '}
-            <span className="text-[#C8102E]">MASTER</span> YOUR TRAINING.
-          </h1>
+            <h1 className="hero-stagger mt-3 font-display text-5xl sm:text-6xl lg:text-[4.75rem] font-extrabold uppercase leading-[0.94] tracking-normal text-[#F4F4F5]">
+              FORGE STRENGTH.{' '}
+              <span className="text-[#C8102E]">MASTER</span>
+              <br />YOUR TRAINING.
+            </h1>
 
-          <p className="hero-stagger text-[#8A8D93] text-base sm:text-lg leading-relaxed max-w-xl">
-            Precision membership passes, live floor check-ins, 1-on-1 coaching, and structured workout splits built for serious athletes.
-          </p>
+            <p className="hero-stagger mt-4 font-sans text-base sm:text-lg text-[#A1A1AA] max-w-md leading-relaxed">
+              Precision membership passes, live floor check-ins, 1-on-1 coaching, and structured workout splits built for serious athletes.
+            </p>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-2">
-            {isAuthenticated ? (
-              <Link
-                to={ROUTES.DASHBOARD}
-                className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors shadow-[0_0_24px_rgba(200,16,46,0.28)]"
-              >
-                <span>Open {formattedRole} Dashboard</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            ) : (
-              <>
-                <a
-                  href="#memberships"
-                  className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors shadow-[0_0_24px_rgba(200,16,46,0.28)]"
-                >
-                  <span>Explore Memberships</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+            <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
+              {isAuthenticated ? (
                 <Link
-                  to={ROUTES.LOGIN}
-                  className="inline-flex items-center gap-2 bg-[#141416]/85 border border-[#27272A] hover:border-[#8A8D93] text-[#F4F4F5] font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors backdrop-blur-sm"
+                  to={ROUTES.DASHBOARD}
+                  className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors shadow-[0_0_20px_rgba(200,16,46,0.35)]"
                 >
-                  Member Sign In
+                  <span>Open {formattedRole} Dashboard</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-              </>
-            )}
+              ) : (
+                <>
+                  <a
+                    href="#memberships"
+                    className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#E01536] text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors shadow-[0_0_20px_rgba(200,16,46,0.35)]"
+                  >
+                    <span>Explore Memberships</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <Link
+                    to={ROUTES.LOGIN}
+                    className="inline-flex items-center gap-2 bg-[#1E1E22]/90 border border-[#27272A] hover:border-[#8A8D93] text-[#F4F4F5] font-semibold text-sm px-5 py-3 rounded-xl transition-colors backdrop-blur-sm"
+                  >
+                    Member Sign In
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Subtle Scroll Cue */}
-      <a
-        href="#disciplines"
-        aria-label="Scroll to training disciplines"
-        className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-[#27272A] bg-[#141416]/70 text-[#8A8D93] hover:text-[#F4F4F5] hover:border-[#C8102E] transition-colors absolute bottom-6 left-1/2 -translate-x-1/2 z-10 animate-bounce"
-      >
-        <ChevronDown className="w-4 h-4" />
-      </a>
-    </section>
+        {/* Scroll Cue */}
+        <a
+          href="#disciplines"
+          aria-label="Scroll to training disciplines"
+          className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-[#27272A] bg-[#141416]/70 text-[#8A8D93] hover:text-[#F4F4F5] hover:border-[#C8102E] transition-colors absolute bottom-6 left-1/2 -translate-x-1/2 z-10 animate-bounce"
+        >
+          <ChevronDown className="w-4 h-4" />
+        </a>
+      </section>
+    </div>
   );
 }
 

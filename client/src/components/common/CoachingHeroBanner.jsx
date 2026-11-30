@@ -6,12 +6,14 @@ import { cn } from '../../utils/cn.js';
  * and directional `#0B0B0C` vignette mask.
  *
  * - `compact` variant: balanced header banner for Coaching & Trainer Workspaces.
- * - `cinematic` variant: expansive `78vh` Member Workouts showcase with far-left copy block.
+ * - `cinematic` variant: expansive `85vh` Member Workouts showcase with far-left copy block,
+ *   matching Dashboard hero height, padding, typography scale, and button proportions.
+ *   Pass `title` as a JSX node to enable two-tone Cherry Red word highlighting.
  *
  * @param {{
  *   variant?: 'compact'|'cinematic',
  *   eyebrow: string,
- *   title: string,
+ *   title: string | React.ReactNode,
  *   subtitle: string,
  *   icon?: React.ReactNode,
  *   meta?: React.ReactNode,
@@ -56,7 +58,7 @@ export function CoachingHeroBanner({
     return (
       <section
         className={cn(
-          'min-h-[70vh] lg:h-[78vh] w-full rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#141416] shadow-lg flex items-center',
+          'min-h-[83vh] lg:h-[85vh] w-full rounded-2xl overflow-hidden relative border border-[#27272A] bg-[#141416] flex items-center',
           className
         )}
       >
@@ -74,27 +76,28 @@ export function CoachingHeroBanner({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/75 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0C] from-[28%] via-[#0B0B0C]/75 via-[48%] to-transparent"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/70 via-transparent to-[#0B0B0C]/30"
         />
 
-        <div className="relative z-10 max-w-xl flex flex-col justify-center h-full px-6 sm:px-12 py-10 space-y-5">
-          <div className="space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C8102E]">
+        {/* Text block — same padding & rhythm as MemberDashboard hero */}
+        <div className="relative z-10 w-full px-6 sm:px-8 lg:px-12 py-8">
+          <div className="max-w-md flex flex-col justify-center select-none gap-y-1">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C8102E]">
               {icon}
               {eyebrow}
             </span>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-normal leading-[0.95] text-[#F4F4F5]">
+            <h1 className="mt-3 font-display text-5xl sm:text-6xl lg:text-[4.75rem] font-extrabold uppercase tracking-normal leading-[0.94] text-[#F4F4F5]">
               {title}
             </h1>
-            <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">{subtitle}</p>
-          </div>
+            <p className="mt-4 font-sans text-base sm:text-lg text-[#A1A1AA] max-w-md leading-relaxed">{subtitle}</p>
 
-          {meta ? <div className="flex flex-wrap items-center gap-2.5">{meta}</div> : null}
-          {actions ? <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div> : null}
+            {meta ? <div className="mt-6 flex flex-wrap items-center gap-2.5">{meta}</div> : null}
+            {actions ? <div className="mt-8 flex flex-wrap items-center gap-3.5">{actions}</div> : null}
+          </div>
         </div>
       </section>
     );
