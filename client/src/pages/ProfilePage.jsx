@@ -291,21 +291,7 @@ export function ProfilePage() {
       </div>
 
       {/* Page Content */}
-      <div className="relative z-10 space-y-8">
-        {/* Hero Header */}
-        <div ref={headerRef}>
-          <p className="text-xs uppercase tracking-widest text-[#C8102E] font-semibold mb-2">
-            Athlete Credentials & Floor Clearance
-          </p>
-          <h1 className="font-display text-5xl sm:text-6xl leading-[0.95] tracking-normal font-bold text-[#F4F4F5]">
-            ATHLETE{" "}
-            <span className="text-[#C8102E]">DOSSIER.</span>
-          </h1>
-          <p className="text-sm text-[#8A8D93] mt-3 max-w-xl">
-            Manage your identity, floor clearance credentials, and security settings for your GymForge account.
-          </p>
-        </div>
-
+      <div className="relative z-10 space-y-6">
         {/* Recoverable Network / Profile Error Notice */}
         {restoreError && (
           <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-sm flex items-center justify-between gap-3 animate-slide-in">
@@ -329,9 +315,23 @@ export function ProfilePage() {
 
         {/* 2-Column Asymmetric Dossier Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column — Sticky Digital GymForge ID Card */}
+          {/* Left Column — Sticky Header, Digital GymForge ID Pass & Tabs */}
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28 space-y-5">
+            <div className="lg:sticky lg:top-24 space-y-6">
+              {/* Hero Header */}
+              <div ref={headerRef}>
+                <p className="text-xs uppercase tracking-widest text-[#C8102E] font-semibold mb-2">
+                  Athlete Credentials & Floor Clearance
+                </p>
+                <h1 className="font-display text-5xl sm:text-6xl leading-[0.95] tracking-normal font-bold text-[#F4F4F5]">
+                  ATHLETE{" "}
+                  <span className="text-[#C8102E]">DOSSIER.</span>
+                </h1>
+                <p className="text-sm text-[#8A8D93] mt-3 max-w-xl">
+                  Manage your identity, floor clearance credentials, and security settings for your GymForge account.
+                </p>
+              </div>
+
               {/* Athlete Access Pass */}
               <div
                 ref={idCardRef}
@@ -519,7 +519,7 @@ export function ProfilePage() {
           </div>
 
           {/* Right Column — Numbered Dossier Modules */}
-          <div className="lg:col-span-8" ref={dossierCardsRef}>
+          <div className="lg:col-span-8 lg:pt-0 pb-16" ref={dossierCardsRef}>
             <div
               ref={panelRef}
               id={activePanelId}

@@ -87,6 +87,12 @@ describe('ProfilePage Component', () => {
       expect(screen.getByText('02 // MEMBERSHIP & FLOOR SAFETY')).toBeInTheDocument();
       expect(screen.getByText('03 // HEALTH & MEDICAL NOTES')).toBeInTheDocument();
     });
+
+    const heading = screen.getByRole('heading', { name: /ATHLETE\s+DOSSIER\./i });
+    const tablist = screen.getByRole('tablist');
+    const stickyRail = heading.closest('.lg\\:sticky');
+    expect(stickyRail).not.toBeNull();
+    expect(stickyRail).toContainElement(tablist);
   });
 
   it('switches between Profile Details and Security & Password tabs', async () => {
