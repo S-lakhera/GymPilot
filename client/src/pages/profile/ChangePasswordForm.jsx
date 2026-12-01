@@ -9,7 +9,7 @@ import {
   KeyRound,
   ShieldAlert,
   AlertCircle,
-  CheckCircle2,
+  Loader2,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -17,10 +17,14 @@ import { authApi } from '../../api/authApi.js';
 import { ROUTES } from '../../utils/constants.js';
 import { changePasswordSchema } from '../../schemas/authSchemas.js';
 import { mapServerErrorsToForm } from '../../utils/formErrorUtils.js';
-import { Button } from '../../components/ui/button.jsx';
 import { Input } from '../../components/ui/input.jsx';
 import { Field, FieldLabel, FieldDescription, FieldError } from '../../components/ui/field.jsx';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/card.jsx';
+import {
+  DOSSIER_CARD_CLASS,
+  DOSSIER_EYEBROW_CLASS,
+  DOSSIER_SAVE_BTN_CLASS,
+  getDossierInputClass,
+} from './dossierStyles.js';
 
 /**
  * Change Password Form Component.
@@ -83,17 +87,18 @@ export function ChangePasswordForm() {
   };
 
   return (
-    <Card className="max-w-xl mx-auto">
-      <CardHeader>
+    <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+      <div className="mb-5">
+        <p className={DOSSIER_EYEBROW_CLASS}>04 // SECURITY CREDENTIALS</p>
         <div className="flex items-center gap-2">
           <KeyRound className="w-5 h-5 text-[#E01536]" />
-          <CardTitle>Change Password</CardTitle>
+          <h3 className="text-base font-semibold text-[#F4F4F5]">Change Password</h3>
         </div>
-        <CardDescription>
+        <p className="text-xs text-[#8A8D93] mt-0.5">
           Update your account password. For your security, changing your password revokes all active refresh sessions.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </p>
+      </div>
+      <div>
         {/* Session Invalidation Warning Banner */}
         <div className="mb-5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs flex items-start gap-2.5">
           <ShieldAlert className="w-4 h-4 flex-shrink-0 mt-0.5" />
@@ -125,6 +130,7 @@ export function ChangePasswordForm() {
               aria-describedby={errors.currentPassword ? 'pwd-current-error' : undefined}
               startIcon={Lock}
               hasError={Boolean(errors.currentPassword)}
+              className={getDossierInputClass(Boolean(errors.currentPassword))}
               placeholder="••••••••"
               endSlot={
                 <button
@@ -154,6 +160,7 @@ export function ChangePasswordForm() {
               aria-describedby={errors.newPassword ? 'pwd-new-error' : undefined}
               startIcon={Lock}
               hasError={Boolean(errors.newPassword)}
+              className={getDossierInputClass(Boolean(errors.newPassword))}
               placeholder="Minimum 6 characters"
               endSlot={
                 <button
@@ -186,6 +193,7 @@ export function ChangePasswordForm() {
               aria-describedby={errors.confirmPassword ? 'pwd-confirm-error' : undefined}
               startIcon={Lock}
               hasError={Boolean(errors.confirmPassword)}
+              className={getDossierInputClass(Boolean(errors.confirmPassword))}
               placeholder="Re-enter new password"
               endSlot={
                 <button
@@ -203,19 +211,18 @@ export function ChangePasswordForm() {
           </Field>
 
           <div className="pt-2">
-            <Button
+            <button
               type="submit"
-              variant="default"
-              isLoading={isSubmitting}
-              className="w-full py-2.5 text-sm cursor-pointer"
+              disabled={isSubmitting}
+              className={`w-full ${DOSSIER_SAVE_BTN_CLASS}`}
             >
-              <KeyRound className="w-4 h-4 mr-1.5" />
+              {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
               {isSubmitting ? 'Updating Password...' : 'Update Password & Re-authenticate'}
-            </Button>
+            </button>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 

@@ -4,11 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Save,
   RotateCcw,
-  CheckCircle2,
   AlertCircle,
   Heart,
-  ShieldAlert,
   Loader2,
+  Lock,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -20,7 +19,14 @@ import { Input } from '../../components/ui/input.jsx';
 import { Select } from '../../components/ui/select.jsx';
 import { Textarea } from '../../components/ui/textarea.jsx';
 import { Field, FieldLabel, FieldDescription, FieldError } from '../../components/ui/field.jsx';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/card.jsx';
+import {
+  DOSSIER_CARD_CLASS,
+  DOSSIER_EYEBROW_CLASS,
+  DOSSIER_IMMUTABLE_INPUT_CLASS,
+  DOSSIER_CANCEL_BTN_CLASS,
+  DOSSIER_SAVE_BTN_CLASS,
+  getDossierInputClass,
+} from './dossierStyles.js';
 
 /**
  * Member Profile Form Component.
@@ -140,7 +146,7 @@ export function MemberProfileForm() {
 
   if (loading) {
     return (
-      <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
+      <div data-dossier-card className="bg-[#141416] border border-[#27272A] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
         <Loader2 className="w-8 h-8 text-[#E01536] animate-spin" />
         <p className="text-sm text-[#8A8D93] font-medium">Loading member profile...</p>
       </div>
@@ -149,7 +155,7 @@ export function MemberProfileForm() {
 
   if (fetchError) {
     return (
-      <div className="bg-[#141416] border border-rose-500/30 rounded-2xl p-6 space-y-4">
+      <div data-dossier-card className="bg-[#141416] border border-rose-500/30 rounded-2xl p-6 space-y-4">
         <div className="flex items-center gap-3 text-rose-400">
           <AlertCircle className="w-5 h-5" />
           <h3 className="font-semibold text-sm">Failed to load profile details</h3>
@@ -173,12 +179,13 @@ export function MemberProfileForm() {
       )}
 
       {/* Personal Identity Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
-          <CardDescription>Update your basic contact details associated with your account.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>01 // PERSONAL IDENTITY</p>
+          <h3 className="text-base font-semibold text-[#F4F4F5]">Personal Information</h3>
+          <p className="text-xs text-[#8A8D93] mt-0.5">Update your basic contact details associated with your account.</p>
+        </div>
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="member-firstName" required>
@@ -191,6 +198,7 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.firstName ? 'member-firstName-error' : undefined}
                 hasError={Boolean(errors.firstName)}
+                className={getDossierInputClass(Boolean(errors.firstName))}
                 placeholder="Vikram"
                 {...register('firstName')}
               />
@@ -208,6 +216,7 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.lastName ? 'member-lastName-error' : undefined}
                 hasError={Boolean(errors.lastName)}
+                className={getDossierInputClass(Boolean(errors.lastName))}
                 placeholder="Malhotra"
                 {...register('lastName')}
               />
@@ -218,14 +227,15 @@ export function MemberProfileForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="member-email">
-                Email Address <span className="text-[#8A8D93] font-normal text-[11px]">(Immutable)</span>
+                Email Address <span className="text-[#8A8D93] font-normal text-[11px] inline-flex items-center gap-1"><Lock className="w-3.5 h-3.5 text-[#8A8D93]" />(IMMUTABLE)</span>
               </FieldLabel>
               <Input
                 id="member-email"
                 type="email"
                 disabled
+                startIcon={Lock}
                 value={user?.email || ''}
-                className="opacity-60 cursor-not-allowed bg-[#1E1E22]"
+                className={DOSSIER_IMMUTABLE_INPUT_CLASS}
               />
             </Field>
 
@@ -237,24 +247,26 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.phone ? 'member-phone-error' : undefined}
                 hasError={Boolean(errors.phone)}
+                className={getDossierInputClass(Boolean(errors.phone))}
                 placeholder="+91-9876543210"
                 {...register('phone')}
               />
               <FieldError id="member-phone-error" error={errors.phone} />
             </Field>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Member Profile Details Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Membership Details</CardTitle>
-          <CardDescription>
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>02 // MEMBERSHIP & FLOOR SAFETY</p>
+          <h3 className="text-base font-semibold text-[#F4F4F5]">Membership Details</h3>
+          <p className="text-xs text-[#8A8D93] mt-0.5">
             Required for full gym safety records and account completeness.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+          </p>
+        </div>
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="member-dob">Date of Birth</FieldLabel>
@@ -264,6 +276,7 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.dateOfBirth ? 'member-dob-error' : undefined}
                 hasError={Boolean(errors.dateOfBirth)}
+                className={getDossierInputClass(Boolean(errors.dateOfBirth))}
                 {...register('dateOfBirth')}
               />
               <FieldError id="member-dob-error" error={errors.dateOfBirth} />
@@ -276,6 +289,7 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.gender ? 'member-gender-error' : undefined}
                 hasError={Boolean(errors.gender)}
+                className={getDossierInputClass(Boolean(errors.gender))}
                 {...register('gender')}
               >
                 <option value="">Select gender...</option>
@@ -296,6 +310,7 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.emergencyContactName ? 'member-emergencyName-error' : undefined}
                 hasError={Boolean(errors.emergencyContactName)}
+                className={getDossierInputClass(Boolean(errors.emergencyContactName))}
                 placeholder="Parent / Spouse / Guardian"
                 {...register('emergencyContactName')}
               />
@@ -310,27 +325,29 @@ export function MemberProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.emergencyContactPhone ? 'member-emergencyPhone-error' : undefined}
                 hasError={Boolean(errors.emergencyContactPhone)}
+                className={getDossierInputClass(Boolean(errors.emergencyContactPhone))}
                 placeholder="+91-9999988888"
                 {...register('emergencyContactPhone')}
               />
               <FieldError id="member-emergencyPhone-error" error={errors.emergencyContactPhone} />
             </Field>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Privacy-First Health Notes Card */}
-      <Card>
-        <CardHeader>
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>03 // HEALTH & MEDICAL NOTES</p>
           <div className="flex items-center gap-2">
             <Heart className="w-5 h-5 text-[#E01536]" />
-            <CardTitle>Health Conditions & Medical Notes</CardTitle>
+            <h3 className="text-base font-semibold text-[#F4F4F5]">Health Conditions & Medical Notes</h3>
           </div>
-          <CardDescription>
+          <p className="text-xs text-[#8A8D93] mt-0.5">
             Optional medical notes for health and training considerations. Leave blank if none.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <Field>
             <FieldLabel htmlFor="member-healthConditions">Medical Notes / Conditions</FieldLabel>
             <Textarea
@@ -338,6 +355,7 @@ export function MemberProfileForm() {
               disabled={isSubmitting}
               aria-describedby={errors.healthConditions ? 'member-healthConditions-error' : undefined}
               hasError={Boolean(errors.healthConditions)}
+              className={getDossierInputClass(Boolean(errors.healthConditions))}
               rows={3}
               placeholder="e.g. Asthma, prior shoulder injury, hypertension, allergies..."
               {...register('healthConditions')}
@@ -347,31 +365,38 @@ export function MemberProfileForm() {
             </FieldDescription>
             <FieldError id="member-healthConditions-error" error={errors.healthConditions} />
           </Field>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Form Action Bar with Dirty State Tracking */}
       <div className="flex items-center justify-between pt-2">
-        <Button
+        <button
           type="button"
-          variant="outline"
           disabled={!isDirty || isSubmitting}
           onClick={() => reset()}
-          className="cursor-pointer"
+          className={DOSSIER_CANCEL_BTN_CLASS}
         >
-          <RotateCcw className="w-4 h-4 mr-1.5" />
+          <RotateCcw className="w-4 h-4" />
           Cancel Changes
-        </Button>
+        </button>
 
-        <Button
+        <button
           type="submit"
-          isLoading={isSubmitting}
           disabled={!isDirty || isSubmitting}
-          className="cursor-pointer"
+          className={DOSSIER_SAVE_BTN_CLASS}
         >
-          <Save className="w-4 h-4 mr-1.5" />
-          {isSubmitting ? 'Saving Profile...' : 'Save Profile'}
-        </Button>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Saving Profile...
+            </>
+          ) : (
+            <>
+              <Save className="w-4 h-4" />
+              Save Profile
+            </>
+          )}
+        </button>
       </div>
     </form>
   );

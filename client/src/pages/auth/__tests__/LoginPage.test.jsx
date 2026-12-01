@@ -40,9 +40,17 @@ describe('LoginPage Component', () => {
     expect(screen.getByLabelText(/^Password/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Sign In/i })).toBeInTheDocument();
     expect(screen.getByText(/Quick Demo Access/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Admin/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Trainer/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Member/i })).toBeInTheDocument();
+    const memberBtn = screen.getByRole('button', { name: /Member/i });
+    const trainerBtn = screen.getByRole('button', { name: /Trainer/i });
+    const adminBtn = screen.getByRole('button', { name: /Admin/i });
+    expect(memberBtn).toBeInTheDocument();
+    expect(trainerBtn).toBeInTheDocument();
+    expect(adminBtn).toBeInTheDocument();
+
+    const pillLabels = Array.from(memberBtn.parentElement.children).map((btn) =>
+      btn.textContent.trim()
+    );
+    expect(pillLabels).toEqual(['Member', 'Trainer', 'Admin']);
   });
 
   it('displays validation error when submitting empty fields', async () => {

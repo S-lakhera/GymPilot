@@ -339,12 +339,12 @@ export function LoginPage() {
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
-                onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
+                onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
                 disabled={isSubmitting}
                 className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
-                <span>Admin</span>
+                <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
+                <span>Member</span>
               </button>
 
               <button
@@ -359,12 +359,12 @@ export function LoginPage() {
 
               <button
                 type="button"
-                onClick={() => handleQuickLogin('rahul.sharma@gmail.com', 'Password@123')}
+                onClick={() => handleQuickLogin('admin@gympilot.com', 'Password@123')}
                 disabled={isSubmitting}
                 className="p-2 rounded-lg bg-[#1E1E22] border border-[#27272A] hover:border-[#C8102E] text-center text-xs font-semibold text-[#F4F4F5] flex flex-col items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <UserCheck className="w-3.5 h-3.5 text-[#C8102E]" />
-                <span>Member</span>
+                <Shield className="w-3.5 h-3.5 text-[#C8102E]" />
+                <span>Admin</span>
               </button>
             </div>
           </div>

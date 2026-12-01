@@ -8,7 +8,7 @@ import {
   Briefcase,
   ShieldCheck,
   Loader2,
-  DollarSign,
+  Lock,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -21,7 +21,14 @@ import { Button } from '../../components/ui/button.jsx';
 import { Input } from '../../components/ui/input.jsx';
 import { Textarea } from '../../components/ui/textarea.jsx';
 import { Field, FieldLabel, FieldDescription, FieldError } from '../../components/ui/field.jsx';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/card.jsx';
+import {
+  DOSSIER_CARD_CLASS,
+  DOSSIER_EYEBROW_CLASS,
+  DOSSIER_IMMUTABLE_INPUT_CLASS,
+  DOSSIER_CANCEL_BTN_CLASS,
+  DOSSIER_SAVE_BTN_CLASS,
+  getDossierInputClass,
+} from './dossierStyles.js';
 
 /**
  * Trainer Profile Form Component.
@@ -143,7 +150,7 @@ export function TrainerProfileForm() {
 
   if (loading) {
     return (
-      <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
+      <div data-dossier-card className="bg-[#141416] border border-[#27272A] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
         <Loader2 className="w-8 h-8 text-[#E01536] animate-spin" />
         <p className="text-sm text-[#8A8D93] font-medium">Loading trainer profile...</p>
       </div>
@@ -152,7 +159,7 @@ export function TrainerProfileForm() {
 
   if (fetchError) {
     return (
-      <div className="bg-[#141416] border border-rose-500/30 rounded-2xl p-6 space-y-4">
+      <div data-dossier-card className="bg-[#141416] border border-rose-500/30 rounded-2xl p-6 space-y-4">
         <div className="flex items-center gap-3 text-rose-400">
           <AlertCircle className="w-5 h-5" />
           <h3 className="font-semibold text-sm">Failed to load profile details</h3>
@@ -176,12 +183,13 @@ export function TrainerProfileForm() {
       )}
 
       {/* Personal Identity Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
-          <CardDescription>Contact information displayed across trainer directories.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>01 // PERSONAL IDENTITY</p>
+          <h3 className="text-base font-semibold text-[#F4F4F5]">Personal Information</h3>
+          <p className="text-xs text-[#8A8D93] mt-0.5">Contact information displayed across trainer directories.</p>
+        </div>
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="trainer-firstName" required>
@@ -194,6 +202,7 @@ export function TrainerProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.firstName ? 'trainer-firstName-error' : undefined}
                 hasError={Boolean(errors.firstName)}
+                className={getDossierInputClass(Boolean(errors.firstName))}
                 placeholder="Alex"
                 {...register('firstName')}
               />
@@ -211,6 +220,7 @@ export function TrainerProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.lastName ? 'trainer-lastName-error' : undefined}
                 hasError={Boolean(errors.lastName)}
+                className={getDossierInputClass(Boolean(errors.lastName))}
                 placeholder="Morgan"
                 {...register('lastName')}
               />
@@ -221,14 +231,15 @@ export function TrainerProfileForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="trainer-email">
-                Email Address <span className="text-[#8A8D93] font-normal text-[11px]">(Immutable)</span>
+                Email Address <span className="text-[#8A8D93] font-normal text-[11px] inline-flex items-center gap-1"><Lock className="w-3.5 h-3.5 text-[#8A8D93]" />(IMMUTABLE)</span>
               </FieldLabel>
               <Input
                 id="trainer-email"
                 type="email"
                 disabled
+                startIcon={Lock}
                 value={user?.email || ''}
-                className="opacity-60 cursor-not-allowed bg-[#1E1E22]"
+                className={DOSSIER_IMMUTABLE_INPUT_CLASS}
               />
             </Field>
 
@@ -243,25 +254,27 @@ export function TrainerProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.phone ? 'trainer-phone-error' : undefined}
                 hasError={Boolean(errors.phone)}
+                className={getDossierInputClass(Boolean(errors.phone))}
                 placeholder="+91-9876543210"
                 {...register('phone')}
               />
               <FieldError id="trainer-phone-error" error={errors.phone} />
             </Field>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Professional Training Specs Card */}
-      <Card>
-        <CardHeader>
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>02 // PROFESSIONAL QUALIFICATIONS</p>
           <div className="flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-[#E01536]" />
-            <CardTitle>Professional Qualifications</CardTitle>
+            <h3 className="text-base font-semibold text-[#F4F4F5]">Professional Qualifications</h3>
           </div>
-          <CardDescription>Your specialization, coaching experience, and bio.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+          <p className="text-xs text-[#8A8D93] mt-0.5">Your specialization, coaching experience, and bio.</p>
+        </div>
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="trainer-specialization" required>
@@ -274,6 +287,7 @@ export function TrainerProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.specialization ? 'trainer-specialization-error' : undefined}
                 hasError={Boolean(errors.specialization)}
+                className={getDossierInputClass(Boolean(errors.specialization))}
                 placeholder="e.g. Strength & Conditioning, CrossFit, HIIT"
                 {...register('specialization')}
               />
@@ -292,6 +306,7 @@ export function TrainerProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.experienceYears ? 'trainer-experienceYears-error' : undefined}
                 hasError={Boolean(errors.experienceYears)}
+                className={getDossierInputClass(Boolean(errors.experienceYears))}
                 placeholder="5"
                 {...register('experienceYears')}
               />
@@ -309,6 +324,7 @@ export function TrainerProfileForm() {
               disabled={isSubmitting}
               aria-describedby={errors.certification ? 'trainer-certification-error' : undefined}
               hasError={Boolean(errors.certification)}
+              className={getDossierInputClass(Boolean(errors.certification))}
               placeholder="e.g. ACE Certified Personal Trainer, CSCS, CPR/AED"
               {...register('certification')}
             />
@@ -323,66 +339,66 @@ export function TrainerProfileForm() {
               disabled={isSubmitting}
               aria-describedby={errors.bio ? 'trainer-bio-error' : undefined}
               hasError={Boolean(errors.bio)}
+              className={getDossierInputClass(Boolean(errors.bio))}
               placeholder="Brief summary of your fitness philosophy, background, and training achievements..."
               {...register('bio')}
             />
             <FieldError id="trainer-bio-error" error={errors.bio} />
           </Field>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Read-Only Employment Information Card */}
-      <Card>
-        <CardHeader>
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>03 // EMPLOYMENT STATUS</p>
           <div className="flex items-center gap-2 text-[#F4F4F5]">
             <ShieldCheck className="w-5 h-5 text-[#E01536]" />
-            <CardTitle className="text-sm font-semibold">Administrative Employment Status</CardTitle>
+            <h3 className="text-base font-semibold text-[#F4F4F5]">Administrative Employment Status</h3>
           </div>
-          <CardDescription className="text-xs">
+          <p className="text-xs text-[#8A8D93] mt-0.5">
             Salary, compensation, and staff active status can only be modified by a gym administrator.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-3 rounded-lg bg-[#1E1E22] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#0B0B0C] border border-[#27272A] flex items-center justify-between">
               <span className="text-[#8A8D93]">Monthly Salary</span>
               <span className="font-semibold text-[#F4F4F5]">
                 {readOnlySalary ? formatCurrency(readOnlySalary) : 'Confidential / Hourly'}
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#1E1E22] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#0B0B0C] border border-[#27272A] flex items-center justify-between">
               <span className="text-[#8A8D93]">Staff Account Status</span>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
                 Active Staff
               </span>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Form Action Bar with Dirty State Tracking */}
       <div className="flex items-center justify-between pt-2">
-        <Button
+        <button
           type="button"
-          variant="outline"
           disabled={!isDirty || isSubmitting}
           onClick={() => reset()}
-          className="cursor-pointer"
+          className={DOSSIER_CANCEL_BTN_CLASS}
         >
-          <RotateCcw className="w-4 h-4 mr-1.5" />
+          <RotateCcw className="w-4 h-4" />
           Cancel Changes
-        </Button>
+        </button>
 
-        <Button
+        <button
           type="submit"
-          isLoading={isSubmitting}
           disabled={!isDirty || isSubmitting}
-          className="cursor-pointer"
+          className={DOSSIER_SAVE_BTN_CLASS}
         >
-          <Save className="w-4 h-4 mr-1.5" />
+          {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {isSubmitting ? 'Saving Profile...' : 'Save Profile'}
-        </Button>
+        </button>
       </div>
     </form>
   );

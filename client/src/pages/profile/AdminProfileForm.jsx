@@ -5,9 +5,9 @@ import {
   Save,
   RotateCcw,
   AlertCircle,
-  ShieldAlert,
   Loader2,
   KeyRound,
+  Lock,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -17,7 +17,14 @@ import { mapServerErrorsToForm } from '../../utils/formErrorUtils.js';
 import { Button } from '../../components/ui/button.jsx';
 import { Input } from '../../components/ui/input.jsx';
 import { Field, FieldLabel, FieldError } from '../../components/ui/field.jsx';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/card.jsx';
+import {
+  DOSSIER_CARD_CLASS,
+  DOSSIER_EYEBROW_CLASS,
+  DOSSIER_IMMUTABLE_INPUT_CLASS,
+  DOSSIER_CANCEL_BTN_CLASS,
+  DOSSIER_SAVE_BTN_CLASS,
+  getDossierInputClass,
+} from './dossierStyles.js';
 
 /**
  * Admin Profile Form Component.
@@ -112,7 +119,7 @@ export function AdminProfileForm() {
 
   if (loading) {
     return (
-      <div className="bg-[#141416] border border-[#27272A] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
+      <div data-dossier-card className="bg-[#141416] border border-[#27272A] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
         <Loader2 className="w-8 h-8 text-[#E01536] animate-spin" />
         <p className="text-sm text-[#8A8D93] font-medium">Loading administrator profile...</p>
       </div>
@@ -121,7 +128,7 @@ export function AdminProfileForm() {
 
   if (fetchError) {
     return (
-      <div className="bg-[#141416] border border-rose-500/30 rounded-2xl p-6 space-y-4">
+      <div data-dossier-card className="bg-[#141416] border border-rose-500/30 rounded-2xl p-6 space-y-4">
         <div className="flex items-center gap-3 text-rose-400">
           <AlertCircle className="w-5 h-5" />
           <h3 className="font-semibold text-sm">Failed to load profile details</h3>
@@ -145,12 +152,13 @@ export function AdminProfileForm() {
       )}
 
       {/* Personal Contact Details Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
-          <CardDescription>Contact information associated with your administrator account.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>01 // PERSONAL IDENTITY</p>
+          <h3 className="text-base font-semibold text-[#F4F4F5]">Personal Information</h3>
+          <p className="text-xs text-[#8A8D93] mt-0.5">Contact information associated with your administrator account.</p>
+        </div>
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="admin-firstName" required>
@@ -163,6 +171,7 @@ export function AdminProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.firstName ? 'admin-firstName-error' : undefined}
                 hasError={Boolean(errors.firstName)}
+                className={getDossierInputClass(Boolean(errors.firstName))}
                 placeholder="Admin"
                 {...register('firstName')}
               />
@@ -180,6 +189,7 @@ export function AdminProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.lastName ? 'admin-lastName-error' : undefined}
                 hasError={Boolean(errors.lastName)}
+                className={getDossierInputClass(Boolean(errors.lastName))}
                 placeholder="User"
                 {...register('lastName')}
               />
@@ -190,14 +200,15 @@ export function AdminProfileForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="admin-email">
-                Email Address <span className="text-[#8A8D93] font-normal text-[11px]">(Immutable)</span>
+                Email Address <span className="inline-flex items-center gap-1 text-[#8A8D93] font-normal text-[11px]"><Lock className="w-3.5 h-3.5 text-[#8A8D93]" />(IMMUTABLE)</span>
               </FieldLabel>
               <Input
                 id="admin-email"
                 type="email"
                 disabled
+                startIcon={Lock}
                 value={user?.email || ''}
-                className="opacity-60 cursor-not-allowed bg-[#1E1E22]"
+                className={DOSSIER_IMMUTABLE_INPUT_CLASS}
               />
             </Field>
 
@@ -209,67 +220,67 @@ export function AdminProfileForm() {
                 disabled={isSubmitting}
                 aria-describedby={errors.phone ? 'admin-phone-error' : undefined}
                 hasError={Boolean(errors.phone)}
+                className={getDossierInputClass(Boolean(errors.phone))}
                 placeholder="+91-9999999999"
                 {...register('phone')}
               />
               <FieldError id="admin-phone-error" error={errors.phone} />
             </Field>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Administrative Scope Card */}
-      <Card>
-        <CardHeader>
+      <div data-dossier-card className={DOSSIER_CARD_CLASS}>
+        <div className="mb-5">
+          <p className={DOSSIER_EYEBROW_CLASS}>02 // ADMINISTRATIVE ACCESS</p>
           <div className="flex items-center gap-2 text-[#F4F4F5]">
             <KeyRound className="w-5 h-5 text-[#E01536]" />
-            <CardTitle className="text-sm font-semibold">Administrative Access Level</CardTitle>
+            <h3 className="text-base font-semibold text-[#F4F4F5]">Administrative Access Level</h3>
           </div>
-          <CardDescription className="text-xs">
+          <p className="text-xs text-[#8A8D93] mt-0.5">
             System administration scope and permissions.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-3 rounded-lg bg-[#1E1E22] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#0B0B0C] border border-[#27272A] flex items-center justify-between">
               <span className="text-[#8A8D93]">Security Scope</span>
               <span className="font-semibold text-[#E01536]">
                 Full System Access
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#1E1E22] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#0B0B0C] border border-[#27272A] flex items-center justify-between">
               <span className="text-[#8A8D93]">Account Status</span>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
                 Active Administrator
               </span>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Form Action Bar with Dirty State Tracking */}
       <div className="flex items-center justify-between pt-2">
-        <Button
+        <button
           type="button"
-          variant="outline"
           disabled={!isDirty || isSubmitting}
           onClick={() => reset()}
-          className="cursor-pointer"
+          className={DOSSIER_CANCEL_BTN_CLASS}
         >
-          <RotateCcw className="w-4 h-4 mr-1.5" />
+          <RotateCcw className="w-4 h-4" />
           Cancel Changes
-        </Button>
+        </button>
 
-        <Button
+        <button
           type="submit"
-          isLoading={isSubmitting}
           disabled={!isDirty || isSubmitting}
-          className="cursor-pointer"
+          className={DOSSIER_SAVE_BTN_CLASS}
         >
-          <Save className="w-4 h-4 mr-1.5" />
+          {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {isSubmitting ? 'Saving Profile...' : 'Save Profile'}
-        </Button>
+        </button>
       </div>
     </form>
   );
