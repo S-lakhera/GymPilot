@@ -75,7 +75,8 @@ export function ProfilePage() {
   const headerRef = useRef(null);
   const idCardRef = useRef(null);
   const sheenRef = useRef(null);
-  const panelRef = useRef(null);
+  const detailsPanelRef = useRef(null);
+  const securityPanelRef = useRef(null);
   const dossierCardsRef = useRef(null);
   const isInitialTabRenderRef = useRef(true);
 
@@ -139,8 +140,8 @@ export function ProfilePage() {
         );
       }
 
-      if (dossierCardsRef.current) {
-        const cards = dossierCardsRef.current.querySelectorAll("[data-dossier-card]");
+      if (detailsPanelRef.current) {
+        const cards = detailsPanelRef.current.querySelectorAll("[data-dossier-card]");
         if (cards.length > 0) {
           tl.fromTo(
             cards,
@@ -162,13 +163,18 @@ export function ProfilePage() {
       return;
     }
 
-    if (matchesMediaQuery("(prefers-reduced-motion: reduce)") || !panelRef.current) {
+    const activePanel =
+      activeTab === "details"
+        ? detailsPanelRef.current
+        : securityPanelRef.current;
+
+    if (matchesMediaQuery("(prefers-reduced-motion: reduce)") || !activePanel) {
       return;
     }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        panelRef.current,
+        activePanel,
         { y: 12, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" },
       );
@@ -229,6 +235,9 @@ export function ProfilePage() {
     return () => {
       card.removeEventListener("pointermove", handleMove);
       card.removeEventListener("pointerleave", handleLeave);
+      qx.tween?.kill();
+      qy.tween?.kill();
+      gsap.killTweensOf(card);
     };
   }, []);
 
@@ -272,8 +281,10 @@ export function ProfilePage() {
             label: `Emergency Contact ${hasEmergencyContact ? "Filed" : "Missing"}`,
           };
 
-  const activeTriggerId = `${tabsBaseId}-tab-${activeTab}`;
-  const activePanelId = `${tabsBaseId}-panel-${activeTab}`;
+  const detailsTriggerId = `${tabsBaseId}-tab-details`;
+  const detailsPanelId = `${tabsBaseId}-panel-details`;
+  const securityTriggerId = `${tabsBaseId}-tab-security`;
+  const securityPanelId = `${tabsBaseId}-panel-security`;
 
   return (
     <div ref={pageRef} className="w-full max-w-[1440px] mx-auto relative">
@@ -528,30 +539,41 @@ export function ProfilePage() {
             ref={dossierCardsRef}
           >
             <div
-              ref={panelRef}
-              id={activePanelId}
+              ref={detailsPanelRef}
+              id={detailsPanelId}
               role="tabpanel"
-              aria-labelledby={activeTriggerId}
+              aria-labelledby={detailsTriggerId}
               tabIndex={0}
-              className="focus:outline-none"
+              hidden={activeTab !== "details"}
+              className={`focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:rounded-2xl ${
+                activeTab !== "details" ? "hidden" : ""
+              }`}
             >
-              {activeTab === "details" && (
-                <>
-                  {role === "member" && <MemberProfileForm />}
-                  {role === "trainer" && <TrainerProfileForm />}
-                  {role === "admin" && <AdminProfileForm />}
-                  {!role && (
-                    <div
-                      data-dossier-card
-                      className="bg-[#141416]/90 backdrop-blur-md border border-[#27272A] rounded-2xl p-6 text-center text-xs text-[#8A8D93]"
-                    >
-                      Loading role information...
-                    </div>
-                  )}
-                </>
+              {role === "member" && <MemberProfileForm />}
+              {role === "trainer" && <TrainerProfileForm />}
+              {role === "admin" && <AdminProfileForm />}
+              {!role && (
+                <div
+                  data-dossier-card
+                  className="bg-[#141416]/90 backdrop-blur-md border border-[#27272A] rounded-2xl p-6 text-center text-xs text-[#8A8D93]"
+                >
+                  Loading role information...
+                </div>
               )}
+            </div>
 
-              {activeTab === "security" && <ChangePasswordForm />}
+            <div
+              ref={securityPanelRef}
+              id={securityPanelId}
+              role="tabpanel"
+              aria-labelledby={securityTriggerId}
+              tabIndex={0}
+              hidden={activeTab !== "security"}
+              className={`focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:rounded-2xl ${
+                activeTab !== "security" ? "hidden" : ""
+              }`}
+            >
+              <ChangePasswordForm />
             </div>
           </div>
         </div>

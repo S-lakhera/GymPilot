@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import gsap from 'gsap';
 import { ProfilePage } from '../../ProfilePage.jsx';
 
 let mockAuthState;
@@ -95,7 +96,7 @@ describe('ProfilePage Component', () => {
     expect(stickyRail).toContainElement(tablist);
   });
 
-  it('switches between Profile Details and Security & Password tabs', async () => {
+  it('switches between Profile Details and Security & Password tabs while preserving form state', async () => {
     render(
       <MemoryRouter>
         <ProfilePage />
@@ -103,38 +104,90 @@ describe('ProfilePage Component', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeVisible();
     });
 
-    const rightColumn = screen.getByRole('tabpanel').parentElement;
+    const detailsPanel = screen.getByRole('tabpanel');
+    expect(detailsPanel).toHaveClass('focus-visible:ring-2');
+    const rightColumn = detailsPanel.parentElement;
     expect(rightColumn).toHaveClass('lg:self-start');
 
     const securityTab = screen.getByRole('tab', { name: /Security & Password/i });
     fireEvent.click(securityTab);
 
-    expect(screen.getByText('04 // SECURITY CREDENTIALS')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Change Password/i })).toBeInTheDocument();
+    const securityPanel = screen.getByRole('tabpanel');
+    expect(securityPanel).not.toHaveAttribute('hidden');
+    expect(detailsPanel).toHaveAttribute('hidden');
     expect(rightColumn).toHaveClass('lg:self-center');
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /Change Password/i })).toBeVisible();
+    });
+
+    const currentPwdInput = screen.getByLabelText(/^Current Password/i);
+    fireEvent.change(currentPwdInput, { target: { value: 'SecretPass123' } });
 
     const detailsTab = screen.getByRole('tab', { name: /Profile Details/i });
     fireEvent.click(detailsTab);
 
     await waitFor(() => {
-      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeVisible();
     });
+    expect(securityPanel).toHaveAttribute('hidden');
     expect(rightColumn).toHaveClass('lg:self-start');
+
+    fireEvent.click(securityTab);
+    expect(screen.getByLabelText(/^Current Password/i)).toHaveValue('SecretPass123');
   });
 
-  it('supports keyboard ArrowDown navigation across vertical dossier tabs', () => {
+  it('supports keyboard ArrowDown navigation across vertical dossier tabs', async () => {
     render(
       <MemoryRouter>
         <ProfilePage />
       </MemoryRouter>
     );
 
+    await waitFor(() => {
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+    });
+
     const detailsTab = screen.getByRole('tab', { name: /Profile Details/i });
     fireEvent.keyDown(detailsTab, { key: 'ArrowDown' });
 
-    expect(screen.getByText('04 // SECURITY CREDENTIALS')).toBeInTheDocument();
+    const activePanel = screen.getByRole('tabpanel');
+    expect(activePanel).not.toHaveAttribute('hidden');
+    await waitFor(() => {
+      expect(screen.getByText('04 // SECURITY CREDENTIALS')).toBeVisible();
+    });
+  });
+
+  it('kills card-targeting GSAP tweens on unmount even if never hovered', async () => {
+    const matchMediaSpy = vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+      matches: query === '(pointer: fine)',
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    const killTweensSpy = vi.spyOn(gsap, 'killTweensOf');
+
+    const { unmount } = render(
+      <MemoryRouter>
+        <ProfilePage />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('01 // PERSONAL IDENTITY')).toBeInTheDocument();
+    });
+
+    unmount();
+
+    expect(killTweensSpy).toHaveBeenCalled();
+
+    killTweensSpy.mockRestore();
+    matchMediaSpy.mockRestore();
   });
 });
