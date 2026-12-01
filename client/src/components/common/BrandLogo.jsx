@@ -4,17 +4,17 @@ import { cn } from '../../utils/cn.js';
 const SIZE_MAP = {
   sm: {
     svg: 'w-8 h-8',
-    text: 'text-base sm:text-lg',
+    text: 'text-xl sm:text-2xl',
     gap: 'gap-2',
   },
   md: {
     svg: 'w-10 h-10',
-    text: 'text-xl',
+    text: 'text-2xl lg:text-[26px]',
     gap: 'gap-2.5',
   },
   lg: {
     svg: 'w-14 h-14',
-    text: 'text-3xl',
+    text: 'text-3xl sm:text-4xl',
     gap: 'gap-3',
   },
 };
