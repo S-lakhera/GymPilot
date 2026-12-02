@@ -8,14 +8,13 @@
 
 | Service | Hosting Platform | URL |
 | :--- | :--- | :--- |
-| **Frontend Web App & PWA** | Vercel | [https://gympilot-zeta.vercel.app](https://gympilot-zeta.vercel.app) |
-| **Backend REST API** | Render | [https://gympilot-3gjw.onrender.com/api](https://gympilot-3gjw.onrender.com/api) |
-| **Interactive Swagger API Docs** | Render | [https://gympilot-3gjw.onrender.com/api/docs](https://gympilot-3gjw.onrender.com/api/docs) |
-| **Health Check Endpoint** | Render | [https://gympilot-3gjw.onrender.com/health](https://gympilot-3gjw.onrender.com/health) |
+| **Frontend Web App & PWA** | Vercel | [https://gymforge-five-blue.vercel.app](https://gymforge-five-blue.vercel.app) |
+| **Backend REST API** | AWS EC2 | `<EC2_BACKEND_URL>/api` |
+| **Interactive Swagger API Docs** | AWS EC2 | `<EC2_BACKEND_URL>/api/docs` |
+| **Health Check Endpoint** | AWS EC2 | `<EC2_BACKEND_URL>/health` |
 | **Database** | TiDB Cloud | Serverless Distributed MySQL 8 (TLS encrypted) |
-| **Uptime Monitor** | cron-job.org | Scheduled daytime keep-alive (`*/14 5-17 * * *` UTC) |
 
-*For complete cloud infrastructure, environment variable guides, and cold-start mitigation architecture, see the dedicated [Deployment Guide (docs/deployment.md)](docs/deployment.md).*
+*For cloud infrastructure and environment variable guides, see the dedicated [Deployment Guide (docs/deployment.md)](docs/deployment.md).*
 
 ---
 
@@ -58,7 +57,7 @@ The project prioritizes clean software architecture, relational database integri
 | **PWA** | `vite-plugin-pwa`, Workbox, Web App Manifest, CacheFirst & StaleWhileRevalidate strategies |
 | **Backend** | Node.js, Express.js (ES Modules), JWT, bcryptjs, express-validator, Swagger UI |
 | **Database** | MySQL 8 / TiDB Cloud Serverless, `mysql2` (Connection Pooling & Transactions), TLS/SSL |
-| **Deployment** | Vercel (Frontend), Render (Backend), TiDB Cloud (Database), cron-job.org (Uptime Monitor) |
+| **Deployment** | Vercel (Frontend), AWS EC2 & PM2 (Backend), TiDB Cloud (Database), GitHub Actions (CI/CD) |
 | **Timezone** | Asia/Kolkata (`IST`, `+05:30`) |
 
 ---
@@ -147,9 +146,9 @@ GymPilot/
   - [x] Milestone 5.8: End-to-End Integration, Polish & UX Hardening (Lazy-loaded route chunks, error boundaries, journey integration tests)
 - [x] **Phase 8 (Early Phase): Production Cloud Deployment**
   - [x] Production TiDB Cloud Serverless MySQL database setup, schema execution, and realistic seeding.
-  - [x] Production Render backend API deployment with trust proxy, CORS credentials, and TLS database connections.
+  - [x] Production AWS EC2 backend API deployment managed via PM2 with GitHub Actions auto-deploy, trust proxy, CORS credentials, and TLS database connections.
   - [x] Production Vercel frontend SPA deployment with rewrite routing and PWA caching.
-  - [x] Cold-start UX mitigation: extended timeouts, static landing passes, warmup pings, and daytime keep-alive cron.
+  - [x] Always-on AWS EC2 hosting eliminates free-tier cold starts and external keep-alive cron jobs.
   - [x] Comprehensive deployment documentation ([docs/deployment.md](docs/deployment.md)).
 - [x] **Phase 6: Extended Features**
   - [x] Milestone 6.1: Trainer-Member Assignment Subsystem (1:N capacity limits, 10-day grace period, role coaching portals)
@@ -186,8 +185,8 @@ GymPilot/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/S-lakhera/GymPilot.git
-cd GymPilot
+git clone https://github.com/S-lakhera/GymForge.git
+cd GymForge
 ```
 
 ### 2. Backend Setup
